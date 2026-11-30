@@ -1,0 +1,155 @@
+{
+  "generatedAt": "2026-11-30T13:01:03.890Z",
+  "summary": [
+    {
+      "file": "account-desktop-1440x900.png",
+      "changedPixels": 477666,
+      "totalPixels": 1296000,
+      "changedPercent": 36.86
+    },
+    {
+      "file": "account-desktop-1920x1080.png",
+      "changedPixels": 774893,
+      "totalPixels": 2073600,
+      "changedPercent": 37.37
+    },
+    {
+      "file": "account-mobile-360x800.png",
+      "changedPixels": 24454,
+      "totalPixels": 288000,
+      "changedPercent": 8.49
+    },
+    {
+      "file": "account-mobile-390x844.png",
+      "changedPixels": 36489,
+      "totalPixels": 329160,
+      "changedPercent": 11.09
+    },
+    {
+      "file": "account-tablet-768x1024.png",
+      "changedPixels": 160764,
+      "totalPixels": 786432,
+      "changedPercent": 20.44
+    },
+    {
+      "file": "cart-desktop-1440x900.png",
+      "changedPixels": 551914,
+      "totalPixels": 1296000,
+      "changedPercent": 42.59
+    },
+    {
+      "file": "cart-desktop-1920x1080.png",
+      "changedPixels": 1056270,
+      "totalPixels": 2073600,
+      "changedPercent": 50.94
+    },
+    {
+      "file": "cart-mobile-360x800.png",
+      "changedPixels": 123091,
+      "totalPixels": 288000,
+      "changedPercent": 42.74
+    },
+    {
+      "file": "cart-mobile-390x844.png",
+      "changedPixels": 147267,
+      "totalPixels": 329160,
+      "changedPercent": 44.74
+    },
+    {
+      "file": "cart-tablet-768x1024.png",
+      "changedPixels": 390313,
+      "totalPixels": 786432,
+      "changedPercent": 49.63
+    },
+    {
+      "file": "home-desktop-1440x900.png",
+      "changedPixels": 472187,
+      "totalPixels": 1296000,
+      "changedPercent": 36.43
+    },
+    {
+      "file": "home-desktop-1920x1080.png",
+      "changedPixels": 475228,
+      "totalPixels": 2073600,
+      "changedPercent": 22.92
+    },
+    {
+      "file": "home-mobile-360x800.png",
+      "changedPixels": 130233,
+      "totalPixels": 288000,
+      "changedPercent": 45.22
+    },
+    {
+      "file": "home-mobile-390x844.png",
+      "changedPixels": 142644,
+      "totalPixels": 329160,
+      "changedPercent": 43.34
+    },
+    {
+      "file": "home-tablet-768x1024.png",
+      "changedPixels": 339839,
+      "totalPixels": 786432,
+      "changedPercent": 43.21
+    },
+    {
+      "file": "product-desktop-1440x900.png",
+      "changedPixels": 154503,
+      "totalPixels": 1296000,
+      "changedPercent": 11.92
+    },
+    {
+      "file": "product-desktop-1920x1080.png",
+      "changedPixels": 159836,
+      "totalPixels": 2073600,
+      "changedPercent": 7.71
+    },
+    {
+      "file": "product-mobile-360x800.png",
+      "changedPixels": 46856,
+      "totalPixels": 288000,
+      "changedPercent": 16.27
+    },
+    {
+      "file": "product-mobile-390x844.png",
+      "changedPixels": 52495,
+      "totalPixels": 329160,
+      "changedPercent": 15.95
+    },
+    {
+      "file": "product-tablet-768x1024.png",
+      "changedPixels": 186643,
+      "totalPixels": 786432,
+      "changedPercent": 23.73
+    },
+    {
+      "file": "shop-desktop-1440x900.png",
+      "changedPixels": 80080,
+      "totalPixels": 1296000,
+      "changedPercent": 6.18
+    },
+    {
+      "file": "shop-desktop-1920x1080.png",
+      "changedPixels": 85901,
+      "totalPixels": 2073600,
+      "changedPercent": 4.14
+    },
+    {
+      "file": "shop-mobile-360x800.png",
+      "changedPixels": 33769,
+      "totalPixels": 288000,
+      "changedPercent": 11.73
+    },
+    {
+      "file": "shop-mobile-390x844.png",
+      "changedPixels": 36581,
+      "totalPixels": 329160,
+      "changedPercent": 11.11
+    },
+    {
+      "file": "shop-tablet-768x1024.png",
+      "changedPixels": 75927,
+      "totalPixels": 786432,
+      "changedPercent": 9.65
+    }
+  ]
+}

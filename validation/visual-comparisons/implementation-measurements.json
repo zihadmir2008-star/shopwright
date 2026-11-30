@@ -1,0 +1,129 @@
+{
+  "measuredAt": "2026-11-30T13:20:51.534Z",
+  "base": "http://localhost:3000",
+  "measurements": {
+    "home": {
+      "headerHeight": 113,
+      "fontFamily": "Manrope",
+      "fontSize": "16px",
+      "textColor": "rgb(68, 64, 60)",
+      "backgroundColor": "rgb(251, 250, 248)",
+      "containerWidth": 1200,
+      "containerX": 120,
+      "h1": {
+        "text": "Built for thelong way round.",
+        "size": "60px",
+        "weight": "700",
+        "family": "Fraunces",
+        "color": "rgb(28, 25, 23)"
+      },
+      "primaryButton": {
+        "text": "Shop the range",
+        "background": "rgb(180, 83, 9)",
+        "color": "rgb(255, 255, 255)",
+        "height": 48,
+        "borderRadius": "100px",
+        "fontSize": "16px",
+        "fontWeight": "700"
+      },
+      "discountBadge": {
+        "text": "-11%",
+        "background": "rgb(245, 158, 11)",
+        "color": "rgb(28, 25, 23)",
+        "width": 40,
+        "height": 40,
+        "borderRadius": "100px"
+      },
+      "productCard": {
+        "width": 269,
+        "imageBox": {
+          "width": 269,
+          "height": 269,
+          "naturalWidth": 1200,
+          "naturalHeight": 1200
+        },
+        "title": {
+          "size": "15px",
+          "weight": "400",
+          "color": "rgb(28, 25, 23)"
+        },
+        "price": {
+          "size": "12px",
+          "weight": "400",
+          "color": "rgb(245, 158, 11)"
+        }
+      },
+      "gridColumns": 4
+    },
+    "shop": {
+      "sidebarWidth": 280,
+      "sidebarX": 152,
+      "cardImage": {
+        "width": 191,
+        "height": 191
+      },
+      "cardImageXPositions": [
+        464,
+        675,
+        886,
+        1097
+      ],
+      "columnPitch": 211,
+      "sortSelect": {
+        "height": 38,
+        "border": "1px solid rgb(231, 229, 228)",
+        "borderRadius": "0px",
+        "fontSize": "15px"
+      },
+      "breadcrumb": {
+        "size": "14px",
+        "weight": "700",
+        "color": "rgb(28, 25, 23)"
+      },
+      "productCount": 12,
+      "facetGroups": [
+        "Browse",
+        "Size",
+        "Colour",
+        "Price",
+        "Availability",
+        "Rating"
+      ]
+    },
+    "product": {
+      "title": {
+        "size": "40px",
+        "weight": "700",
+        "color": "rgb(28, 25, 23)"
+      },
+      "price": {
+        "size": "30px",
+        "weight": "700",
+        "color": "rgb(28, 25, 23)"
+      },
+      "addToCart": {
+        "text": "Choose a size",
+        "background": "rgb(180, 83, 9)",
+        "color": "rgb(255, 255, 255)",
+        "height": 48,
+        "borderRadius": "100px",
+        "fontSize": "16px",
+        "fontWeight": "700"
+      },
+      "galleryImage": {
+        "width": 552,
+        "height": 552
+      },
+      "selectorLegends": [
+        "Colour — Bone",
+        "Size — required"
+      ],
+      "sizeButtonCount": 10,
+      "sku": "SKU: —"
+    },
+    "cart": {
+      "bodyText": "Skip to content hello@cairn.example +1 555 014 2222 Instagram ◎ Facebook f YouTube ▶ Pinterest p CAIRN&CO. All Categories Sneakers Running Shoes Casual Shoes Fo",
+      "totalLabels": []
+    }
+  }
+}

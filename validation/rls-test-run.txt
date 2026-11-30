@@ -1,0 +1,192 @@
+﻿node.exe : [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned 
+to become the default in a future major version of Vite:
+At line:1 char:1
++ & "C:\Users\Jihad Mir\Tools\HyperFrames\node/node.exe" "C:\Users\Jiha ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33m(!) Your V...ersion of Vite::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` 
+in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v5.1.2 D:/Organized/01_Coding_Projects/Skills Dev/E-commerce Web Build Skill/universal-premium-web-architect-release/showcase/footwear-store
+
+ ✓ tests/rls.test.ts > RLS — catalogue > anonymous visitors can read active products 2ms
+ × tests/rls.test.ts > RLS — catalogue > anonymous visitors cannot read draft products 11ms
+   → new row violates row-level security policy for table "products"
+ ✓ tests/rls.test.ts > RLS — catalogue > anonymous visitors cannot read orders at all 6ms
+ ✓ tests/rls.test.ts > RLS — catalogue > anonymous visitors cannot read customer addresses 3ms
+ ✓ tests/rls.test.ts > RLS — customer data isolation > a customer sees only their own orders 2ms
+ ✓ tests/rls.test.ts > RLS — customer data isolation > a second customer sees a different set of orders 42ms
+ ✓ tests/rls.test.ts > RLS — customer data isolation > a customer cannot read another customer profile 5ms
+ ✓ tests/rls.test.ts > RLS — customer data isolation > a customer cannot insert an address for another customer 8ms
+ × tests/rls.test.ts > RLS — customer data isolation > a customer cannot delete another customer's address 2ms
+   → new row violates row-level security policy for table "addresses"
+ × tests/rls.test.ts > RLS — staff permissions are permission-driven > support staff can read orders 7ms
+   → expected 0 to be greater than 0
+ × tests/rls.test.ts > RLS — staff permissions are permission-driven > support staff cannot write products 10ms
+   → promise resolved "undefined" instead of rejecting
+ × tests/rls.test.ts > RLS — staff permissions are permission-driven > product managers can read orders (read-only permission granted) 2ms
+   → expected 0 to be greater than 0
+ × tests/rls.test.ts > RLS — staff permissions are permission-driven > product managers cannot write orders 2ms
+   → promise resolved "undefined" instead of rejecting
+ × tests/rls.test.ts > RLS — staff permissions are permission-driven > product managers can update inventory 6ms
+   → expected +0 to be 1 // Object.is equality
+ × tests/rls.test.ts > RLS — staff permissions are permission-driven > a customer cannot write inventory 2ms
+   → promise resolved "undefined" instead of rejecting
+ ✓ tests/rls.test.ts > RLS — a customer can never read another customer through the service role > the app never runs queries as the table owner 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/rls.test.ts > RLS — catalogue > anonymous visitors cannot read draft products
+error: new row violates row-level security policy for table "products"
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ src/db/client.ts:98:42
+     96|   ctx: DbContext = {},
+     97| ): Promise<T[]> {
+     98|   return withDb(role, async (client) => (await client.query<T>(text, v…
+       |                                          ^
+     99| }
+    100|
+ ❯ withDb src/db/client.ts:79:20
+ ❯ tests/rls.test.ts:85:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 131, severity: 'ERROR', code: '42501', detail: undefined, hint: undefined, position: 
+undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: 
+undefined, dataType: undefined, constraint: undefined, file: 'execMain.c', routine: 'ExecWithCheckOptions' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/rls.test.ts > RLS — customer data isolation > a customer cannot delete another customer's address
+error: new row violates row-level security policy for table "addresses"
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ src/db/client.ts:98:42
+     96|   ctx: DbContext = {},
+     97| ): Promise<T[]> {
+     98|   return withDb(role, async (client) => (await client.query<T>(text, v…
+       |                                          ^
+     99| }
+    100|
+ ❯ withDb src/db/client.ts:79:20
+ ❯ tests/rls.test.ts:158:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 132, severity: 'ERROR', code: '42501', detail: undefined, hint: undefined, position: 
+undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: 
+undefined, dataType: undefined, constraint: undefined, file: 'execMain.c', routine: 'ExecWithCheckOptions' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/rls.test.ts > RLS — staff permissions are permission-driven > support staff can read orders
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/rls.test.ts:184:25
+    182|   it('support staff can read orders', async () => {
+    183|     const rows = await query('app_staff_support', 'SELECT id FROM orde…
+    184|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+    185|   });
+    186|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/rls.test.ts > RLS — staff permissions are permission-driven > support staff cannot write products
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/rls.test.ts:192:6
+    190|         await c.query(`UPDATE products SET name = name WHERE id = $1`,…
+    191|       }),
+    192|     ).rejects.toThrow();
+       |      ^
+    193|   });
+    194|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/rls.test.ts > RLS — staff permissions are permission-driven > product managers can read orders (read-only 
+permission granted)
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/rls.test.ts:197:25
+    195|   it('product managers can read orders (read-only permission granted)'…
+    196|     const rows = await query('app_staff_product', 'SELECT id FROM orde…
+    197|     expect(rows.length).toBeGreaterThan(0);
+       |                         ^
+    198|   });
+    199|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/rls.test.ts > RLS — staff permissions are permission-driven > product managers cannot write orders
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/rls.test.ts:205:6
+    203|         await c.query(`UPDATE orders SET status = 'cancelled'`);
+    204|       }),
+    205|     ).rejects.toThrow();
+       |      ^
+    206|   });
+    207|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/rls.test.ts > RLS — staff permissions are permission-driven > product managers can update inventory
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/rls.test.ts:220:17
+    218|       { userId: managerUser },
+    219|     );
+    220|     expect(res).toBe(1);
+       |                 ^
+    221|   });
+    222|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/rls.test.ts > RLS — staff permissions are permission-driven > a customer cannot write inventory
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ tests/rls.test.ts:232:6
+    230|         { userId: customerA },
+    231|       ),
+    232|     ).rejects.toThrow();
+       |      ^
+    233|   });
+    234| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 8 passed (16)
+   Start at  15:28:35
+   Duration  479ms (tests 71%, import 22%, transform 5%, worker 2%)
+
