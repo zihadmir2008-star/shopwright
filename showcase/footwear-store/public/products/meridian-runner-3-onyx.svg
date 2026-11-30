@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-label="Meridian Runner 3 in Onyx">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2efea"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1c1917" stop-opacity="0.26"/>
+      <stop offset="70%" stop-color="#1c1917" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1c1917" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+  <ellipse cx="590" cy="792" rx="420" ry="42" fill="url(#shadow)"/>
+  <g>
+      <path d="M 168 628 C 164 588 206 560 274 552 L 800 556 C 884 558 936 584 940 634
+            C 944 692 896 722 826 724 L 282 724 C 206 724 172 686 168 628 Z" fill="#c4c3c2"/>
+      <path d="M 168 628 C 164 588 206 560 274 552 L 800 556 C 884 558 936 584 940 634
+              C 943 664 926 688 896 704 C 830 722 700 728 540 728
+              C 380 728 236 716 186 690 C 172 678 166 654 168 628 Z" fill="#dddddc"/>
+      <path d="M 186 690 C 236 716 380 728 540 728 C 700 728 830 722 896 704
+              C 920 692 934 668 940 640 C 944 684 896 722 826 724 L 282 724
+              C 222 722 176 706 186 690 Z" fill="#131211"/>
+      <path d="M 178 622 C 190 560 236 504 312 462 C 392 418 486 394 574 382
+            C 622 376 664 366 698 348 L 792 342 C 852 344 896 374 924 418
+            C 950 458 958 512 952 560 C 949 594 942 612 934 624
+            C 856 648 700 660 540 660 C 380 660 238 646 178 622 Z" fill="#2B2926"/>
+      <path d="M 312 462 C 248 500 208 556 194 612 C 234 630 294 640 366 644
+          C 358 582 334 518 312 462 Z" fill="#4d4b49"/>
+      <path d="M 574 382 C 526 416 488 466 468 526 C 452 576 448 624 454 660
+            C 514 666 578 668 642 668 C 638 588 612 472 574 382 Z" fill="#272522"/>
+      <path d="M 698 348 L 792 342 C 852 344 896 374 924 418 C 940 444 950 484 952 520
+              C 906 494 848 472 776 458 C 726 448 700 410 698 348 Z" fill="#22201e"/>
+      <path d="M 872 366 C 906 400 932 446 944 496 C 952 534 954 572 950 604
+            C 918 592 886 574 856 550 C 878 494 882 424 872 366 Z" fill="#201e1c"/>
+      <path d="M 698 348 L 792 342 C 818 344 840 352 858 364
+             C 820 394 764 408 712 398 C 682 392 684 356 698 348 Z" fill="#1c1b19"/>
+      <g transform="translate(522 430) rotate(-14)">
+         <rect x="0" y="0" width="114.4" height="126" rx="38.13333333333333" fill="#22211e" opacity="0.85"/>
+         <circle cx="32.032000000000004" cy="25.2" r="4.5" fill="#b45309"/>
+                   <circle cx="82.368" cy="25.2" r="4.5" fill="#b45309"/><circle cx="32.032000000000004" cy="50.4" r="4.5" fill="#b45309"/>
+                   <circle cx="82.368" cy="50.4" r="4.5" fill="#b45309"/><circle cx="32.032000000000004" cy="75.6" r="4.5" fill="#b45309"/>
+                   <circle cx="82.368" cy="75.6" r="4.5" fill="#b45309"/><circle cx="32.032000000000004" cy="100.8" r="4.5" fill="#b45309"/>
+                   <circle cx="82.368" cy="100.8" r="4.5" fill="#b45309"/>
+         <path d="M 32.032000000000004 25.2 L 82.368 50.4" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                   <path d="M 82.368 25.2 L 32.032000000000004 50.4" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M 32.032000000000004 50.4 L 82.368 75.6" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                   <path d="M 82.368 50.4 L 32.032000000000004 75.6" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M 32.032000000000004 75.6 L 82.368 100.8" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                   <path d="M 82.368 75.6 L 32.032000000000004 100.8" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+       </g>
+      <path d="M 300 494 C 380 444 470 414 556 396" fill="none" stroke="#1a1917" stroke-width="3" stroke-dasharray="10 9" opacity="0.6"/>
+  </g>
+  <path d="M 182 636 C 196 578 240 520 312 476 C 386 430 478 402 566 386 C 612 378 654 366 690 348 L 790 344 C 848 348 890 380 920 424 C 948 466 958 520 954 566 C 951 602 944 624 938 640 C 860 664 700 676 540 676 C 380 676 240 662 182 636 Z" fill="url(#sheen)" opacity="0.5"/>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-label="Lumen Slip-On in Clay">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2efea"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1c1917" stop-opacity="0.26"/>
+      <stop offset="70%" stop-color="#1c1917" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1c1917" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+  <ellipse cx="590" cy="792" rx="420" ry="42" fill="url(#shadow)"/>
+  <g>
+      <path d="M 176 648 C 176 618 210 600 268 596 L 832 602 C 898 604 938 624 940 660
+            C 942 700 902 722 840 724 L 286 724 C 216 724 176 694 176 648 Z" fill="#e9d7cc"/>
+      <path d="M 176 648 C 176 618 210 600 268 596 L 832 602 C 898 604 938 624 940 660
+              C 942 682 932 700 912 712 C 860 724 700 730 540 730
+              C 380 730 250 722 196 704 C 180 692 174 672 176 648 Z" fill="#f2e8e2"/>
+      <path d="M 196 704 C 250 722 380 730 540 730 C 700 730 860 724 912 712
+              C 926 702 936 688 940 670 C 942 700 902 722 840 724 L 286 724
+              C 226 724 180 714 196 704 Z" fill="#4f3321"/>
+      <path d="M 182 642 C 198 590 240 538 310 498 C 386 454 480 424 570 406
+            C 620 396 664 386 700 372 L 792 368 C 850 370 894 398 920 442
+            C 946 484 954 540 948 588 C 945 612 938 630 930 642
+            C 856 662 700 674 540 674 C 380 674 238 662 182 642 Z" fill="#B0714A"/>
+      <path d="M 310 498 C 252 532 212 580 198 632 C 238 648 296 658 366 662
+          C 358 600 334 544 310 498 Z" fill="#bd8867"/>
+      <path d="M 570 406 C 524 436 488 484 468 540 C 452 584 448 628 454 668
+            C 514 674 578 676 640 676 C 636 604 610 492 570 406 Z" fill="#9e6643"/>
+      <path d="M 700 372 L 792 368 C 850 370 894 398 920 442 C 936 470 946 510 948 548
+              C 902 524 846 504 776 492 C 728 484 702 440 700 372 Z" fill="#89583a"/>
+      <path d="M 868 392 C 902 424 928 468 940 518 C 948 554 950 588 946 616
+            C 916 606 886 590 858 566 C 878 514 882 446 868 392 Z" fill="#825437"/>
+      <path d="M 700 372 L 792 368 C 816 370 836 376 852 388
+             C 816 414 764 426 714 416 C 686 410 690 382 700 372 Z" fill="#744b31"/>
+      <rect x="640" y="470" width="120" height="40" rx="20" fill="#613e29"/>
+      <path d="M 300 526 C 380 480 470 450 556 432" fill="none" stroke="#6a442c" stroke-width="3" stroke-dasharray="10 9" opacity="0.6"/>
+  </g>
+  <path d="M 182 636 C 196 578 240 520 312 476 C 386 430 478 402 566 386 C 612 378 654 366 690 348 L 790 344 C 848 348 890 380 920 424 C 948 466 958 520 954 566 C 951 602 944 624 938 640 C 860 664 700 676 540 676 C 380 676 240 662 182 636 Z" fill="url(#sheen)" opacity="0.5"/>
+</svg>

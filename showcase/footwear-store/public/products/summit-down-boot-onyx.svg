@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" width="1200" height="1200" role="img" aria-label="Summit Down Boot in Onyx">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f2efea"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1c1917" stop-opacity="0.26"/>
+      <stop offset="70%" stop-color="#1c1917" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1c1917" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1200" fill="url(#bg)"/>
+  <ellipse cx="590" cy="792" rx="420" ry="42" fill="url(#shadow)"/>
+  <g>
+      <path d="M 186 656 C 186 630 216 616 268 612 L 838 616 C 894 617 928 634 930 662
+            C 932 694 898 714 844 716 L 296 716 C 230 716 186 692 186 656 Z" fill="#c4c3c2"/>
+      <path d="M 186 656 C 186 630 216 616 268 612 L 838 616 C 894 617 928 634 930 662
+              C 931 678 926 692 916 702 C 860 716 700 722 560 722
+              C 420 722 266 716 210 698 C 192 688 184 674 186 656 Z" fill="#dddddc"/>
+      <path d="M 210 698 C 266 716 420 722 560 722 C 700 722 860 716 916 702
+              C 924 692 929 678 930 662 C 930 692 898 714 844 716 L 296 716
+              C 238 716 196 710 186 694 C 192 698 200 700 210 698 Z" fill="#131211"/>
+      <path d="M 192 650 C 210 600 252 552 320 516 C 396 476 488 448 576 430
+            C 628 420 668 410 700 396 L 762 372 C 786 340 828 322 872 328
+            C 916 334 936 366 938 410 C 942 492 946 560 948 620
+            C 948 632 944 644 936 652 C 858 672 700 684 540 684
+            C 380 684 244 668 192 650 Z" fill="#2B2926"/>
+      <path d="M 320 516 C 256 552 214 604 200 644 C 240 658 298 668 368 672
+          C 360 610 340 556 320 516 Z" fill="#4d4b49"/>
+      <path d="M 576 430 C 526 462 490 508 470 562 C 454 604 450 646 456 676
+            C 514 682 578 684 642 684 C 638 608 612 500 576 430 Z" fill="#272522"/>
+      <path d="M 700 396 L 762 372 C 786 340 828 322 872 328 C 898 334 918 350 930 374
+              C 890 356 840 350 790 358 C 752 364 718 392 700 396 Z" fill="#22201e"/>
+      <path d="M 928 400 C 936 470 942 552 946 616 C 947 632 942 646 934 654
+            C 902 640 874 620 848 596 C 872 540 876 440 872 372
+            C 900 376 918 386 928 400 Z" fill="#23221f"/>
+      <path d="M 838 640 L 928 640 C 928 676 906 700 856 708 L 838 704 Z" fill="#201e1c"/>
+      <path d="M 762 372 C 786 340 828 322 872 328 C 896 334 914 346 926 364
+             C 892 344 840 340 796 350 C 768 356 756 368 762 372 Z" fill="#1c1b19"/>
+      <g transform="translate(538 462) rotate(-10)">
+         <rect x="0" y="0" width="96.8" height="134.4" rx="32.266666666666666" fill="#22211e" opacity="0.85"/>
+         <circle cx="27.104000000000003" cy="26.9" r="4.5" fill="#b45309"/>
+                   <circle cx="69.696" cy="26.9" r="4.5" fill="#b45309"/><circle cx="27.104000000000003" cy="53.8" r="4.5" fill="#b45309"/>
+                   <circle cx="69.696" cy="53.8" r="4.5" fill="#b45309"/><circle cx="27.104000000000003" cy="80.6" r="4.5" fill="#b45309"/>
+                   <circle cx="69.696" cy="80.6" r="4.5" fill="#b45309"/><circle cx="27.104000000000003" cy="107.5" r="4.5" fill="#b45309"/>
+                   <circle cx="69.696" cy="107.5" r="4.5" fill="#b45309"/>
+         <path d="M 27.104000000000003 26.9 L 69.696 53.8" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                   <path d="M 69.696 26.9 L 27.104000000000003 53.8" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M 27.104000000000003 53.8 L 69.696 80.6" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                   <path d="M 69.696 53.8 L 27.104000000000003 80.6" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/><path d="M 27.104000000000003 80.6 L 69.696 107.5" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+                   <path d="M 69.696 80.6 L 27.104000000000003 107.5" stroke="#aaa9a8" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+       </g>
+      <path d="M 190 660 C 300 686 480 696 700 696 C 830 696 920 688 946 674" fill="none" stroke="#161513" stroke-width="5" opacity="0.75"/>
+      <path d="M 308 546 C 386 502 476 472 560 454" fill="none" stroke="#1a1917" stroke-width="3" stroke-dasharray="10 9" opacity="0.6"/>
+  </g>
+  <path d="M 182 636 C 196 578 240 520 312 476 C 386 430 478 402 566 386 C 612 378 654 366 690 348 L 790 344 C 848 348 890 380 920 424 C 948 466 958 520 954 566 C 951 602 944 624 938 640 C 860 664 700 676 540 676 C 380 676 240 662 182 636 Z" fill="url(#sheen)" opacity="0.5"/>
+</svg>
