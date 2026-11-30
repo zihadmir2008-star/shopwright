@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Universal Premium Web Architect">
+  <defs>
+    <linearGradient id="cairnInk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="100%" stop-color="#3f3a35"/>
+    </linearGradient>
+    <linearGradient id="cairnAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The frame: a browser viewport / architectural plan -->
+  <rect x="36" y="52" width="440" height="372" rx="44" fill="none" stroke="url(#cairnInk)" stroke-width="22"/>
+
+  <!-- Top bar: the header of a page -->
+  <rect x="36" y="52" width="440" height="74" rx="44" fill="url(#cairnInk)"/>
+  <rect x="36" y="104" width="440" height="22" fill="url(#cairnInk)"/>
+
+  <!-- Three stacked blocks: a page layout reading as a building elevation -->
+  <rect x="96"  y="176" width="118" height="92" rx="18" fill="url(#cairnAccent)"/>
+  <rect x="242" y="176" width="118" height="92" rx="18" fill="#d6d3d1"/>
+  <rect x="96"  y="296" width="118" height="92" rx="18" fill="#e7e5e4"/>
+  <rect x="242" y="296" width="118" height="92" rx="18" fill="#44403c"/>
+
+  <!-- The rule that turns a layout into a floorplan -->
+  <path d="M96 388 H360" stroke="url(#cairnAccent)" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="416" cy="388" r="14" fill="url(#cairnAccent)"/>
+</svg>

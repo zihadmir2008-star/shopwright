@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local database (embedded Postgres data directory)
+.pgdata/
+.pgdata-server.log
+.pgdata-server.err.log
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Test + tooling output
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+validation/visual-comparisons/reference/
+validation/visual-comparisons/side-by-side/
+validation/visual-comparisons/difference/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Archives
+*.zip
+!universal-premium-web-architect-v1.1.0.zip
+
+# Local capture scratch
+.gif-debug/
+.gif-frames/
+.gif-frames/

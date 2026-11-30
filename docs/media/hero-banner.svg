@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Universal Premium Web Architect — one prompt, a complete website">
+  <defs>
+    <linearGradient id="heroBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1917"/>
+      <stop offset="55%" stop-color="#2f2a26"/>
+      <stop offset="100%" stop-color="#4a3a28"/>
+    </linearGradient>
+    <linearGradient id="heroAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <pattern id="heroGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0 H0 V40" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#heroBg)"/>
+  <rect width="1280" height="640" fill="url(#heroGrid)"/>
+
+  <!-- glow -->
+  <circle cx="1030" cy="150" r="230" fill="#f59e0b" opacity="0.13"/>
+  <circle cx="180" cy="560" r="180" fill="#b45309" opacity="0.16"/>
+
+  <!-- logo mark -->
+  <g transform="translate(88 74)">
+    <rect x="0" y="0" width="60" height="52" rx="12" fill="none" stroke="#fafaf9" stroke-width="4"/>
+    <rect x="0" y="0" width="60" height="14" rx="6" fill="#fafaf9"/>
+    <rect x="12" y="24" width="16" height="18" rx="4" fill="url(#heroAccent)"/>
+    <rect x="32" y="24" width="16" height="18" rx="4" fill="#78716c"/>
+  </g>
+  <text x="162" y="110" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="5" fill="#fafaf9">
+    UNIVERSAL PREMIUM
+  </text>
+  <text x="162" y="140" font-family="Georgia, 'Times New Roman', serif" font-size="26" font-weight="700" letter-spacing="5" fill="url(#heroAccent)">
+    WEB ARCHITECT
+  </text>
+
+  <!-- headline -->
+  <text x="88" y="286" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#fafaf9">
+    One prompt.
+  </text>
+  <text x="88" y="368" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="#fafaf9">
+    A complete
+  </text>
+  <text x="88" y="450" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="700" fill="url(#heroAccent)">
+    website.
+  </text>
+
+  <text x="88" y="508" font-family="Verdana, Geneva, sans-serif" font-size="19" fill="#d6d3d1">
+    Brand · design system · full-stack build · security · admin · automated QA
+  </text>
+
+  <!-- the nine-step workflow, as a stack -->
+  <g transform="translate(770 210)">
+    <rect x="0"   y="0"   width="330" height="44" rx="22" fill="#fafaf9" fill-opacity="0.10" stroke="#fafaf9" stroke-opacity="0.22"/>
+    <text x="26"  y="29" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#fafaf9" fill-opacity="0.85">USER PROMPT</text>
+    <rect x="14"  y="54"  width="316" height="44" rx="22" fill="#fafaf9" fill-opacity="0.10" stroke="#fafaf9" stroke-opacity="0.22"/>
+    <text x="40"  y="83" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#fafaf9" fill-opacity="0.85">INDUSTRY DETECTION</text>
+    <rect x="28"  y="108" width="302" height="44" rx="22" fill="#fafaf9" fill-opacity="0.10" stroke="#fafaf9" stroke-opacity="0.22"/>
+    <text x="54"  y="137" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#fafaf9" fill-opacity="0.85">REFERENCE RESEARCH</text>
+    <rect x="42"  y="162" width="288" height="44" rx="22" fill="#fafaf9" fill-opacity="0.10" stroke="#fafaf9" stroke-opacity="0.22"/>
+    <text x="68"  y="191" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#fafaf9" fill-opacity="0.85">DESIGN SYSTEM</text>
+    <rect x="56"  y="216" width="274" height="44" rx="22" fill="url(#heroAccent)"/>
+    <text x="82"  y="245" font-family="Verdana, Geneva, sans-serif" font-size="15" font-weight="700" fill="#1c1917">FULL-STACK BUILD</text>
+    <rect x="70"  y="270" width="260" height="44" rx="22" fill="#fafaf9" fill-opacity="0.10" stroke="#fafaf9" stroke-opacity="0.22"/>
+    <text x="96"  y="299" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#fafaf9" fill-opacity="0.85">SECURITY &amp; ADMIN</text>
+    <rect x="84"  y="324" width="246" height="44" rx="22" fill="#fafaf9" fill-opacity="0.10" stroke="#fafaf9" stroke-opacity="0.22"/>
+    <text x="110" y="353" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#fafaf9" fill-opacity="0.85">AUTOMATED QA</text>
+    <rect x="98"  y="378" width="232" height="44" rx="22" fill="#fafaf9" fill-opacity="0.10" stroke="#fafaf9" stroke-opacity="0.22"/>
+    <text x="124" y="407" font-family="Verdana, Geneva, sans-serif" font-size="15" fill="#fafaf9" fill-opacity="0.85">PRODUCTION READY</text>
+  </g>
+</svg>

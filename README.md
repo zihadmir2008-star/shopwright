@@ -1,0 +1,363 @@
+<div align="center">
+
+<img src="docs/media/hero-banner.svg" alt="Universal Premium Web Architect — one prompt, a complete website" width="100%"/>
+
+# Universal Premium Web Architect
+
+**One prompt. A complete website.**
+
+An agent skill that takes a single sentence — *"build a premium shoe-selling website"* —
+and produces a brand, a design system, a working full-stack application with a real
+database, server-enforced permissions, an admin back-office, an automated test suite, and
+an honest report on what was and was not verified.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-b45309.svg)](LICENSE)
+![Package](https://img.shields.io/badge/package-37%20files-1c1917)
+![Validator](https://img.shields.io/badge/validator-65%20checks%20passed-15803d)
+![Showcase tests](https://img.shields.io/badge/showcase-61%2F61%20e2e-15803d)
+![Database](https://img.shields.io/badge/RLS-19%2F19%20tests-15803d)
+![Stack](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)
+![Stack](https://img.shields.io/badge/PostgreSQL-19-4169e1?logo=postgresql&logoColor=white)
+
+</div>
+
+---
+
+## What it actually is
+
+Two things, and the second one is the proof of the first.
+
+| | |
+|---|---|
+| **`universal-premium-web-architect/`** | The skill: 37 files, 21 references, 7 templates, 4 worked examples, 1 validator. Zero dependencies. |
+| **`showcase/footwear-store/`** | The proof: a premium footwear storefront built *by* the skill, running against a real PostgreSQL 19 with real row-level security. |
+
+Everything in this repository was produced by running the skill. The defects listed in
+the [v1.1.0 changelog](#what-changed-in-v110) were all found by that run.
+
+---
+
+## The workflow
+
+<img src="docs/media/workflow-animation.gif" alt="Animated workflow: user prompt to production ready" width="100%"/>
+
+The skill is a **13-step workflow**, not a prompt template. Each step names the
+reference document to load and the check that closes it:
+
+```
+ 1  Inspect the working directory        → architecture respects what exists
+ 2  Classify the request                 → one of 20 industry archetypes
+ 3  Write the project brief              → assumptions on paper, not in your head
+ 4  Study the reference (if given)       → Clean Room: patterns, never assets
+ 5  Generate the design system           → one token source, used everywhere
+ 6  Define routes, data, boundaries      → the ten minutes that prevents the rewrite
+ 7  Implement the public site            → real loading, empty and error states
+ 8  Implement the backend                → service layer, zod at every boundary
+ 9  Implement auth, permissions, admin   → server-enforced RBAC
+10  Payments and integrations            → provider-agnostic adapter, sandboxed
+11  Security pass                        → OWASP ASVS 5.0.0, chapter by chapter
+12  Verify, refine, report               → typecheck → lint → test → build → review
+13  Deploy or prepare                    → credentials or an honest manual step
+```
+
+`SKILL.md` is 376 lines and routes every reference by trigger, so the agent loads
+what it needs and nothing else.
+
+---
+
+## The showcase
+
+**CAIRN & CO.** — a premium footwear workshop. Original brand, original catalogue,
+original copy, original vector product artwork.
+
+<img src="docs/media/screenshots/home-desktop.png" alt="CAIRN and Co. homepage, desktop" width="100%"/>
+
+| Route | | Route | |
+|---|---|---|---|
+| `/` | Homepage | `/account/orders` | Order history |
+| `/shop` | Catalogue + facets | `/account/orders/[id]` | Order detail |
+| `/category/[slug]` | 6 categories | `/account/addresses` | Address book |
+| `/collection/[slug]` | 6 collections | `/account/profile` | Profile |
+| `/product/[slug]` | Product detail | `/cart` | Bag |
+| `/search?q=` | Search | `/checkout` | Checkout |
+| `/quick-view` | Quick view | `/order/[id]/confirmation` | Confirmation |
+| `/wishlist` | Wishlist | `/login` `/register` `/forgot-password` | Auth |
+| `/admin` | Dashboard | `/admin/products` `/admin/inventory` | Catalogue |
+| `/admin/orders` `/admin/orders/[id]` | Fulfilment | `/admin/customers` `/admin/coupons` | Commerce |
+| `/admin/content` `/admin/reviews` | Content | `/admin/newsletter` `/admin/staff` `/admin/audit` | Admin |
+
+<details>
+<summary>More screenshots</summary>
+
+| | | |
+|---|---|---|
+| <img src="docs/media/screenshots/shop-desktop.png" alt="Shop page" width="100%"/> | <img src="docs/media/screenshots/product-desktop.png" alt="Product detail" width="100%"/> | <img src="docs/media/screenshots/admin-dashboard.png" alt="Admin dashboard" width="100%"/> |
+| <img src="docs/media/screenshots/mobile-home.png" alt="Mobile homepage" width="100%"/> | <img src="docs/media/screenshots/mobile-product.png" alt="Mobile product" width="100%"/> | <img src="docs/media/screenshots/admin-inventory.png" alt="Admin inventory" width="100%"/> |
+
+</details>
+
+### What is real about it
+
+- **34 tables**, applied by migration, with foreign keys, check constraints and
+  indexes. Money is stored in integer minor units, never floats.
+- **Row-level security on every table**, enforced by PostgreSQL. The application
+  connects as `app_runtime` — a `NOINHERIT`, `NOBYPASSRLS` role that holds no
+  privileges of its own. Each request assumes a scoped role (`app_customer`,
+  `app_staff_admin`, …) inside a transaction, so the database refuses anything the
+  caller is not entitled to.
+- **8 roles and 13 permissions**, one matrix, enforced twice: once by
+  `requireStaff(permission)` and again by the RLS policy.
+- **Sessions** are random 32-byte tokens in an httpOnly cookie; only the SHA-256
+  hash is stored. Passwords use scrypt from the Node standard library.
+- **Money is recomputed on the server** at add-to-cart, at cart render and again
+  at checkout. The browser never sends a total.
+- **Stock is decremented conditionally**, so two concurrent checkouts cannot drive
+  stock negative.
+- **Original product artwork**: 35 vector illustrations generated from a parametric
+  generator in `tools/generate-product-art.mjs`.
+
+---
+
+## The numbers
+
+Every figure below was produced by a command in this repository. None are
+estimates.
+
+### Skill package validator
+
+```
+$ node scripts/validate-skill.mjs
+65 passed  0 warning(s)  0 failure(s)
+Skill package is valid.
+```
+
+The v1.0.0 validator reported **56** checks. v1.1.0 reports **65**, and the
+extra ones can actually fail — the old ones mostly could not.
+
+| Check | What it now proves |
+|---|---|
+| `skill:frontmatter` | The frontmatter parses as YAML, not as a regex scrape |
+| `skill:metadata` | The `metadata` map is real and flat — this check **never executed** in v1.0.0 |
+| `skill:frontmatter-keys` | Unknown top-level keys are rejected |
+| `refs:integrity` | 382 internal references and every `#anchor` resolve |
+| `refs:orphans` | Every reference, template and example is routed from `SKILL.md` |
+| `secret:scan` | 20 credential shapes across 37 files, including dotfiles |
+| `secret:env` | A `.env` file in the package is a failure, not a shrug |
+| `placeholder:scan` | Every text file, not just `.md` |
+| `coverage:*` | Distinct, *named* entries — stubs no longer pass |
+| `schema:vocabulary:*` | One table vocabulary across the package |
+| `api:obsolete` | Removed framework APIs are caught |
+
+### Database and security
+
+```
+$ npx vitest run tests/rls.test.ts
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+```
+
+Including the assertions that matter:
+
+- an anonymous visitor reads **0** orders;
+- customer A sees **only** their own orders, and customer B sees only theirs;
+- customer A **cannot** insert an address owned by customer B;
+- customer A **cannot** delete customer B's address;
+- support staff **cannot** write products;
+- product managers **cannot** write orders, and cannot read them;
+- order managers **cannot** update inventory;
+- product managers **can** update inventory.
+
+### End-to-end
+
+```
+$ npx tsx tests/e2e/smoke.mjs
+61/61 checks passed
+```
+
+29 public routes return 200 · the admin refuses signed-out and non-staff callers ·
+a product manager is refused the order surface and staff management · a customer
+sees only their own orders · a pair can be added to the bag and taken through
+checkout to a confirmation with an order number · zero console errors.
+
+### Visual comparison against the reference
+
+25 matched-viewport pairs captured with Playwright at 1440×900, 1920×1080,
+768×1024, 390×844 and 360×800, with side-by-side composites and pixel-difference
+images in [`validation/visual-comparisons/`](validation/visual-comparisons/).
+
+| Page | Pixel difference (5 viewports) |
+|---|---|
+| Shop / listing | **4.14 % – 11.73 %** |
+| Product detail | **7.71 % – 23.73 %** |
+| Account | **8.49 % – 37.37 %** |
+| Home | **22.92 % – 45.22 %** |
+| Cart | **42.59 % – 50.94 %** |
+
+Read the scores honestly: the low numbers are where the structure genuinely
+matches. The high numbers are where the content is *supposed* to differ — a
+Bengali grocery hero against an English brand homepage, and an empty cart against
+a cart with three lines in it. See
+[`validation/visual-comparisons/comparison-report.md`](validation/visual-comparisons/comparison-report.md)
+for the per-page rubric, what was fixed, and what was deliberately left different.
+
+---
+
+## How the skill is organised
+
+```
+universal-premium-web-architect/
+├── SKILL.md                    # 376 lines — the 13-step workflow + routing
+├── references/                 # 21 documents, loaded only when triggered
+│   ├── industry-archetypes.md  # 20 archetypes and the routing table
+│   ├── design-system-playbook.md
+│   ├── ecommerce-blueprint.md  # 28-page storefront inventory
+│   ├── footwear-ecommerce-blueprint.md
+│   ├── admin-dashboard-blueprint.md
+│   ├── database-design.md      # canonical schema + vocabulary
+│   ├── authentication-and-rbac.md
+│   ├── application-security.md # OWASP ASVS 5.0.0, 17 chapters
+│   ├── runtime-fallbacks.md    # NEW in v1.1.0
+│   └── … 11 more
+├── templates/                  # 7 fill-in-the-blank artefacts
+├── examples/                   # 4 worked examples, four different industries
+└── scripts/validate-skill.mjs  # dependency-free validator
+```
+
+### Progressive disclosure
+
+The routing table in `SKILL.md` says exactly when each document is read. A
+footwear build loads the footwear blueprint, the design system playbook, the
+admin blueprint, the security references and the QA checklist — and nothing else.
+Twenty industry archetypes are documented; a build loads one.
+
+---
+
+## Install
+
+The package is a folder of Markdown and one Node script.
+
+**As an Agent Skill** — copy the folder into your agent's skills directory:
+
+| Client | Location |
+|---|---|
+| Claude Code | `~/.claude/skills/` |
+| Cursor | `~/.cursor/skills/` |
+| Codex | `~/.codex/skills/` |
+| Windsurf / opencode / Gemini CLI | their equivalent `skills/` folder |
+
+Then verify it:
+
+```bash
+cd universal-premium-web-architect
+node scripts/validate-skill.mjs
+```
+
+**As a reference** — the `references/` folder is plain Markdown and reads on its own.
+
+### Running the showcase
+
+```bash
+cd showcase/footwear-store
+npm ci
+
+# a real PostgreSQL, started locally — no Docker, no cloud account
+npm run db:start        # in one terminal
+npm run db:migrate      # in another
+npm run db:seed
+npm run dev              # http://localhost:3000
+```
+
+Seeded development accounts (local only):
+
+| Account | Password | Role |
+|---|---|---|
+| `owner@cairn.test` | `DevOwner!2026` | Owner — every permission |
+| `manager@cairn.test` | `DevManager!2026` | Product Manager — no orders, no staff |
+| `shopper@cairn.test` | `DevShopper!2026` | Customer |
+
+---
+
+## Design decisions worth knowing about
+
+**One schema vocabulary.** v1.0.0 used three different names for the same
+tables across three documents (`variants` / `product_variants`,
+`inventory_levels` / `inventory`, `stock_movements` / `inventory_movements`).
+An agent following all three could not satisfy them at once. v1.1.0 states one
+vocabulary in `references/database-design.md` §1.0 and the validator enforces it.
+
+**No hardcoded framework versions.** v1.0.0 said "Next.js 15". Next.js 16
+removed `next lint`. The skill now says *latest stable — verify with
+`npm view next version`* and the validator fails if a removed API reappears.
+
+**A fallback for when the preferred stack is missing.** The build behind this
+release ran with no Supabase project, no Docker and no payment credentials.
+`references/runtime-fallbacks.md` is the ordered plan: a real local PostgreSQL
+with the same schema and the same RLS, first-party session auth, and a clearly
+labelled test payment adapter. It also says plainly what you may **not** claim
+without evidence.
+
+**Admin is a separate application.** `/admin` has its own layout, its own
+navigation and its own density. It does not inherit the storefront chrome, and it
+does not appear in the storefront's sitemap.
+
+---
+
+## Repository layout
+
+```
+universal-premium-web-architect/   the skill package (publishable on its own)
+showcase/footwear-store/           the reference implementation
+validation/
+├── reference-audit/               NutroBite audit + measured design spec
+├── visual-comparisons/            matched-viewport captures + diffs
+├── scenario-results/              per-industry runs
+└── final-acceptance-report.md     the honest report
+docs/
+├── architecture.md                 how SKILL.md routes to references
+├── how-it-works.md                the 13 steps in detail
+├── installation.md
+├── compatibility.md
+├── examples.md
+└── media/                         logo, hero, diagram, animation, screenshots
+tools/                             capture, comparison, art and GIF generators
+.github/workflows/validate-skill.yml
+```
+
+---
+
+## Industry coverage
+
+Ecommerce · Fashion & apparel · Shoes & footwear · Food & beverage · Restaurant &
+hospitality · SaaS platforms · AI web applications · Marketplaces · Portfolios ·
+Creative agencies · Corporate websites · Education & LMS · Online booking · Real
+estate · Healthcare & wellness · Financial dashboards · Communities · Blogs &
+media · Events · Service businesses.
+
+Each archetype carries its own acceptance additions — what must exist, what must
+**not** exist, and the extra gates. A portfolio gets no checkout. A marketplace
+gets seller onboarding and per-seller order scoping.
+
+---
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The short version: every change to the
+skill must be justified by something that actually went wrong, and the package
+must keep zero dependencies.
+
+## Security
+
+See [SECURITY.md](SECURITY.md). Please do not report vulnerabilities in a public
+issue.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
+
+---
+
+<div align="center">
+  <sub>CAIRN &amp; CO. is a demonstration project. NutroBite is an independent
+  site used as a visual reference under clean-room conditions; no NutroBite
+  asset, copy or code is included here.</sub>
+</div>

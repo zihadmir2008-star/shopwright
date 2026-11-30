@@ -1,0 +1,19 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+
+*.md text diff=markdown
+*.sql text
+*.mjs text
+*.ts text
+*.tsx text
+*.js text
+*.json text
+*.yml text
