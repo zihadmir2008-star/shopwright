@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { listProducts, getFacets, getCategories } from '@/lib/catalog';
 import { parseListingParams } from '@/lib/listing-params';
 import {
@@ -23,7 +24,7 @@ export default async function ShopPage({
 
   const [{ products, total, pages, page }, facets, categories] = await Promise.all([
     listProducts(params),
-    getFacets(params),
+    getFacets(),
     getCategories(),
   ]);
 
@@ -32,9 +33,9 @@ export default async function ShopPage({
       <nav aria-label="Breadcrumb" className="mb-6 text-sm font-bold text-ink">
         <ol className="flex items-center gap-2">
           <li>
-            <a href="/" className="text-ink-muted hover:text-accent">
+            <Link href="/" className="text-ink-muted hover:text-accent">
               Home
-            </a>
+            </Link>
           </li>
           <li aria-hidden="true" className="text-ink-muted">
             /
@@ -51,7 +52,7 @@ export default async function ShopPage({
         </p>
       </header>
 
-      <ListingToolbar basePath="/shop" params={params} total={total} pages={pages} page={page} />
+      <ListingToolbar basePath="/shop" params={params} total={total} />
 
       <div className="flex flex-col gap-8 lg:flex-row">
         <FilterSidebar
@@ -62,7 +63,10 @@ export default async function ShopPage({
         />
         <div className="min-w-0 flex-1">
           <ProductGrid products={products} />
-          <Pagination basePath="/shop" params={params} page={page} pages={pages} />
+          <Pagination basePath="/shop" params={params} 
+        page={page}
+        pages={pages}
+      />
         </div>
       </div>
     </div>

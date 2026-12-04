@@ -225,7 +225,7 @@ export async function listProducts(params: ProductQuery = {}): Promise<{
   };
 }
 
-export async function getFacets(params: ProductQuery = {}): Promise<Facets> {
+export async function getFacets(): Promise<Facets> {
   const [sizes, colours, categories, price] = await Promise.all([
     query<{ value: string; count: string }>(
       'app_anon',

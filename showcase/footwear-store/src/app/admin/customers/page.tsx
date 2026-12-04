@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { requireStaff, dbContextFor } from '@/lib/auth';
 import { query } from '@/db/client';
 import { formatMoney } from '@/lib/money';

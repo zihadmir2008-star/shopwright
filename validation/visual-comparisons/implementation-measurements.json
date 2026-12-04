@@ -1,9 +1,9 @@
 {
-  "measuredAt": "2026-11-30T13:20:51.534Z",
+  "measuredAt": "2026-11-30T19:03:27.666Z",
   "base": "http://localhost:3000",
   "measurements": {
     "home": {
-      "headerHeight": 113,
+      "headerHeight": 87,
       "fontFamily": "Manrope",
       "fontSize": "16px",
       "textColor": "rgb(68, 64, 60)",
@@ -105,9 +105,9 @@
         "text": "Choose a size",
         "background": "rgb(180, 83, 9)",
         "color": "rgb(255, 255, 255)",
-        "height": 48,
+        "height": 40,
         "borderRadius": "100px",
-        "fontSize": "16px",
+        "fontSize": "15px",
         "fontWeight": "700"
       },
       "galleryImage": {

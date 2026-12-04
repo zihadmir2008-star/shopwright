@@ -2,7 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { query, queryOne, withDb } from '@/db/client';
+import { query, withDb } from '@/db/client';
 import { dbContextFor, requireStaff, type Session } from '@/lib/auth';
 
 export type AdminState = { ok: boolean; message?: string; fieldErrors?: Record<string, string> };

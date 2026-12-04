@@ -187,11 +187,11 @@ images in [`validation/visual-comparisons/`](validation/visual-comparisons/).
 
 | Page | Pixel difference (5 viewports) |
 |---|---|
-| Shop / listing | **4.14 % – 11.73 %** |
-| Product detail | **7.71 % – 23.73 %** |
-| Account | **8.49 % – 37.37 %** |
-| Home | **22.92 % – 45.22 %** |
-| Cart | **42.59 % – 50.94 %** |
+| Shop / listing | **4.65 % – 13.16 %** |
+| Product detail | **8.09 % – 24.20 %** |
+| Account | **10.65 % – 38.17 %** |
+| Home | **23.53 % – 46.01 %** |
+| Cart | **44.55 % – 52.81 %** |
 
 Read the scores honestly: the low numbers are where the structure genuinely
 matches. The high numbers are where the content is *supposed* to differ — a

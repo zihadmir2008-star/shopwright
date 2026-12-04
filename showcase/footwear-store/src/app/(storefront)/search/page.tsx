@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { listProducts, getFacets, getCategories } from '@/lib/catalog';
 import { parseListingParams } from '@/lib/listing-params';
 import {
@@ -23,7 +24,7 @@ export default async function SearchPage({
 
   const [result, facets, categories] = await Promise.all([
     listProducts(params),
-    getFacets(params),
+    getFacets(),
     getCategories(),
   ]);
 
@@ -32,9 +33,9 @@ export default async function SearchPage({
       <nav aria-label="Breadcrumb" className="mb-6 text-sm font-bold text-ink">
         <ol className="flex items-center gap-2">
           <li>
-            <a href="/" className="text-ink-muted hover:text-accent">
+            <Link href="/" className="text-ink-muted hover:text-accent">
               Home
-            </a>
+            </Link>
           </li>
           <li aria-hidden="true" className="text-ink-muted">
             /
@@ -61,15 +62,18 @@ export default async function SearchPage({
         basePath="/search"
         params={params}
         total={result.total}
-        pages={result.pages}
-        page={result.page}
       />
 
       <div className="flex flex-col gap-8 lg:flex-row">
         <FilterSidebar basePath="/search" params={params} facets={facets} categories={categories} />
         <div className="min-w-0 flex-1">
           <ProductGrid products={result.products} />
-          <Pagination basePath="/search" params={params} page={result.page} pages={result.pages} />
+          <Pagination
+            basePath="/search"
+            params={params}
+            page={result.page}
+            pages={result.pages}
+          />
         </div>
       </div>
     </div>

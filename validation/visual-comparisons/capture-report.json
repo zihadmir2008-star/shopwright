@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-30T13:00:55.439Z",
+  "capturedAt": "2026-11-30T19:03:09.183Z",
   "viewports": [
     {
       "id": "desktop-1440x900",
@@ -71,9 +71,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 472187,
+        "changedPixels": 481344,
         "totalPixels": 1296000,
-        "changedPercent": 36.43
+        "changedPercent": 37.14
       }
     },
     {
@@ -92,9 +92,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 475228,
+        "changedPixels": 487964,
         "totalPixels": 2073600,
-        "changedPercent": 22.92
+        "changedPercent": 23.53
       }
     },
     {
@@ -113,9 +113,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 339839,
+        "changedPixels": 341638,
         "totalPixels": 786432,
-        "changedPercent": 43.21
+        "changedPercent": 43.44
       }
     },
     {
@@ -134,9 +134,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 142644,
+        "changedPixels": 144888,
         "totalPixels": 329160,
-        "changedPercent": 43.34
+        "changedPercent": 44.02
       }
     },
     {
@@ -155,9 +155,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 130233,
+        "changedPixels": 132521,
         "totalPixels": 288000,
-        "changedPercent": 45.22
+        "changedPercent": 46.01
       }
     },
     {
@@ -176,9 +176,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 80080,
+        "changedPixels": 87856,
         "totalPixels": 1296000,
-        "changedPercent": 6.18
+        "changedPercent": 6.78
       }
     },
     {
@@ -197,9 +197,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 85901,
+        "changedPixels": 96351,
         "totalPixels": 2073600,
-        "changedPercent": 4.14
+        "changedPercent": 4.65
       }
     },
     {
@@ -218,9 +218,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 75927,
+        "changedPixels": 103520,
         "totalPixels": 786432,
-        "changedPercent": 9.65
+        "changedPercent": 13.16
       }
     },
     {
@@ -239,9 +239,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 36581,
+        "changedPixels": 37394,
         "totalPixels": 329160,
-        "changedPercent": 11.11
+        "changedPercent": 11.36
       }
     },
     {
@@ -260,9 +260,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 33769,
+        "changedPixels": 35244,
         "totalPixels": 288000,
-        "changedPercent": 11.73
+        "changedPercent": 12.24
       }
     },
     {
@@ -281,9 +281,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 154503,
+        "changedPixels": 161011,
         "totalPixels": 1296000,
-        "changedPercent": 11.92
+        "changedPercent": 12.42
       }
     },
     {
@@ -302,9 +302,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 159836,
+        "changedPixels": 167691,
         "totalPixels": 2073600,
-        "changedPercent": 7.71
+        "changedPercent": 8.09
       }
     },
     {
@@ -323,9 +323,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 186643,
+        "changedPixels": 190289,
         "totalPixels": 786432,
-        "changedPercent": 23.73
+        "changedPercent": 24.2
       }
     },
     {
@@ -344,9 +344,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 52495,
+        "changedPixels": 54256,
         "totalPixels": 329160,
-        "changedPercent": 15.95
+        "changedPercent": 16.48
       }
     },
     {
@@ -365,9 +365,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 46856,
+        "changedPixels": 47226,
         "totalPixels": 288000,
-        "changedPercent": 16.27
+        "changedPercent": 16.4
       }
     },
     {
@@ -383,14 +383,12 @@
       "implementation": {
         "url": "http://localhost:3000/cart",
         "status": 200,
-        "consoleErrors": [
-          "WebSocket connection to 'ws://localhost:3000/_next/hmr?id=XftJy9ylJ6EwaSS4b-DFq' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED"
-        ]
+        "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 551914,
+        "changedPixels": 577347,
         "totalPixels": 1296000,
-        "changedPercent": 42.59
+        "changedPercent": 44.55
       }
     },
     {
@@ -409,9 +407,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 1056270,
+        "changedPixels": 1095068,
         "totalPixels": 2073600,
-        "changedPercent": 50.94
+        "changedPercent": 52.81
       }
     },
     {
@@ -430,9 +428,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 390313,
+        "changedPixels": 403911,
         "totalPixels": 786432,
-        "changedPercent": 49.63
+        "changedPercent": 51.36
       }
     },
     {
@@ -451,9 +449,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 147267,
+        "changedPixels": 152980,
         "totalPixels": 329160,
-        "changedPercent": 44.74
+        "changedPercent": 46.48
       }
     },
     {
@@ -472,9 +470,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 123091,
+        "changedPixels": 128448,
         "totalPixels": 288000,
-        "changedPercent": 42.74
+        "changedPercent": 44.6
       }
     },
     {
@@ -493,9 +491,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 477666,
+        "changedPixels": 494727,
         "totalPixels": 1296000,
-        "changedPercent": 36.86
+        "changedPercent": 38.17
       }
     },
     {
@@ -514,9 +512,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 774893,
+        "changedPixels": 791354,
         "totalPixels": 2073600,
-        "changedPercent": 37.37
+        "changedPercent": 38.16
       }
     },
     {
@@ -535,9 +533,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 160764,
+        "changedPixels": 182342,
         "totalPixels": 786432,
-        "changedPercent": 20.44
+        "changedPercent": 23.19
       }
     },
     {
@@ -556,9 +554,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 36489,
+        "changedPixels": 45489,
         "totalPixels": 329160,
-        "changedPercent": 11.09
+        "changedPercent": 13.82
       }
     },
     {
@@ -577,9 +575,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 24454,
+        "changedPixels": 30672,
         "totalPixels": 288000,
-        "changedPercent": 8.49
+        "changedPercent": 10.65
       }
     }
   ]

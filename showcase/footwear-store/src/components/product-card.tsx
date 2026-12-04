@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { formatMoney, discountPercent } from '@/lib/money';
 import { QuickViewDialog } from './quick-view-dialog';
 
@@ -127,17 +127,4 @@ export function Stars({ value, count }: { value: number; count?: number }) {
       {count !== undefined && <span aria-hidden="true">({count})</span>}
     </span>
   );
-}
-
-/** Used by the client cards to know whether the browser prefers reduced motion. */
-export function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReduced(mq.matches);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, []);
-  return reduced;
 }

@@ -55,14 +55,10 @@ export function ListingToolbar({
   basePath,
   params,
   total,
-  pages,
-  page,
 }: {
   basePath: string;
   params: ListingParams;
   total: number;
-  pages: number;
-  page: number;
 }) {
   const activeSort = params.sort ?? 'featured';
 

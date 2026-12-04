@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getSession } from '@/lib/auth';
-import { CartError, addToCart, getCart, removeCartItem, updateCartItem } from '@/lib/cart';
+import { CartError, addToCart, removeCartItem, updateCartItem } from '@/lib/cart';
 
 export type ActionState = { ok: boolean; message?: string };
 

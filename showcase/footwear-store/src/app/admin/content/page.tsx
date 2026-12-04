@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { requireStaff, dbContextFor } from '@/lib/auth';
 import { query } from '@/db/client';
-import { saveCmsPageAction } from '@/app/actions/admin';
 import { CmsPageForm } from '@/components/admin/cms-page-form';
 
 export const metadata: Metadata = { title: 'Pages & FAQs' };
@@ -35,7 +34,6 @@ export default async function AdminContentPage() {
     ),
   ]);
 
-  const first = pages[0];
 
   return (
     <div>

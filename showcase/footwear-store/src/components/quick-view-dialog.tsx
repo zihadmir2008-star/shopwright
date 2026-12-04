@@ -68,11 +68,6 @@ export function QuickViewDialog({
     };
   }, [open, onClose]);
 
-  useEffect(() => {
-    setSize('');
-    setState({ ok: false });
-  }, [colour]);
-
   if (!open) return null;
 
   return (
@@ -156,7 +151,11 @@ export function QuickViewDialog({
                     <button
                       key={c}
                       type="button"
-                      onClick={() => setColour(c)}
+                      onClick={() => {
+                    setColour(c);
+                    setSize('');
+                    setState({ ok: false });
+                  }}
                       aria-pressed={colour === c}
                       aria-label={c}
                       title={c}

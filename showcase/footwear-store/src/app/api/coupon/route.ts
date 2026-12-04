@@ -5,7 +5,7 @@ export async function POST(request: Request) {
   const form = await request.formData();
   const raw = String(form.get('code') ?? '').trim().toUpperCase();
 
-  const { coupon, discount } = await evaluateCoupon(raw || null, 1);
+  const { coupon } = await evaluateCoupon(raw || null, 1);
 
   if (!coupon) {
     const url = new URL('/cart', request.url);

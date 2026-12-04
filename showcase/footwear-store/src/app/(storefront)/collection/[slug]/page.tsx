@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { listProducts, getFacets, getCategories, getCollections } from '@/lib/catalog';
 import { parseListingParams } from '@/lib/listing-params';
@@ -38,7 +39,7 @@ export default async function CollectionPage({
   const query = { ...listing, collection: slug };
   const [result, facets, categories] = await Promise.all([
     listProducts(query),
-    getFacets(query),
+    getFacets(),
     getCategories(),
   ]);
 
@@ -47,9 +48,9 @@ export default async function CollectionPage({
       <nav aria-label="Breadcrumb" className="mb-6 text-sm font-bold text-ink">
         <ol className="flex items-center gap-2">
           <li>
-            <a href="/" className="text-ink-muted hover:text-accent">
+            <Link href="/" className="text-ink-muted hover:text-accent">
               Home
-            </a>
+            </Link>
           </li>
           <li aria-hidden="true" className="text-ink-muted">
             /
@@ -71,8 +72,6 @@ export default async function CollectionPage({
         basePath={`/collection/${slug}`}
         params={query}
         total={result.total}
-        pages={result.pages}
-        page={result.page}
       />
 
       <div className="flex flex-col gap-8 lg:flex-row">

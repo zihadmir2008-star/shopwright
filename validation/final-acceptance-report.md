@@ -111,9 +111,14 @@ and zero console errors.
 
 ```
 $ npx tsc --noEmit        → 0 errors
-$ npm run build            → compiled successfully
 $ npm run lint             → 0 errors, 0 warnings
+$ npm run build            → compiled successfully
 ```
+
+The lint gate was not clean on the first run — it found four raw `<a href="/">`
+breadcrumbs that Next.js requires to be `<Link>`, a `setState` inside an effect
+in the quick view, and six unused imports. All thirteen were fixed; the numbers
+above are from the final run.
 
 ### 3.5 Visual
 
@@ -123,11 +128,11 @@ rubric in [`visual-comparisons/comparison-report.md`](visual-comparisons/compari
 
 | Page | Pixel difference range | Rubric score |
 |---|---|---:|
-| Shop | 4.14 % – 11.73 % | **88** / 100 |
-| Product | 7.71 % – 23.73 % | **87** / 100 |
-| Account | 8.49 % – 37.37 % | **79** / 100 |
-| Home | 22.92 % – 45.22 % | **79** / 100 |
-| Cart | 42.59 % – 50.94 % | **77** / 100 |
+| Shop | 4.65 % – 13.16 % | **88** / 100 |
+| Product | 8.09 % – 24.20 % | **87** / 100 |
+| Account | 10.65 % – 38.17 % | **79** / 100 |
+| Home | 23.53 % – 46.01 % | **79** / 100 |
+| Cart | 44.55 % – 52.81 % | **77** / 100 |
 | | | **mean 82** / 100 |
 
 ### 3.6 Animation asset

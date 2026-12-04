@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useActionState } from 'react';
 import type { AuthState } from '@/app/actions/auth';
 
 const initialState: AuthState = { ok: false };

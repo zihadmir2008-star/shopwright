@@ -166,7 +166,6 @@ const EMBER: Colourway = { name: 'Ember', hex: '#A8482C', slug: 'ember' };
 const MEN_SIZES = ['7', '8', '9', '10', '11', '12', '13'];
 const WOMEN_SIZES = ['5', '6', '7', '8', '9', '10', '11'];
 const UNISEX_SIZES = ['6', '7', '8', '9', '10', '11', '12'];
-const KIDS_SIZES = ['2', '3', '4', '5', '6'];
 
 const PRODUCTS: ProductSeed[] = [
   {

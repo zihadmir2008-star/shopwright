@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { requireStaff, dbContextFor } from '@/lib/auth';
 import { query } from '@/db/client';
 import { formatMoney } from '@/lib/money';
-import { saveCouponAction, toggleCouponStatusAction } from '@/app/actions/admin';
+import { toggleCouponStatusAction } from '@/app/actions/admin';
 import { CouponForm } from '@/components/admin/coupon-form';
 
 export const metadata: Metadata = { title: 'Coupons' };

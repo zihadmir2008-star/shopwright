@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { listProducts, getFacets, getCategories } from '@/lib/catalog';
 import { parseListingParams } from '@/lib/listing-params';
@@ -42,7 +43,7 @@ export default async function CategoryPage({
   const params2 = { ...listing, category: slug, page: 1 };
   const [{ products, total, pages, page }, facets] = await Promise.all([
     listProducts(params2),
-    getFacets(params2),
+    getFacets(),
   ]);
 
   return (
@@ -50,9 +51,9 @@ export default async function CategoryPage({
       <nav aria-label="Breadcrumb" className="mb-6 text-sm font-bold text-ink">
         <ol className="flex items-center gap-2">
           <li>
-            <a href="/" className="text-ink-muted hover:text-accent">
+            <Link href="/" className="text-ink-muted hover:text-accent">
               Home
-            </a>
+            </Link>
           </li>
           <li aria-hidden="true" className="text-ink-muted">
             /
@@ -80,8 +81,7 @@ export default async function CategoryPage({
         basePath={`/category/${slug}`}
         params={params2}
         total={total}
-        pages={pages}
-        page={page}
+       
       />
 
       <div className="flex flex-col gap-8 lg:flex-row">
@@ -93,7 +93,10 @@ export default async function CategoryPage({
         />
         <div className="min-w-0 flex-1">
           <ProductGrid products={products} />
-          <Pagination basePath={`/category/${slug}`} params={params2} page={page} pages={pages} />
+          <Pagination basePath={`/category/${slug}`} params={params2} 
+        page={page}
+        pages={pages}
+      />
         </div>
       </div>
     </div>

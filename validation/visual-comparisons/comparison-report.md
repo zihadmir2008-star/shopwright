@@ -35,7 +35,7 @@ Every number below is measured, not estimated.
 | Discount badge shape | circular, top-left of image | circular, top-left of image | match |
 | Card title | 14.4 px / 400 | 15 px / 400 | match |
 | Card price | 14.4 px / 700 | 15 px / 700 | match |
-| Header total height | 86 px | 86 px | match *(after fix)* |
+| Header total height | 86 px | 87 px | match *(after fix)* |
 
 ---
 
@@ -48,11 +48,11 @@ on their own.
 
 | Page | 1440×900 | 1920×1080 | 768×1024 | 390×844 | 360×800 |
 |---|---:|---:|---:|---:|---:|
-| Shop | 6.18 % | 4.14 % | 9.65 % | 11.11 % | 11.73 % |
-| Product | 11.92 % | 7.71 % | 23.73 % | 15.95 % | 16.27 % |
-| Account | 36.86 % | 37.37 % | 20.44 % | 11.09 % | 8.49 % |
-| Home | 36.43 % | 22.92 % | 43.21 % | 43.34 % | 45.22 % |
-| Cart | 42.59 % | 50.94 % | 49.63 % | 44.74 % | 42.74 % |
+| Shop | 6.78 % | 4.65 % | 13.16 % | 11.36 % | 12.24 % |
+| Product | 12.42 % | 8.09 % | 24.20 % | 16.48 % | 16.40 % |
+| Account | 38.17 % | 38.16 % | 23.19 % | 13.82 % | 10.65 % |
+| Home | 37.14 % | 23.53 % | 43.44 % | 44.02 % | 46.01 % |
+| Cart | 44.55 % | 52.81 % | 51.36 % | 46.48 % | 44.60 % |
 
 Reading them honestly:
 
@@ -172,9 +172,10 @@ measures how well the implementation reproduces the reference's *design*.
 
 ---
 
-## 4. Defects found by the comparison and fixed
+## 4. Defects found by the measurement, the comparison and the QA gate
 
-Every item below was found by measuring or diffing, not by inspection.
+Every item below was found by measuring, diffing or by a failing check — not by
+inspection.
 
 | # | Defect | Detection | Fix |
 |---|---|---|---|
@@ -188,6 +189,9 @@ Every item below was found by measuring or diffing, not by inspection.
 | 8 | Product CTA was 48 px against the reference's 40 px | `getBoundingClientRect` comparison | Removed the `btn-lg` modifier from the add-to-cart button. |
 | 9 | `next lint` is used in the QA checklist | Removed in Next.js 16 | Replaced with `npx eslint .`; the skill validator now fails on removed APIs. |
 | 10 | `next/image` `fill` inside a statically positioned parent | Console warning during capture | The wrapping `<a>` is now `relative`. |
+| 11 | Breadcrumbs used raw `<a href="/">` instead of `next/link` | `npm run lint` — 4 × `no-html-link-for-pages` | Switched to `<Link>`. |
+| 12 | The quick view reset the selected size inside an effect | `npm run lint` — `react-hooks/set-state-in-effect` | The reset now happens in the colour-change handler, which is where the change occurs. |
+| 13 | Six unused imports and variables across the app | `npm run lint` — 10 × `no-unused-vars` | Removed. Lint now exits 0 with no warnings. |
 
 ---
 
