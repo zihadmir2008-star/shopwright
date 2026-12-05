@@ -25,6 +25,10 @@ like a re-skinned shop?"** Every assertion below is written to answer exactly th
 
 **80 automated assertions across five applications. 0 failures. 20/20 gates green.**
 
+Plus **52 route-level checks** over HTTP — `tools/smoke-scenarios.mjs` — which
+found three real defects that every database-level assertion had missed. See
+§6.
+
 Every app is a real application: a real PostgreSQL database with row level security, a
 real session model, server-authoritative state and a migration that actually runs.
 
@@ -44,7 +48,7 @@ times. Two mechanical defences are used, and both are asserted in the test suite
    `mk_sellers`, `mk_payout_ledger`, `mk_payment_allocations` and `mk_disputes` — the
    entities a single-seller shop does not have.
 2. **The design systems are five different systems.** Palette, type pairing, radius,
-   motion duration and layout rhythm differ per archetype; the comparison in §7 shows
+   motion duration and layout rhythm differ per archetype; the comparison in §8 shows
    the measured values.
 
 ---
@@ -198,7 +202,7 @@ check is in the service layer and is exercised by the suite.
 **Blueprint selected:** archetype 14 (Real estate). References consulted:
 `references/industry-archetypes.md` (archetype 14), `references/seo-and-content.md`,
 `references/authentication-and-rbac.md`, `references/admin-dashboard-blueprint.md`.
-There is **no worked example** for real estate in the package — a gap recorded in §6.
+There is **no worked example** for real estate in the package — a gap recorded in §7.
 
 **Verdict of the routing:** *"No cart; application flow."* There is no product model,
 no basket, no payment. The conversion action is a viewing request that becomes a lead.
@@ -303,7 +307,46 @@ test adapter (`status = 'test_succeeded'`) and the checkout screen says so.
 
 ---
 
-## 6. Findings that fed back into the skill
+## 6. Route-level suite — 52 checks over HTTP
+
+The per-application suites in §2–§5 call the service layer directly. That is the right
+level for asserting a rule, and it is blind to a whole class of defect: **a route whose
+code is correct but whose database role does not hold the privilege it needs**. A missing
+`GRANT` is invisible to a service-layer test, because that test runs as the owner, not as
+the role the HTTP request runs as.
+
+`tools/smoke-scenarios.mjs` closes the gap. It drives the five applications over HTTP the
+way a browser does — public pages, a sign-in that sets a session cookie, a write that must
+succeed, and a write that must be **refused** — and it asserts on the response, not on the
+database.
+
+| Application | Checks | What it covers |
+|---|---|---|
+| Portfolio | 11 | home, work index, a published project, a draft project, the contact form's accept and reject paths, sign-in, the admin console, a signed-in admin console |
+| AI SaaS | 9 | home, pricing, the API-key page, a signed-in console, run history, a run refused when the quota is exhausted, a wrong password |
+| Restaurant | 9 | home, menu, a dish, the reservation form, a party that does not fit the slot, the confirmation, sign-in, the admin book, a host refused the kitchen board |
+| Real estate | 9 | home, results, a published listing, an expired listing that 404s, the viewing request's accept and reject paths, sign-in, the agent pipeline |
+| Marketplace | 14 | home, discover, a listing, buyer sign-in, add to cart, the cart, checkout, the order list, seller sign-in, the seller dashboard, operator sign-in, the operator console |
+
+**52 checks, 52 passing.** The suite is a CI job (`scenarios` in
+`.github/workflows/validate-skill.yml`), so a lost privilege is a red build rather than a
+page that quietly returns 500.
+
+### Three defects it found
+
+| # | Defect | Symptom | Root cause | Fix |
+|---|---|---|---|---|
+| 1 | `mk_anon` had no privilege on `mk_buyers` | every buyer page — basket, orders, checkout — returned **500**; the log said `permission denied for table mk_buyers` | resolving the buyer's session reads the buyer row, and the role could not read that table at all | `GRANT SELECT ON mk_buyers TO mk_anon`. The `mk_buyers_self` row policy already limits the role to its own row, so an anonymous caller still sees nothing |
+| 2 | `mk_seller` had no privilege on `mk_orders` | the seller dashboard could not show its own order lines | *correct in principle* — an order row carries the buyer's identity and the cross-maker total, so the role must not read the table | a narrow `app.seller_order_lines()` (`SECURITY DEFINER`) returning only the seller's own lines plus the two columns a seller legitimately needs, `order_reference` and `order_status`. The role is granted nothing on `mk_orders` |
+| 3 | the real estate agent dashboard returned **500** | `Objects are not valid as a React child (found: [object Date])` | a PostgreSQL `date` column arrives in Node as a JavaScript `Date`, and React cannot render that | the listing queries cast `v.requested_date::text` and `v.created_at::text`, so the server sends a string |
+
+The third is the most instructive: no privilege is wrong, no policy is wrong, and the
+database behaves exactly as documented. The fault is that a driver type and a rendering
+component disagreed — and only a request that actually rendered the value could find it.
+
+---
+
+## 7. Findings that fed back into the skill
 
 Phase 7 runs after the skill is refined, so the findings below were fed **back** into
 the package. They are not cosmetic; each one would have cost a future build real time.
@@ -318,10 +361,13 @@ the package. They are not cosmetic; each one would have cost a future build real
 | 6 | PostgreSQL refuses a migration file that starts with a UTF-8 BOM, and PowerShell's `Set-Content -Encoding UTF8` writes one. The error message names an encoding, not a BOM, so it costs time. | `references/runtime-fallbacks.md` gained the note |
 | 7 | There is **no worked example for real estate or portfolio**, and the worked examples are the fastest way to understand a blueprint's shape. Both were written as scenarios and now exist as applications. | `examples/` gained two more scenarios in the release; the package gained a pointer from the archetype entries |
 | 8 | The scenario workspaces needed a shared database-access layer and a shared session/HTTP layer, and copying them five times would have produced five places to fix the same bug. A small shared package was the right answer. | `references/backend-architecture.md` gained the "extract the shared data layer before you clone the app" rule |
+| 9 | A missing table privilege only fails at the request. The service-layer tests run as the owner, so they cannot see that the runtime role cannot read the table holding its own session row — every authenticated page returns 500 while 80 assertions stay green. | `references/database-design.md` gained §9.6 and `references/testing-and-quality-assurance.md` gained §2.3, on testing the route as the role it runs as |
+| 10 | A role that must see part of a table it may not read needs a narrow `SECURITY DEFINER` function, not a grant. Granting `SELECT` on the orders table to a seller would have leaked the buyer's identity and the cross-maker total. | `references/database-design.md` gained §9.7 with the working function |
+| 11 | A PostgreSQL `date` arrives in Node as a JavaScript `Date`, which React cannot render, so the page fails with `Objects are not valid as a React child` and the error never mentions the database. | `references/backend-architecture.md` gained §4.5 on serialising at the query |
 
 ---
 
-## 7. The five design systems are not the same design system
+## 8. The five design systems are not the same design system
 
 Measured from the shipped `globals.css` of each application:
 
@@ -339,17 +385,18 @@ to each other.
 
 ---
 
-## 8. Evidence
+## 9. Evidence
 
 | Artefact | Location |
 |---|---|
 | The five applications | `showcase/scenarios/apps/{portfolio,ai-saas,restaurant,real-estate,marketplace}` |
 | Shared packages | `showcase/scenarios/packages/{db-core,app-core}` |
 | Test suites | `apps/*/tests/*.test.ts` — 80 assertions |
+| Route-level suite | `tools/smoke-scenarios.mjs` — 52 HTTP checks over the five applications |
 | Screenshots (desktop 1440×900 and mobile 390×844) | `validation/scenario-results/screenshots/` — 40 images |
 | Capture report | `validation/scenario-results/capture-report.json` |
 | Per-scenario briefs | `apps/*/docs/project-brief.md` — the skill's Step 3 output for each scenario: classification, brand, design direction, journeys, page inventory, entities, backend decisions and the honest integration status |
-| Tooling | `showcase/scenarios/scripts/` and `tools/capture-scenarios.mjs` |
+| Tooling | `showcase/scenarios/scripts/`, `tools/capture-scenarios.mjs`, `tools/smoke-scenarios.mjs` and `tools/ci-scenarios.sh` |
 
 ### Running it
 
@@ -366,7 +413,7 @@ npm --prefix showcase/scenarios run build       --workspace scenario-marketplace
 
 ---
 
-## 9. Known limitations — stated, not hidden
+## 10. Known limitations — stated, not hidden
 
 1. **No payment processor.** The marketplace records a labelled test payment; the SaaS
    models subscription state without billing. Neither charges anything and neither
@@ -382,6 +429,10 @@ npm --prefix showcase/scenarios run build       --workspace scenario-marketplace
 6. **The scenario apps are slices, not complete products.** Each implements the
    archetype's distinctive mechanic and its security boundary; none is a full
    production build. The footwear showcase remains the full-featured reference.
-7. **The GitHub push is still outstanding.** The GitHub MCP server is registered but its
+7. **The route-level suite is a slice, not a crawler.** It checks the status code and the
+   key content of 52 requests, not every page of every application. It found three
+   privilege and serialisation defects that 80 database-level assertions had passed over,
+   but it would not find a broken link in a page it never requests.
+8. **The GitHub push is still outstanding.** The GitHub MCP server is registered but its
    OAuth authorisation is incomplete (`authState: needs_auth`), so the repository has
    not been pushed. The exact commands are in `validation/final-acceptance-report.md` §6.

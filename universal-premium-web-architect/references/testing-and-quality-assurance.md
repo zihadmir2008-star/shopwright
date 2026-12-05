@@ -115,6 +115,40 @@ checkout → order confirmation.
 **Admin critical journey:** sign in → manage a product → update an order → the audit log
 shows the change.
 
+### 2.3 Test the route as the role it runs as
+
+A service-layer suite calls your functions directly, and your functions usually run as
+the database owner. The HTTP request does not. The gap between those two facts is where
+a whole class of defect lives:
+
+- a role with no `SELECT` on the table that holds its own session row — every
+  authenticated page returns 500, and every service-layer test passes;
+- a role that needs to see part of a table it may not read, where the fix belongs in a
+  narrow `SECURITY DEFINER` function rather than in a grant;
+- a column the driver returns as a `Date` or a `numeric` string, which only breaks
+  when a component renders it.
+
+So add a route-level suite that drives the real HTTP surface with the real runtime
+role, and assert on the **response**, not on the database:
+
+```
+public page            → 200 and the expected marker in the body
+signed-in page         → 200 with the session cookie
+write that must succeed→ 2xx and the row it claims to have written
+write that must fail   → 4xx, not 500 and not a stack trace
+```
+
+The refusal cases are the ones that earn their keep. A route that always returns 200
+passes a naive smoke test; a route that returns 500 on a missing privilege or a
+missing grant passes it too. Assert the status code *and* one piece of expected
+content, so a page that renders an error boundary still fails.
+
+Build it as one script that starts the app, walks the routes, and exits non-zero on
+the first mismatch, so it can run in CI as a job rather than as a note in a report.
+`tools/smoke-scenarios.mjs` in the reference release is a working example: 52 checks
+across five applications, which found three defects that 80 database-level assertions
+had passed over.
+
 ---
 
 ## 3. Vitest setup

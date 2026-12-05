@@ -57,6 +57,9 @@ jobs:
         working-directory: showcase/footwear-store
         run: npm ci
 
+      - name: Restore blocked install scripts
+        run: node tools/run-postinstalls.mjs showcase/footwear-store
+
       - name: Typecheck
         working-directory: showcase/footwear-store
         run: npm run typecheck
@@ -68,17 +71,35 @@ jobs:
           # The showcase needs a PostgreSQL server. Start one as a service.
           sudo systemctl start postgresql || true
           npm run db:start &
-          # Wait for the port with Node rather than `nc`, which is not present on
-          # every runner image.
-          for _ in $(seq 1 60); do
-            if node -e "require('net').connect(55432,'127.0.0.1').on('connect',()=>process.exit(0)).on('error',()=>process.exit(1))"; then
-              break
-            fi
-            sleep 2
-          done
+          # Wait for the server to answer a query, not merely to accept a socket:
+          # PostgreSQL binds its port before it finishes starting up, and a TCP
+          # connect is not a readiness check.
+          node ../../tools/wait-for-postgres.mjs 55432 .
           npm run db:migrate
           npm run db:seed
           npm test
+
+  scenarios:
+    name: Scenario applications (route level)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: showcase/scenarios/package-lock.json
+
+      - name: Install scenario dependencies
+        working-directory: showcase/scenarios
+        run: npm ci
+
+      - name: Restore blocked install scripts
+        run: node tools/run-postinstalls.mjs showcase/scenarios
+
+      - name: Build, start and exercise the five scenario applications
+        run: bash tools/ci-scenarios.sh
 
   release:
     name: Release package integrity

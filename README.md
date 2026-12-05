@@ -183,7 +183,7 @@ extra ones can actually fail — the old ones mostly could not.
 | `skill:frontmatter` | The frontmatter parses as YAML, not as a regex scrape |
 | `skill:metadata` | The `metadata` map is real and flat — this check **never executed** in v1.0.0 |
 | `skill:frontmatter-keys` | Unknown top-level keys are rejected |
-| `refs:integrity` | 399 internal references and every `#anchor` resolve |
+| `refs:integrity` | 401 internal references and every `#anchor` resolve |
 | `refs:orphans` | Every reference, template and example is routed from `SKILL.md` |
 | `secret:scan` | 20 credential shapes across 39 files, including dotfiles |
 | `secret:env` | A `.env` file in the package is a failure, not a shrug |
@@ -435,6 +435,7 @@ docs/
 ├── examples.md
 └── media/                         logo, hero, diagram, animation, screenshots
 tools/                             capture, comparison, art and GIF generators
+                                   plus the release, CI and scenario runners
 .github/workflows/validate-skill.yml
 ```
 
@@ -453,30 +454,55 @@ PASS  Check the package layout
 PASS  Check for committed secrets
 === job: showcase ===
 PASS  Install showcase dependencies
+PASS  Restore blocked install scripts
 PASS  Typecheck
 PASS  Unit and integration tests (RLS)
+=== job: scenarios ===
+PASS  Install scenario dependencies
+PASS  Restore blocked install scripts
+PASS  Build, start and exercise the five scenario applications
 === job: release ===
 PASS  Validate the extracted release archive
+
+11 passed, 0 failed, 8 skipped (host actions)
 ```
 
-Running it found a **real defect**: the release archive had been built with
-PowerShell's `Compress-Archive`, which writes entry names with backslashes. On
-a Linux runner `unzip` flattens those into single files whose names contain a
-backslash, so the release job's `find /tmp/pkg -name validate-skill.mjs` would
-have matched nothing and **CI would have failed**. `tools/package-skill.mjs`
-rebuilds the archive with forward-slash entries and a fixed timestamp, so the
-archive is now portable **and reproducible** — two runs over the same tree
-produce a byte-identical file.
+The `uses:` steps are host actions and are reported as **skipped**, not as passed.
+**The workflow has still never run on GitHub**, because the repository has not
+been pushed, so no CI badge is claimed anywhere in this repository.
 
-The workflow itself also stopped depending on `nc`, which is not present on
-every runner image, and now waits for the database port with Node.
+Running it found **three real defects** that would have failed on a runner:
+
+- The release archive had been built with PowerShell's `Compress-Archive`, which
+  writes entry names with backslashes. On a Linux runner `unzip` flattens those
+  into single files whose names contain a backslash, so the release job's
+  `find /tmp/pkg -name validate-skill.mjs` would have matched nothing and **CI
+  would have failed**. `tools/package-skill.mjs` rebuilds the archive with
+  forward-slash entries and a fixed timestamp, so the archive is now portable
+  **and reproducible** — two runs over the same tree produce a byte-identical
+  file.
+- npm 11 blocks dependency `postinstall` scripts by default, so a fresh
+  `npm ci` left esbuild without its native binary and the embedded PostgreSQL
+  without its hydrated links. The symptom pointed somewhere unhelpful:
+  `npm run db:migrate` failed with `command failed … tsx src/db/migrate.ts`,
+  which reads like a broken migration. `npm rebuild` does **not** lift the
+  block, so `tools/run-postinstalls.mjs` runs exactly those two scripts and
+  then verifies the artifacts.
+- The workflow waited for PostgreSQL with a **TCP connect**, which is not a
+  readiness check: PostgreSQL binds its port and *then* starts up, so the
+  connect succeeded while the first real query failed with `the database system
+  is starting up`. `tools/wait-for-postgres.mjs` asks the server a question and
+  waits for the answer.
+
+The workflow also stopped depending on `nc`, which is not present on every runner
+image.
 
 ### One command for the whole release
 
 ```
 $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
-PASS  Package the release archive         39 files -> 384,517 bytes
+PASS  Package the release archive         39 files -> 387,784 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
 PASS  Repository state                    12 commits, 518 tracked files, clean tree
 

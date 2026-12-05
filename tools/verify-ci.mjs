@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -146,6 +146,67 @@ function parseWorkflow() {
 }
 
 const results = [];
+
+/**
+ * Frees the ports this workflow uses before it runs.
+ *
+ * On a GitHub runner every job is a fresh virtual machine, so this never comes up.
+ * Locally it matters: the showcase job starts PostgreSQL in the background and
+ * leaves it running, and the embedded PostgreSQL binaries stay open for as long as
+ * the server holds them. The next run's `npm ci` then cannot delete that folder —
+ * `EPERM: operation not permitted, unlink` — and the whole job fails for a reason
+ * that has nothing to do with the workflow.
+ *
+ * So the local runner does what a runner does implicitly: it starts from a clean
+ * machine. The ports are the ones the workflow and the showcase use.
+ */
+const PORTS_IN_USE = [3000, 3101, 3102, 3103, 3104, 3105, 55432, 55440];
+
+function freePorts(ports) {
+  const freed = [];
+  if (process.platform !== 'win32') {
+    for (const port of ports) {
+      const listed = spawnSync('lsof', ['-ti', `tcp:${port}`], { encoding: 'utf8' });
+      if (listed.error) break; // lsof is not installed; nothing to free this way
+      const pids = (listed.stdout ?? '')
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean);
+      for (const pid of pids) {
+        spawnSync('kill', ['-9', pid]);
+        freed.push(port);
+      }
+    }
+    return freed;
+  }
+
+  const netstat = spawnSync('netstat', ['-ano', '-p', 'tcp'], { encoding: 'utf8' });
+  if (netstat.status !== 0) return freed;
+
+  const wanted = new Set(ports.map(String));
+  for (const line of netstat.stdout.split('\n')) {
+    const columns = line.trim().split(/\s+/);
+    if (columns.length < 5) continue;
+    const [protocol, local] = columns;
+    const state = columns[columns.length - 2];
+    const pid = columns[columns.length - 1];
+    if (protocol !== 'TCP' || state !== 'LISTENING') continue;
+    const port = local.slice(local.lastIndexOf(':') + 1);
+    if (!wanted.has(port)) continue;
+    const result = spawnSync('taskkill', ['/PID', pid, '/T', '/F'], { encoding: 'utf8' });
+    if (result.status === 0) freed.push(Number(port));
+  }
+  return freed;
+}
+
+{
+  const freed = freePorts(PORTS_IN_USE);
+  if (freed.length > 0) {
+    process.stdout.write(`freed ports already in use: ${[...new Set(freed)].sort((a, b) => a - b).join(', ')}\n`);
+    // Give the operating system a moment to release the file handles.
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+  }
+}
 
 for (const job of parseWorkflow()) {
   process.stdout.write(`\n=== job: ${job.name} ===\n`);

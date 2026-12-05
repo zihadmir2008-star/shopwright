@@ -272,19 +272,41 @@ allowed. Packages that ship a native binary through a postinstall step install
 successfully and then fail at runtime with a missing or corrupt binary.
 
 ```bash
-npm install install-scripts ls      # review what was skipped
-npm install install-scripts approve <package>
+npm install-scripts ls               # review what was skipped
+npm install-scripts approve <package> # allow one package
 ```
 
 Two that matter for the fallback stack:
 
 | Package | What the script does | Symptom if skipped |
 |---|---|---|
-| `esbuild` | places the platform binary | vitest fails to start |
+| `esbuild` | places the platform binary | `tsx` and `vitest` fail to start |
 | `embedded-postgres` | hydrates the PostgreSQL symlinks | the server starts and then cannot find `initdb` |
 
 A truncated download looks exactly like a skipped script: the package is present and
 the binary is the wrong size. Check the file size before changing any code.
+
+**`npm rebuild` does not lift the block.** It is subject to the same policy, so it
+leaves the binary missing while appearing to do something. `npm install-scripts approve
+--all` does work, but it approves every install script in the tree, which turns off a
+supply-chain protection to work around two known packages.
+
+Run the two scripts explicitly instead. This is dependency-free and works on every
+platform, and it should verify the artifact afterwards rather than trust the exit code:
+
+```js
+// tools/run-postinstalls.mjs — run after npm ci
+const { spawnSync } = require('node:child_process');
+spawnSync(process.execPath, ['node_modules/esbuild/install.js'], { stdio: 'inherit' });
+// then: node_modules/@esbuild/<platform>/esbuild --version must succeed, and
+// node_modules/embedded-postgres/node_modules/@embedded-postgres/<platform>/native/bin/
+// must contain initdb and postgres
+```
+
+The symptom of a skipped `esbuild` script is worth recognising, because it points
+somewhere unhelpful: `npm run db:migrate` fails with `command failed … tsx
+src/db/migrate.ts`, which reads like a bug in the migration rather than a missing
+binary.
 
 ### 7.3 PowerShell 5.1 has no `&&` and no `||`
 

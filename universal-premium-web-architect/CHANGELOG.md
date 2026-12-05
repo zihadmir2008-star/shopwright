@@ -6,8 +6,9 @@ Validated against two production builds: the premium footwear storefront (36 rou
 a 34-table schema, working RLS, a role-based admin and a 61-check end-to-end suite)
 **and** a five-application multi-industry acceptance run (AI SaaS, restaurant,
 marketplace, real estate and portfolio — 80 database-backed assertions across five
-separate Next.js applications, 20/20 gates green). Every change below was made
-because a build found a real problem.
+separate Next.js applications, plus 52 route-level HTTP checks that drive each
+application as the database role it actually runs as, 20/20 gates green). Every change
+below was made because a build found a real problem.
 
 ### Fixed
 
@@ -42,6 +43,18 @@ because a build found a real problem.
 - **PostgreSQL refuses a migration file that starts with a UTF-8 BOM**, which is
   exactly what PowerShell's `Set-Content -Encoding UTF8` writes. The error names
   an encoding, not a BOM. Documented, with the one-line fix.
+- **A missing table privilege only fails at the request.** A service-layer suite runs as
+  the database owner, so it cannot see that the runtime role has no `SELECT` on the
+  table holding its own session row. Every authenticated page returned 500 while 80
+  database-level assertions stayed green. The rule and the route-level test that
+  catches it are now in the schema and testing references.
+- **A role that may not read a table needs a narrow read function.** A seller must see
+  its own order lines, but an order row carries the buyer's identity and the
+  cross-maker total, so granting `SELECT` on orders would leak both. The narrow
+  `SECURITY DEFINER` function is now documented.
+- **A PostgreSQL `date` arrives in Node as a JavaScript `Date`,** which React cannot
+  render. The page failed with `Objects are not valid as a React child` and the error
+  never mentioned the database. The query now casts at the boundary.
 - **The canonical table vocabulary.** `references/database-design.md`,
   `references/ecommerce-blueprint.md` and `references/admin-dashboard-blueprint.md`
   used three different names for the same tables (`variants` / `product_variants`,
@@ -85,8 +98,14 @@ because a build found a real problem.
   rather than left to be rediscovered.
 - **`references/backend-architecture.md` §16** — monorepos, shared packages and
   the module-resolution traps.
+- **`references/backend-architecture.md` §4.5** — serialising dates and other
+  driver-native types at the query, so a `Date` never reaches a component.
+- **`references/testing-and-quality-assurance.md` §2.3** — testing a route as the
+  database role it actually runs as, which is the only level at which a missing
+  grant is visible.
 - **`references/runtime-fallbacks.md` §7** — the Windows and encoding traps, plus
-  the npm install-script behaviour that silently breaks a fallback stack.
+  the npm install-script behaviour that silently breaks a fallback stack, and the
+  fact that `npm rebuild` does not lift npm 11's block.
 - **`references/runtime-fallbacks.md`** — the ordered fallback plan for when
   Supabase, Docker or provider credentials are unavailable: a real local
   PostgreSQL with the same schema and the same RLS, first-party session auth,

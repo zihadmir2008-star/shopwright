@@ -433,6 +433,34 @@ Pure, no I/O, exhaustively unit-testable. The **same function** is used by the c
 
 Store and compute money as **integer minor units** plus a **currency code**. Never use `Number`, `parseFloat`, or arithmetic on decimal strings for money. Parse decimal input with a strict regex (`/^\d+(\.\d{1,2})?$/`), convert to integer minor units, and format with `Intl.NumberFormat`. Round tax and shipping at a single documented point (the total line) and record the rounding basis in `store_settings`. Helpers live in `src/server/lib/money.ts`.
 
+### 4.5 A date column is not a string
+
+`node-postgres` returns a PostgreSQL `date`, `timestamp` and `timestamptz` as a
+JavaScript `Date`. A `Date` is not renderable by React, and the failure arrives far
+from its cause: the page renders `Objects are not valid as a React child (found:
+[object Date])`, the route returns 500, and nothing in the message mentions the
+database.
+
+Serialise at the query, not at the component:
+
+```sql
+SELECT o.id, o.reference,
+       o.placed_at::text AS placed_at,
+       o.delivery_date::text AS delivery_date
+  FROM orders o
+ WHERE o.id = $1;
+```
+
+`::text` produces an ISO-8601 string that crosses the server boundary unchanged, and
+the component formats it for display. Keep the cast in the query rather than in a
+shared mapper, so a new column cannot be added to a `SELECT *` without someone
+noticing that it arrives as a `Date`.
+
+The same rule covers everything else the driver hands back as an object: `numeric`
+arrives as a string, `int8` may arrive as a string, and `json` arrives already
+parsed. Give each a deliberate type at the boundary rather than discovering what the
+driver chose in a rendering error.
+
 ---
 
 ## 5. Validation with Zod

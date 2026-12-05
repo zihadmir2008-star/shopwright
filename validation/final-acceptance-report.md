@@ -22,6 +22,7 @@ number.
 | RLS tests | **19 / 19 passing** against a real PostgreSQL 19 |
 | End-to-end tests | **61 / 61 passing** |
 | Scenario applications | 5 further apps — portfolio, AI SaaS, restaurant, real estate, marketplace — **80 / 80 assertions, 20/20 gates** |
+| Route-level suite | **52 / 52 HTTP checks** across the five scenario apps, driven as the database role each one really runs as — found 3 defects the 80 database-level assertions had passed over (§3.7) |
 | Visual comparison | 25 matched-viewport pairs, **mean rubric score 83 / 100** (two comparison runs) |
 | Visual similarity target (≥ 90) | **Not met on any of the 5 pages** — shop and product are closest at 89 (§4) |
 | GitHub release | **Not published** — see §6 |
@@ -39,9 +40,9 @@ number.
 | 4 · Admin | ✅ Complete | 13 modules, 8 roles, server-enforced; refusal paths verified by the E2E suite |
 | 5 · Backend, database, security | ✅ Complete | Migrations, RLS, session auth, server-authoritative money, 19 isolation tests |
 | 6 · Visual comparison | ✅ Complete | 25 pairs × 2 runs, side-by-side composites, difference maps, scored rubric — **mean 83/100, below the 90 target** (§4) |
-| 7 · Multi-industry scenarios | ✅ Complete | Five applications built in `showcase/scenarios/` — **80/80 assertions, 20/20 gates**; 40 screenshots; per-scenario evidence in `validation/scenario-results/scenario-report.md` |
+| 7 · Multi-industry scenarios | ✅ Complete | Five applications built in `showcase/scenarios/` — **80/80 assertions, 20/20 gates**; 40 screenshots; plus a **52-check route-level suite** over HTTP that found 3 defects the database-level assertions had missed; per-scenario evidence in `validation/scenario-results/scenario-report.md` |
 | 8 · Automated QA | ✅ Complete | Typecheck clean, lint clean, 19 unit/integration, 61 E2E, production build verified |
-| 9 · Skill refinement | ✅ Complete | 13 content defects and 16 validator weaknesses fixed; `references/runtime-fallbacks.md` added; **8 further runtime findings from the scenario run folded back in**, plus two new worked examples |
+| 9 · Skill refinement | ✅ Complete | 16 content defects and 16 validator weaknesses fixed; `references/runtime-fallbacks.md` added; **11 runtime findings from the scenario run folded back in**, plus two new worked examples |
 | 10 · Release package | ✅ Complete | `universal-premium-web-architect-v1.1.0.zip`, 39 files, validator passes on the extracted copy |
 | 11 · GitHub release | ❌ Blocked | No credentials and no usable GitHub tooling in this environment (§6) |
 | 12 · Final audit | ✅ Complete | This report |
@@ -199,6 +200,35 @@ the defects found and the limitations, is in
 [`validation/scenario-results/scenario-report.md`](scenario-results/scenario-report.md).
 40 screenshots are in `validation/scenario-results/screenshots/`.
 
+**The route-level suite.** The suites above call the service layer, which runs as the
+database owner. That is blind to a whole class of defect: a route whose code is
+correct but whose runtime role does not hold the privilege it needs. A second suite
+drives the real HTTP surface with the real role and asserts on the response.
+
+```
+$ node tools/smoke-scenarios.mjs
+52 passed, 0 failed
+```
+
+| Application | Checks | What it drives |
+|---|---|---|
+| Portfolio | 11 | public pages, a published and a draft project, the contact form's accept and reject paths, sign-in, the admin console |
+| AI SaaS | 9 | home, pricing, the API-key page, a signed-in console, a run refused when the quota is exhausted, a wrong password |
+| Restaurant | 9 | home, menu, a dish, the reservation form, a party that does not fit the slot, a host refused the kitchen board |
+| Real estate | 9 | home, results, a published listing, an expired listing that 404s, the viewing request's accept and reject paths, the agent pipeline |
+| Marketplace | 14 | home, discover, a listing, buyer sign-in, cart, checkout, orders, the seller dashboard, the operator console |
+
+It found three defects that all 80 database-level assertions had passed over:
+
+| # | Defect | Symptom | Root cause | Fix |
+|---|---|---|---|---|
+| 1 | `mk_anon` had no privilege on `mk_buyers` | every buyer page returned **500**; the log said `permission denied for table mk_buyers` | resolving the buyer's session reads the buyer row, and the role could not read that table | `GRANT SELECT ON mk_buyers TO mk_anon` — the `mk_buyers_self` row policy already limits the role to its own row |
+| 2 | `mk_seller` had no privilege on `mk_orders` | the seller dashboard could not show its own order lines | *correct in principle* — an order row carries the buyer's identity and the cross-maker total | a narrow `app.seller_order_lines()` (`SECURITY DEFINER`); the role is granted nothing on `mk_orders` |
+| 3 | the real estate agent dashboard returned **500** | `Objects are not valid as a React child (found: [object Date])` | a PostgreSQL `date` arrives in Node as a JavaScript `Date` | the listing queries cast `v.requested_date::text` and `v.created_at::text` |
+
+The suite is a CI job (`scenarios` in `.github/workflows/validate-skill.yml`), so a
+lost privilege is a red build rather than a page that quietly returns 500.
+
 ### 3.8 CI workflow
 
 The brief says the workflow must actually execute successfully before its badge is
@@ -209,7 +239,7 @@ workflow to drift. The `uses:` steps are host actions and are reported as
 skipped, not as passed. The full report is in
 [`validation/ci/ci-verification.json`](ci/ci-verification.json).
 
-**Running it found a real defect that would have failed on GitHub.**
+**Running it found three real defects that would have failed on GitHub.**
 
 ```
 $ node tools/verify-ci.mjs
@@ -219,25 +249,33 @@ PASS  Check the package layout
 PASS  Check for committed secrets
 === job: showcase ===
 PASS  Install showcase dependencies
+PASS  Restore blocked install scripts
 PASS  Typecheck
 PASS  Unit and integration tests (RLS)
+=== job: scenarios ===
+PASS  Install scenario dependencies
+PASS  Restore blocked install scripts
+PASS  Build, start and exercise the five scenario applications
 === job: release ===
 PASS  Validate the extracted release archive
 
-7 passed, 0 failed, 6 skipped (host actions)
+11 passed, 0 failed, 8 skipped (host actions)
 ```
 
 | # | Defect | Detection | Fix |
 |---|---|---|---|
-| 15 | The release archive was built with PowerShell's `Compress-Archive`, which writes ZIP entry names with **backslashes**. The format requires forward slashes. | The release job's `unzip` warned: `appears to use backslashes as path separators`, and `find /tmp/pkg -name validate-skill.mjs` then matched nothing, so the step exited 1 | `tools/package-skill.mjs` writes the archive itself, with forward-slash entry names, a fixed timestamp and sorted entries — so the archive is now portable **and reproducible** (two runs produce a byte-identical file) |
-| 16 | The workflow waited for the database with `nc -z`, and `nc` is not present on every runner image | The local runner failed with `nc: command not found` | The wait now uses a one-line Node socket check, and Node is guaranteed because the job sets up Node first |
+| 17 | The release archive was built with PowerShell's `Compress-Archive`, which writes ZIP entry names with **backslashes**. The format requires forward slashes. | The release job's `unzip` warned: `appears to use backslashes as path separators`, and `find /tmp/pkg -name validate-skill.mjs` then matched nothing, so the step exited 1 | `tools/package-skill.mjs` writes the archive itself, with forward-slash entry names, a fixed timestamp and sorted entries — so the archive is now portable **and reproducible** (two runs produce a byte-identical file) |
+| 18 | The workflow waited for the database with `nc -z`, and `nc` is not present on every runner image | The local runner failed with `nc: command not found` | The wait now uses a one-line Node socket check, and Node is guaranteed because the job sets up Node first |
+| 19 | npm 11 blocks dependency `postinstall` scripts by default, so a fresh `npm ci` left esbuild without its native binary and embedded-postgres without its hydrated links | The scenarios job failed at `npm run db:migrate` with `command failed … tsx src/db/migrate.ts` — a message that reads like a broken migration | `tools/run-postinstalls.mjs` runs exactly those two scripts explicitly and then verifies the artifacts. `npm rebuild` does **not** lift the block, and `npm install-scripts approve --all` would disable a supply-chain protection to work around two known packages |
+| 20 | The workflow waited for PostgreSQL with a **TCP connect**, which is not a readiness check: PostgreSQL binds its port and then starts up, so the connect succeeds while the first real query fails | The showcase and scenarios jobs both failed with `the database system is starting up`, inside the migration | `tools/wait-for-postgres.mjs` asks the server a question (`SELECT 1`) and waits for the answer, retrying on any error |
 
-Two further failures in the local run were **Windows-only and not workflow
-defects**: `npm ci` cannot delete `node_modules/@embedded-postgres/windows-x64`
-while the local PostgreSQL server holds those binaries open (`EPERM: operation
-not permitted, unlink`), and Git Bash has no `nc`. On a Linux runner neither
-applies. The local verification was therefore re-run with the local database
-stopped.
+One earlier failure was **Windows-only and not a workflow defect**: `npm ci` cannot
+delete `node_modules/@embedded-postgres/windows-x64` while the local PostgreSQL server
+holds those binaries open (`EPERM: operation not permitted, unlink`). Git Bash also has
+no `nc`. Neither applies on a Linux runner. The local runner now frees the ports the
+workflow uses before it starts — on GitHub every job is a fresh virtual machine, so
+this is implicit there — which makes the local verification repeatable instead of
+dependent on a manually stopped database.
 
 The archive is now re-checked independently of the workflow: it extracts to 39
 files in the correct nested tree and the validator reports **65 passed, 0
@@ -387,14 +425,19 @@ The blocker, precisely:
   profile report `authorized`, so the mechanism works — GitHub's OAuth consent
   simply has not been granted for this profile;
 - because the server is unauthorised, **no `mcp__github__*` tools are exposed to
-  this session**: `tool_search` for GitHub returns zero hits, and
-  `mcode-tools connector tools --keyword github` returns
-  `{"tools": [], "partial": false, "provider_failures": []}`.
+  this session**: `tool_search` for GitHub returns zero hits, and the connector
+  catalogue — listed in full, unfiltered — contains exactly two providers
+  (`matrix` and `email_workbench_credentials`) and **zero** occurrences of
+  "github": `mcode-tools connector tools` returns `{"tools": [],
+  "partial": false, "provider_failures": []}` for the keywords `github` and
+  `repository`.
 
 **One user action unblocks it:** authorise the GitHub MCP server in the desktop
 app's MCP settings (the same place the Supabase and Cloudflare servers are
 authorised). The tools then appear in this session and the publish can be done
-from here.
+from here. The GitHub plugin reports itself as installed and ready, but a
+plugin that has not been granted OAuth consent exposes no tools, so "ready" in
+the plugin list is not the same thing as authorised.
 
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
@@ -430,7 +473,7 @@ repository root. Suggested topics, if publishing through the API:
 
 ---
 
-## 7 · The thirteen defects the build found in the skill
+## 7 · The sixteen defects the build found in the skill
 
 Every one of these was found by running the skill, not by reading it.
 
@@ -449,6 +492,9 @@ Every one of these was found by running the skill, not by reading it.
 | 11 | The skill had no answer for "Supabase is unreachable" | `references/runtime-fallbacks.md` added |
 | 12 | The validator's `metadata` check never executed | A real YAML-subset parser replaced the regex scrape |
 | 13 | The validator's coverage checks could pass on mechanically-shaped stubs | Coverage now requires distinct named entries, and failures fail |
+| 14 | A missing table privilege only fails at the request. The service-layer tests run as the database owner, so they cannot see that the runtime role cannot read the table holding its own session row — every authenticated page returned 500 while 80 assertions stayed green | `database-design.md` §9.6, and `testing-and-quality-assurance.md` §2.3 on testing a route as the role it runs as |
+| 15 | A role that may not read a table needs a narrow read function, not a grant. A seller needs its own order lines, but an order row carries the buyer's identity and the cross-maker total, so granting `SELECT` on orders would leak both | `database-design.md` §9.7, with the working `SECURITY DEFINER` function |
+| 16 | A PostgreSQL `date` arrives in Node as a JavaScript `Date`, which React cannot render. The page failed with `Objects are not valid as a React child` and the error never mentioned the database | `backend-architecture.md` §4.5 — serialise at the query |
 
 The sixteen validator weaknesses found by audit — broad secret patterns,
 dotfile scanning, `.env` rejection, anchor resolution, orphan references, file
@@ -466,6 +512,11 @@ node universal-premium-web-architect/scripts/validate-skill.mjs
 # the whole local release sequence in one command
 node tools/release.mjs               # validate, package, verify the archive, report the tree
 node tools/release.mjs --ci          # the same, and execute the CI workflow locally
+node tools/verify-ci.mjs             # just the CI workflow, executed locally
+
+# after a fresh npm ci, npm 11 has blocked two install scripts
+node tools/run-postinstalls.mjs showcase/scenarios
+node tools/wait-for-postgres.mjs 55440 showcase/scenarios   # readiness, not a TCP connect
 
 # the showcase
 cd showcase/footwear-store
@@ -492,6 +543,9 @@ npm --prefix showcase/scenarios run db:migrate --workspaces
 npm --prefix showcase/scenarios run db:seed --workspaces
 npm --prefix showcase/scenarios run test --workspaces      # 80 assertions
 node tools/capture-scenarios.mjs                          # 40 screenshots
+
+# the route-level suite — drives each app over HTTP as its real database role
+node tools/smoke-scenarios.mjs                             # 52 checks
 ```
 
 ---
@@ -504,8 +558,11 @@ security on every table, 8 roles, 13 permissions, server-authoritative money,
 a separate admin back-office, and 80 automated checks that pass — plus **five
 further applications in five other industries**, 80 more assertions, each built
 from the same skill and each proving it selected the right archetype rather than
-a re-skinned storefront. Every defect the skill had was found by these builds and
-fixed in the skill.
+a re-skinned storefront. A further 52 route-level checks drive those five
+applications over HTTP as the database role each one really runs as; they found
+three defects the 80 database-level assertions had passed over, and those three
+are now fixed in the skill. Every defect the skill had was found by these builds
+and fixed in the skill.
 
 **What this release is not.** It is not a demonstration of all twenty archetypes —
 five of the twenty are built and tested; the other fifteen exist as blueprints and

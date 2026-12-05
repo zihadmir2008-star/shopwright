@@ -1,8 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const REL =
-  'D:/Organized/01_Coding_Projects/Skills Dev/E-commerce Web Build Skill/universal-premium-web-architect-release';
+/**
+ * A one-shot migration of the report numbers after the second visual comparison
+ * run. Every edit below has already been applied, so re-running it reports
+ * `NOT FOUND` and changes nothing — it is kept as the record of what moved.
+ */
+const REL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const edits = [
   {

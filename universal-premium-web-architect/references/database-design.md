@@ -1080,3 +1080,74 @@ collide on the second `CREATE ROLE`, and the second application then silently
 assumes the first one's policies. Prefix every role with the application's namespace
 — `saas_anon`, `rest_anon`, `mk_anon` — and keep the table grants per-database, which
 PostgreSQL already does for you.
+
+### 9.6 A missing grant only fails at the request, not at the migration
+
+PostgreSQL does not check a `GRANT` against the queries that will use it. A role that
+never receives a privilege on a table is a perfectly valid schema — right up until a
+route reads that table under that role and the request returns 500.
+
+The classic instance is the session row. A request handler identifies the caller by
+reading the row that holds the session, under the **runtime** role. If that role has no
+`SELECT` on the table, every authenticated page fails, while the service-layer tests
+still pass — those run as the owner, not as the role the request runs as.
+
+```sql
+-- The runtime role must be able to read the row that identifies the caller.
+-- The row policy is what limits it to that caller's own row.
+GRANT SELECT ON customers TO app_anon;
+
+CREATE POLICY customers_self ON customers
+  FOR SELECT USING (id = app.current_customer_id());
+```
+
+Two rules follow.
+
+1. **Audit each role's reachable table set, not only its policies.** A policy on a table
+   the role cannot reach is dead code; a table the role can reach with no policy is
+   open. Read `information_schema.role_table_grants` for every role and walk the routes
+   that use it. Note that a table granted only at column level is absent from that view,
+   so a role can look unable to reach a table it can in fact read some columns of.
+2. **Test at the HTTP boundary.** A suite that calls the service layer as the owner
+   cannot see a missing grant. A suite that drives the route as the role it runs as can.
+
+### 9.7 A role that may not read a table gets a narrow read function
+
+Sometimes the correct privilege is "none", and the role still needs to see part of the
+table's content. A seller must see its own order lines; an order row also carries the
+buyer's identity and the total across every maker, so granting the seller `SELECT` on
+`orders` leaks both.
+
+Do not grant the privilege and lean on a policy. Write a function that returns exactly
+the columns the role may see, and let `SECURITY DEFINER` do the privileged read:
+
+```sql
+CREATE OR REPLACE FUNCTION app.seller_order_lines()
+RETURNS TABLE (
+  id               uuid,
+  listing_id       uuid,
+  title_snapshot   text,
+  unit_price_cents int,
+  quantity         int,
+  commission_cents int,
+  order_reference  text,
+  order_status     text
+)
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = public, pg_temp
+AS $$
+  SELECT oi.id, oi.listing_id, oi.title_snapshot, oi.unit_price_cents,
+         oi.quantity, oi.commission_cents, o.reference, o.status
+    FROM order_items oi
+    JOIN orders o ON o.id = oi.order_id
+   WHERE oi.seller_id = app.current_seller_id()
+   ORDER BY o.created_at DESC
+$$;
+
+REVOKE ALL ON FUNCTION app.seller_order_lines() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION app.seller_order_lines() TO app_seller, app_staff;
+```
+
+The role holds no privilege on `orders` at all. The function *is* the boundary, so it
+has to be written defensively: `search_path` is pinned, `EXECUTE` is revoked from
+`PUBLIC` and granted only to the roles that need it, and the function filters by the
+caller's own identity rather than by anything the client supplied.
