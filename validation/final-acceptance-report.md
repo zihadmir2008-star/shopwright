@@ -395,6 +395,9 @@ committed; publishing needs one of the following.
 
 ### The exact remaining steps
 
+The `v1.1.0` tag **already exists locally** (created by `tools/release.mjs`), the
+working tree is clean and the archive is tracked, so publishing is a pure push:
+
 ```bash
 # 1. Authenticate (choose one)
 gh auth login                             # GitHub CLI
@@ -404,10 +407,9 @@ gh auth login                             # GitHub CLI
 # 2. From the repository root
 git remote add origin https://github.com/<you>/universal-premium-web-architect.git
 git push -u origin main
-
-# 3. Tag and publish
-git tag -a v1.1.0 -m "v1.1.0"
 git push origin v1.1.0
+
+# 3. Attach the archive to the release
 gh release create v1.1.0 \
   universal-premium-web-architect-v1.1.0.zip \
   --title "v1.1.0" \
