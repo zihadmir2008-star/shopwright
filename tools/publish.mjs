@@ -109,8 +109,16 @@ if (remote.code !== 0) {
   process.stdout.write(`remote ${REMOTE} already pointed at ${URL}\n`);
 }
 
+// The branch is pushed normally. The release tag is pushed with --force: it is
+// this tool's own tag, and it has to be able to move forward when the release
+// is re-cut against a newer commit (the tag must point at the tree the
+// release describes, not at an older one). The remote is a release tag, not a
+// shared branch history, so moving it is the intended operation.
 for (const ref of ['main', 'v1.1.0']) {
-  const push = git(['push', '--set-upstream', REMOTE, ref]);
+  const args = ref === 'v1.1.0'
+    ? ['push', '--force', '--set-upstream', REMOTE, ref]
+    : ['push', '--set-upstream', REMOTE, ref];
+  const push = git(args);
   if (push.code !== 0) fail(`pushing ${ref} failed:\n${push.out}`);
   process.stdout.write(`pushed ${ref}\n`);
 }
