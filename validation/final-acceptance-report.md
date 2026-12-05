@@ -44,7 +44,7 @@ number.
 | 8 · Automated QA | ✅ Complete | Typecheck clean, lint clean, 19 unit/integration, 61 E2E, production build verified |
 | 9 · Skill refinement | ✅ Complete | 16 content defects and 16 validator weaknesses fixed; `references/runtime-fallbacks.md` added; **11 runtime findings from the scenario run folded back in**, plus two new worked examples |
 | 10 · Release package | ✅ Complete | `universal-premium-web-architect-v1.1.0.zip`, 39 files, validator passes on the extracted copy |
-| 11 · GitHub release | ❌ Blocked | Nothing pushed. The GitHub MCP server is registered but unauthorised (`needs_auth`), the plugin is not installed, and the connector catalogue has no GitHub provider — **but the in-app browser holds a signed-in GitHub session**, so a browser route is open (§6) |
+| 11 · GitHub release | ❌ Blocked | Nothing pushed. The GitHub MCP server is registered but unauthorised (`needs_auth`), the plugin is not installed, and the connector catalogue has no GitHub provider. The in-app browser reached a GitHub dashboard once but its session is not signed in now, so the browser route still needs the user to sign in (§6) |
 | 12 · Final audit | ✅ Complete | This report |
 
 ---
@@ -454,17 +454,21 @@ app's MCP settings (the same place the Supabase and Cloudflare servers are
 authorised). The tools then appear in this session and the publish can be done
 from here.
 
-**There is a second route, and it is open.** The in-app browser carries a
-signed-in GitHub session — `github.com` loads the dashboard, not a sign-in
-page — so the repository can be created through it. Pushing 538 files then needs
-git credentials, and the route that may not require the account password is a
-**repository deploy key**: generate an SSH key pair locally, add the public key
-under the new repository's *Settings → Deploy keys* with write access, and push
-over SSH. GitHub's behaviour here has not been verified in this environment, so
-a password prompt is still possible — but the deploy key is repository-scoped
-and reversible, and it is removed after the push. The publish is ready to run
-this way; what it needs is for browser control to come back from the user,
-because the browser was taken over mid-flow.
+**There is a second route, and it is open — but it needs the user.** The in-app
+browser reached a signed-in GitHub dashboard on one check, so the profile can
+carry a session. It is not carrying one now: requesting `github.com/new`
+redirected to `https://github.com/login?return_to=…`, which is the sign-in
+form. The honest reading is that the session is not reliable, so this route
+needs the user to sign in on the browser tab before anything can be created.
+
+With a signed-in tab, the repository can be created there. Pushing 538 files
+then needs git credentials, and the route that may not require the account
+password is a **repository deploy key**: generate an SSH key pair locally, add
+the public key under the new repository's *Settings → Deploy keys* with write
+access, and push over SSH. GitHub's behaviour here has not been verified in this
+environment, so a password prompt is still possible — but the deploy key is
+repository-scoped and reversible, and it is removed after the push. The publish
+is ready to run this way; the sign-in is the only thing outstanding.
 
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
@@ -479,7 +483,8 @@ working tree is clean and the archive is tracked, so publishing is a pure push:
 gh auth login                             # GitHub CLI
 # or: set GITHUB_TOKEN and use the API
 # or: authorise the GitHub MCP server in the app, then ask the agent to publish
-# or: let the agent drive the signed-in browser and push over SSH
+# or: sign in on the browser tab, then let the agent create the repository and
+#     push over SSH with a repository-scoped deploy key
 
 # 2. From the repository root
 git remote add origin https://github.com/<you>/universal-premium-web-architect.git
