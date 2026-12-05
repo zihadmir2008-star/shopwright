@@ -170,6 +170,6 @@
   </g>
 
   <text x="60" y="736" class="caption">Every application asserts that the other archetypes' commerce model is absent — a generic storefront cannot pass a portfolio's suite.</text>
-  <text x="60" y="758" class="caption">160 automated assertions in total · 25 build gates green · the skill improved by every defect the builds exposed.</text>
+  <text x="60" y="758" class="caption">212 automated checks in total · 20 scenario gates green · the skill improved by every defect the builds exposed.</text>
   <text x="60" y="784" class="mono">docs/architecture.md · validation/scenario-results/scenario-report.md · validation/final-acceptance-report.md</text>
 </svg>

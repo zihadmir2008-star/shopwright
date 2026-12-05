@@ -37,7 +37,7 @@ number.
 | 1 · Install and use the skill | ✅ Complete | The skill was used to build the showcase in this repository; progressive disclosure implemented via the `SKILL.md` routing table |
 | 2 · Reference audit | ⚠️ Partial | NutroBite inspected in a real browser with measured geometry; audit and design specification written; **REA and Craft Anything were not executed** (§5) |
 | 3 · Main website | ✅ Complete | 30 storefront routes (catalogue, product, cart, checkout, account, wishlist, search, 12 content pages); 14 admin pages; 2 route handlers |
-| 4 · Admin | ✅ Complete | 13 modules, 8 roles, server-enforced; refusal paths verified by the E2E suite |
+| 4 · Admin | ✅ Complete | 11 navigation modules across 14 admin pages, 8 roles, server-enforced; refusal paths verified by the E2E suite |
 | 5 · Backend, database, security | ✅ Complete | Migrations, RLS, session auth, server-authoritative money, 19 isolation tests |
 | 6 · Visual comparison | ✅ Complete | 25 pairs × 2 runs, side-by-side composites, difference maps, scored rubric — **mean 83/100, below the 90 target** (§4) |
 | 7 · Multi-industry scenarios | ✅ Complete | Five applications built in `showcase/scenarios/` — **80/80 assertions, 20/20 gates**; 40 screenshots; plus a **52-check route-level suite** over HTTP that found 3 defects the database-level assertions had missed; per-scenario evidence in `validation/scenario-results/scenario-report.md` |
@@ -278,7 +278,7 @@ the build machine's own absolute paths, which appeared in seven one-shot
 tooling scripts, a captured test log and forty screenshot paths — including the
 operator's home directory. Those are now repository-relative, and a new CI step
 (`tools/check-machine-paths.mjs`) fails the build if one ever comes back. The
-tracked tree is 541 files and 20.7 MB, the largest file being a 1.7 MB GIF.
+tracked tree is 542 files and 20.7 MB, the largest file being a 1.7 MB GIF.
 
 One earlier failure was **Windows-only and not a workflow defect**: `npm ci` cannot
 delete `node_modules/@embedded-postgres/windows-x64` while the local PostgreSQL server
@@ -306,7 +306,7 @@ $ node tools/verify-clean-clone.mjs
 PASS  reset the existing clone
 PASS  hard-reset the existing clone
 PASS  clear the existing clone
-      541 tracked files in the clone
+      542 tracked files in the clone
 PASS  validate the skill package from the clone
 PASS  npm ci in showcase/footwear-store
 PASS  restore the blocked install scripts
@@ -315,7 +315,7 @@ PASS  npm ci in showcase/scenarios
 PASS  restore the blocked install scripts (scenarios)
 PASS  typecheck the five scenario applications
 
-the clone stands on its own: 541 tracked files, no untracked dependency.
+the clone stands on its own: 542 tracked files, no untracked dependency.
 ```
 
 A fresh clone installs and type-checks: the footwear showcase and all five
@@ -518,7 +518,7 @@ The repository-creation form is prepared and open in the browser panel: name
 `git ls-remote` against `https://github.com/zihadmir2008-star/universal-premium-web-architect.git`
 answers *"Repository not found"*, so nothing exists on GitHub yet.
 
-With the repository created, pushing 541 files needs git credentials, and the
+With the repository created, pushing 542 files needs git credentials, and the
 route that may not require the account password is a **repository deploy key**:
 generate an SSH key pair locally, add the public key under the repository's
 *Settings → Deploy keys* with write access, and push over SSH. GitHub's
@@ -605,7 +605,7 @@ repository root. Suggested topics, if publishing through the API:
 **The repository is ready to publish as-is.** It was audited for private data
 first: no credential, no environment file, no token; every email address is on
 a reserved `.test` or `.example` domain; the build machine's own absolute paths
-were removed from eight files. The tree is 541 files and 20.7 MB.
+were removed from eight files. The tree is 542 files and 20.7 MB.
 
 If the browser route is taken, the SSH key pair generated for it lives outside
 the repository — in `.publish-keys/`, next to the workspace rather than inside

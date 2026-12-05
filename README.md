@@ -206,10 +206,11 @@ admin navigation modules    11
 api handlers                1
 ```
 
-The showcase has **30 storefront pages** — home, shop, category, collection, product,
-cart, checkout, search, the six account pages and twelve content pages — plus a
-**14-page admin** whose navigation exposes **11 modules**, plus two route handlers
-(`/api/coupon` and the newsletter form). That is 46 route entries in total.
+The showcase has **30 storefront pages** — home, three catalogue pages, product, cart,
+checkout, search, wishlist, five account pages, three auth pages, twelve content
+pages and the order confirmation — plus a **14-page admin** whose navigation exposes
+**11 modules**, plus two route handlers (`/api/coupon` and the newsletter form).
+That is 46 route entries in total.
 
 ### Database and security
 
@@ -530,7 +531,7 @@ $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
 PASS  Package the release archive         39 files -> 388,162 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
-PASS  Repository state                    39 commits, 541 tracked files, clean tree
+PASS  Repository state                    40 commits, 542 tracked files, clean tree
 PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.
@@ -554,7 +555,7 @@ PASS  typecheck the showcase from the clone
 PASS  npm ci in showcase/scenarios
 PASS  typecheck the five scenario applications
 
-the clone stands on its own: 541 tracked files, no untracked dependency.
+the clone stands on its own: 542 tracked files, no untracked dependency.
 ```
 
 ---
