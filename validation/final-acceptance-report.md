@@ -563,16 +563,22 @@ one click on the prepared form.
 the `github.com/new` page reloaded and silently cleared the name and
 description, which would have turned a prepared draft into an accidental empty
 repository. GitHub's new-repository page reads its defaults from the query
-string, so the form is now opened as
+string, so the form is opened as
 
 ```
 https://github.com/new?name=universal-premium-web-architect&description=...
 ```
 
-and a reload restores exactly the same values. GitHub confirmed the result on
-the page: *"universal-premium-web-architect is available."*, visibility
-Public, description 261/350, no template, no README, no `.gitignore`, no
-licence.
+and opening *that* URL restores exactly the same values. GitHub confirmed the
+result on the page: *"universal-premium-web-architect is available."*,
+visibility Public, description 261/350, no template, no README, no
+`.gitignore`, no licence.
+
+One caveat, because it bit once: the browser tab can be restored from a
+suspended state with the bare `github.com/new` URL, which drops the query
+string and empties the form again. Opening the URL above is what puts the
+values back — so that URL is also the path for anyone completing the step in
+their own browser, and it is recorded here for exactly that reason.
 
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
