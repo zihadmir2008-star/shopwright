@@ -512,14 +512,23 @@ over SSH, scopes the key to this repository with a local `core.sshCommand`
 `v1.1.0` tag, and then reads the refs back from the remote rather than
 trusting the push output.
 
-**The GitHub App connection is intermittent.** For a few minutes the
-connector catalogue listed 133 GitHub tools — including `create_repository`,
-`push_files` and `create_or_update_file` — and the `github-workflow` skill
-appeared. Calling them failed with *"Connector tool_name … is not available"*,
-and the catalogue fell back to 17 tools with no GitHub provider. The plugin
-still reports `installed: false` and its App provider `disconnected`. That
-window is not a usable publish route, so the browser remains the one that
-works.
+**The GitHub App connection is intermittent, and is now closed.** For a few
+minutes the connector catalogue listed 133 GitHub tools — including
+`create_repository`, `push_files` and `create_or_update_file` — and the
+`github-workflow` skill appeared. Calling them failed with *"Connector
+tool_name … is not available"*, and the catalogue fell back. It has stayed at
+17 tools with no GitHub provider since, confirmed by a probe that fetched the
+catalogue and called `get_me` in the same breath, twelve times.
+
+The plugin layer agrees: `plugin_list` does not include `github`, and the
+marketplace entry reports `installed: false`, `readiness: needs-install`, App
+provider `disconnected`. The `github` **MCP server has been removed from the
+profile** — `mcp list` now returns only Supabase and Cloudflare, both
+`authorized`, where it previously returned a third entry named `github` with
+`authState: needs_auth`.
+
+So the browser is the only route that works, and the only outstanding step is
+one click on the prepared form.
 
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
