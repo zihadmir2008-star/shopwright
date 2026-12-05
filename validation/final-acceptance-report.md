@@ -477,6 +477,22 @@ it is removed after the push. The SSH key pair generated for this lives outside
 the repository, in `.publish-keys/` next to the workspace rather than inside the
 git tree, so it cannot be committed.
 
+**`tools/publish.mjs` does the push in one command.** It prints the public key
+to paste into the deploy-key form, waits for the repository to become reachable
+over SSH, scopes the key to this repository with a local `core.sshCommand`
+(the user's global git configuration is never touched), pushes `main` and the
+`v1.1.0` tag, and then reads the refs back from the remote rather than
+trusting the push output.
+
+**The GitHub App connection is intermittent.** For a few minutes the
+connector catalogue listed 133 GitHub tools — including `create_repository`,
+`push_files` and `create_or_update_file` — and the `github-workflow` skill
+appeared. Calling them failed with *"Connector tool_name … is not available"*,
+and the catalogue fell back to 17 tools with no GitHub provider. The plugin
+still reports `installed: false` and its App provider `disconnected`. That
+window is not a usable publish route, so the browser remains the one that
+works.
+
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
 
