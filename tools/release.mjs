@@ -122,13 +122,40 @@ if (WITH_CI) {
 }
 
 // 6. Tag the release locally. This is the last step that needs no credentials.
+//
+// A tag that already exists is not automatically correct. If the package changed
+// after the tag was made, the tag points at an older commit and publishing it
+// would ship the previous archive. The tag is moved only while it is
+// un-pushed — once a remote exists, moving a published tag is somebody else's
+// decision, so the script reports it instead.
 {
   const existing = await run('git', ['tag', '--list', 'v1.1.0']);
-  if (existing.out.trim()) {
-    record('Tag the release', true, 'v1.1.0 already exists');
-  } else {
+  const remotes = await run('git', ['remote']);
+
+  if (!existing.out.trim()) {
     const result = await run('git', ['tag', '-a', 'v1.1.0', '-m', 'v1.1.0']);
     record('Tag the release', result.code === 0, 'v1.1.0 created locally');
+  } else {
+    const tagged = await run('git', ['rev-list', '-n', '1', 'v1.1.0']);
+    const head = await run('git', ['rev-parse', 'HEAD']);
+    const isCurrent = tagged.out.trim() === head.out.trim();
+
+    if (isCurrent) {
+      record('Tag the release', true, 'v1.1.0 already exists and points at HEAD');
+    } else if (remotes.out.trim()) {
+      record(
+        'Tag the release',
+        false,
+        `v1.1.0 points at ${tagged.out.trim().slice(0, 8)}, not HEAD (${head.out.trim().slice(0, 8)}), and a remote exists — move it deliberately`,
+      );
+    } else {
+      const moved = await run('git', ['tag', '-f', '-a', 'v1.1.0', '-m', 'v1.1.0']);
+      record(
+        'Tag the release',
+        moved.code === 0,
+        `v1.1.0 was stale (${tagged.out.trim().slice(0, 8)}) and has been moved to HEAD — it was never pushed`,
+      );
+    }
   }
 }
 
