@@ -193,6 +193,53 @@ the defects found and the limitations, is in
 [`validation/scenario-results/scenario-report.md`](scenario-results/scenario-report.md).
 40 screenshots are in `validation/scenario-results/screenshots/`.
 
+### 3.8 CI workflow
+
+The brief says the workflow must actually execute successfully before its badge is
+presented as passing. `tools/verify-ci.mjs` reads
+`.github/workflows/validate-skill.yml`, extracts every `run:` block and executes
+it with bash exactly as a runner would — one source of truth, no copy of the
+workflow to drift. The `uses:` steps are host actions and are reported as
+skipped, not as passed. The full report is in
+[`validation/ci/ci-verification.json`](ci/ci-verification.json).
+
+**Running it found a real defect that would have failed on GitHub.**
+
+```
+$ node tools/verify-ci.mjs
+=== job: validate ===
+PASS  Validate the skill package
+PASS  Check the package layout
+PASS  Check for committed secrets
+=== job: showcase ===
+PASS  Install showcase dependencies
+PASS  Typecheck
+PASS  Unit and integration tests (RLS)
+=== job: release ===
+PASS  Validate the extracted release archive
+
+7 passed, 0 failed, 6 skipped (host actions)
+```
+
+| # | Defect | Detection | Fix |
+|---|---|---|---|
+| 15 | The release archive was built with PowerShell's `Compress-Archive`, which writes ZIP entry names with **backslashes**. The format requires forward slashes. | The release job's `unzip` warned: `appears to use backslashes as path separators`, and `find /tmp/pkg -name validate-skill.mjs` then matched nothing, so the step exited 1 | `tools/package-skill.mjs` writes the archive itself, with forward-slash entry names, a fixed timestamp and sorted entries — so the archive is now portable **and reproducible** (two runs produce a byte-identical file) |
+| 16 | The workflow waited for the database with `nc -z`, and `nc` is not present on every runner image | The local runner failed with `nc: command not found` | The wait now uses a one-line Node socket check, and Node is guaranteed because the job sets up Node first |
+
+Two further failures in the local run were **Windows-only and not workflow
+defects**: `npm ci` cannot delete `node_modules/@embedded-postgres/windows-x64`
+while the local PostgreSQL server holds those binaries open (`EPERM: operation
+not permitted, unlink`), and Git Bash has no `nc`. On a Linux runner neither
+applies. The local verification was therefore re-run with the local database
+stopped.
+
+The archive is now re-checked independently of the workflow: it extracts to 39
+files in the correct nested tree and the validator reports **65 passed, 0
+warnings, 0 failures** on the extracted copy.
+
+**The workflow has still never run on GitHub**, because the repository has not
+been pushed (§6). No CI badge is claimed anywhere in this repository.
+
 ---
 
 ## 4 · Where the visual target was missed, and why

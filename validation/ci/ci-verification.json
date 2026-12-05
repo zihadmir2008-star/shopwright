@@ -1,0 +1,101 @@
+{
+  "verifiedAt": "2026-12-05T07:25:02.641Z",
+  "bash": "C:\\Program Files\\Git\\bin\\bash.exe",
+  "passed": 7,
+  "failed": 0,
+  "skipped": 6,
+  "results": [
+    {
+      "job": "validate",
+      "step": "uses: actions/checkout@v4",
+      "status": "skipped",
+      "reason": "host action"
+    },
+    {
+      "job": "validate",
+      "step": "Set up Node",
+      "status": "skipped",
+      "reason": "host action"
+    },
+    {
+      "job": "validate",
+      "step": "Validate the skill package",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.2,
+      "tail": "\u001b[32mPASS\u001b[0m api:obsolete — No removed framework APIs referenced. | \u001b[32mPASS\u001b[0m65 passed\u001b[0m  \u001b[33mWARN\u001b[0m0 warning(s)\u001b[0m  \u001b[31mFAIL\u001b[0m0 failure(s)\u001b[0m | Skill package is valid."
+    },
+    {
+      "job": "validate",
+      "step": "Check the package layout",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0,
+      "tail": "package layout ok"
+    },
+    {
+      "job": "validate",
+      "step": "Check for committed secrets",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.1,
+      "tail": "no environment files committed"
+    },
+    {
+      "job": "showcase",
+      "step": "uses: actions/checkout@v4",
+      "status": "skipped",
+      "reason": "host action"
+    },
+    {
+      "job": "showcase",
+      "step": "uses: actions/setup-node@v4",
+      "status": "skipped",
+      "reason": "host action"
+    },
+    {
+      "job": "showcase",
+      "step": "Install showcase dependencies",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 21.3,
+      "tail": "npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js) | npm warn install-scripts | npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
+    },
+    {
+      "job": "showcase",
+      "step": "Typecheck",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 2.2,
+      "tail": "> footwear-store@0.1.0 typecheck | > tsc --noEmit"
+    },
+    {
+      "job": "showcase",
+      "step": "Unit and integration tests (RLS)",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 5.4,
+      "tail": "      Tests  19 passed (19) |    Start at  13:25:01 |    Duration  378ms (tests 64%, import 20%, transform 14%, worker 2%)"
+    },
+    {
+      "job": "release",
+      "step": "uses: actions/checkout@v4",
+      "status": "skipped",
+      "reason": "host action"
+    },
+    {
+      "job": "release",
+      "step": "uses: actions/setup-node@v4",
+      "status": "skipped",
+      "reason": "host action"
+    },
+    {
+      "job": "release",
+      "step": "Validate the extracted release archive",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.5,
+      "tail": "\u001b[32mPASS\u001b[0m api:obsolete — No removed framework APIs referenced. | \u001b[32mPASS\u001b[0m65 passed\u001b[0m  \u001b[33mWARN\u001b[0m0 warning(s)\u001b[0m  \u001b[31mFAIL\u001b[0m0 failure(s)\u001b[0m | Skill package is valid."
+    }
+  ]
+}

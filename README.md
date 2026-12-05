@@ -398,6 +398,39 @@ tools/                             capture, comparison, art and GIF generators
 .github/workflows/validate-skill.yml
 ```
 
+### The CI workflow actually runs
+
+The brief asks that the CI workflow be verified before its badge is presented as
+passing. `tools/verify-ci.mjs` reads `.github/workflows/validate-skill.yml`,
+extracts every `run:` block and executes it with bash exactly as the runner
+would — one source of truth, no copy of the workflow to drift.
+
+```
+$ node tools/verify-ci.mjs
+=== job: validate ===
+PASS  Validate the skill package
+PASS  Check the package layout
+PASS  Check for committed secrets
+=== job: showcase ===
+PASS  Install showcase dependencies
+PASS  Typecheck
+PASS  Unit and integration tests (RLS)
+=== job: release ===
+PASS  Validate the extracted release archive
+```
+
+Running it found a **real defect**: the release archive had been built with
+PowerShell's `Compress-Archive`, which writes entry names with backslashes. On
+a Linux runner `unzip` flattens those into single files whose names contain a
+backslash, so the release job's `find /tmp/pkg -name validate-skill.mjs` would
+have matched nothing and **CI would have failed**. `tools/package-skill.mjs`
+rebuilds the archive with forward-slash entries and a fixed timestamp, so the
+archive is now portable **and reproducible** — two runs over the same tree
+produce a byte-identical file.
+
+The workflow itself also stopped depending on `nc`, which is not present on
+every runner image, and now waits for the database port with Node.
+
 ---
 
 ## Industry coverage
