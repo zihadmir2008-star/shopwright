@@ -55,6 +55,12 @@ also works.
 ```bash
 cd showcase/footwear-store
 npm ci
+
+# npm 11 blocks dependency install scripts, and the embedded PostgreSQL needs
+# the one it ships. On Linux and macOS it creates the shared-library symlinks
+# that initdb and postgres load; on Windows it is a no-op, so the breakage
+# only ever shows up on a non-Windows machine.
+node ../../tools/run-postinstalls.mjs .
 ```
 
 ### The database

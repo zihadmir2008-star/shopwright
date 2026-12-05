@@ -371,6 +371,12 @@ node scripts/validate-skill.mjs
 cd showcase/footwear-store
 npm ci
 
+# npm 11 blocks dependency install scripts, and the embedded PostgreSQL needs
+# the one it ships. On Linux and macOS it creates the shared-library symlinks
+# that initdb and postgres load; on Windows it is a no-op, so the breakage
+# only ever shows up on a non-Windows machine.
+node ../../tools/run-postinstalls.mjs .
+
 # a real PostgreSQL, started locally — no Docker, no cloud account
 npm run db:start        # in one terminal
 npm run db:migrate      # in another
@@ -503,9 +509,9 @@ image.
 ```
 $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
-PASS  Package the release archive         39 files -> 387,784 bytes
+PASS  Package the release archive         39 files -> 388,162 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
-PASS  Repository state                    36 commits, 540 tracked files, clean tree
+PASS  Repository state                    38 commits, 540 tracked files, clean tree
 PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.

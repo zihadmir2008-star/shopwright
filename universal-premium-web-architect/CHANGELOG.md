@@ -55,6 +55,11 @@ below was made because a build found a real problem.
 - **A PostgreSQL `date` arrives in Node as a JavaScript `Date`,** which React cannot
   render. The page failed with `Objects are not valid as a React child` and the error
   never mentioned the database. The query now casts at the boundary.
+- **The embedded-postgres install script is platform-dependent, which hides the
+  problem from Windows developers.** Its symlink manifest lists 14 shared
+  library sonames on Linux x64 and none on Windows, so the script is a no-op
+  on Windows and the same instructions fail elsewhere with a confusing
+  missing-library error. The reference now says so explicitly.
 - **The canonical table vocabulary.** `references/database-design.md`,
   `references/ecommerce-blueprint.md` and `references/admin-dashboard-blueprint.md`
   used three different names for the same tables (`variants` / `product_variants`,

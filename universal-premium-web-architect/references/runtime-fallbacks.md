@@ -283,8 +283,16 @@ Two that matter for the fallback stack:
 | `esbuild` | places the platform binary | `tsx` and `vitest` fail to start |
 | `embedded-postgres` | hydrates the PostgreSQL symlinks | the server starts and then cannot find `initdb` |
 
-A truncated download looks exactly like a skipped script: the package is present and
-the binary is the wrong size. Check the file size before changing any code.
+**The embedded-postgres script is platform-dependent, and that is the trap.** Its
+`native/pg-symlinks.json` lists the shared-library sonames the PostgreSQL binaries
+load — on Linux x64 that is 14 entries (`libecpg.so`, `libicudata.so`,
+`libicuuc.so`, …). The Windows package ships the same libraries with no symlinks
+to create, so its manifest is empty and the script does nothing. A developer on
+Windows therefore never sees the problem, and the same instructions fail on Linux
+and macOS with a confusing error about a missing shared library.
+
+A truncated download looks exactly like a skipped script: the package is present
+and the binary is the wrong size. Check the file size before changing any code.
 
 **`npm rebuild` does not lift the block.** It is subject to the same policy, so it
 leaves the binary missing while appearing to do something. `npm install-scripts approve

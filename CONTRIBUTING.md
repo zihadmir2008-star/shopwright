@@ -36,6 +36,16 @@ node scripts/validate-skill.mjs
 # 2. the showcase must typecheck and pass its tests
 cd showcase/footwear-store
 npm ci
+
+# npm 11 blocks dependency install scripts. The RLS tests need the embedded
+# PostgreSQL, whose postinstall creates the shared-library symlinks on Linux
+# and macOS - it is a no-op on Windows, so this step is what makes the suite
+# runnable on a non-Windows machine.
+node ../../tools/run-postinstalls.mjs .
+
+npm run db:start &      # the tests need a database
+npm run db:migrate
+npm run db:seed
 npm run typecheck
 npm test
 ```
