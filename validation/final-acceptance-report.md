@@ -25,7 +25,7 @@ number.
 | Route-level suite | **52 / 52 HTTP checks** across the five scenario apps, driven as the database role each one really runs as — found 3 defects the 80 database-level assertions had passed over (§3.7) |
 | Visual comparison | 25 matched-viewport pairs, **mean rubric score 83 / 100** (two comparison runs) |
 | Visual similarity target (≥ 90) | **Not met on any of the 5 pages** — shop and product are closest at 89 (§4) |
-| GitHub release | **Not published** — see §6 |
+| GitHub release | **Published** — https://github.com/zihadmir2008-star/universal-premium-web-architect (§6) |
 
 ---
 
@@ -476,53 +476,48 @@ place rather than bypassing the safety mechanism. It contains one file:
 
 ---
 
-## 6 · GitHub release — not pushed; two routes, both needing the user
+## 6 · GitHub release — published
 
-**The repository is complete and committed locally, but nothing was pushed.**
+**https://github.com/zihadmir2008-star/universal-premium-web-architect**
 
-The blocker, precisely:
+The repository is public, it carries every commit and the `v1.1.0` tag, and the
+`v1.1.0` release is published with `universal-premium-web-architect-v1.1.0.zip`
+attached. The remote refs were read back after the push rather than taken from
+the push output.
+
+**How it was published, and what it took.** The API route was never available,
+and the reasons are worth recording because they are the reason a release
+management system needs a fallback:
 
 - `gh` is not installed, and no `GITHUB_TOKEN` / `GH_TOKEN` is present in the
   environment;
 - `git config --global --list` fails — there is no `~/.gitconfig`, so there is
   no credential helper and no configured identity;
-- the GitHub plugin is **installed, enabled and enabled** in the desktop app, and
-  it registered an **official GitHub MCP server**
-  (`https://api.githubcopilot.com/mcp/`), but that server reports
-  **`authState: needs_auth`**. The Supabase and Cloudflare MCP servers in the same
-  profile report `authorized`, so the mechanism works — GitHub's OAuth consent
-  simply has not been granted for this profile;
-- because the server is unauthorised, **no `mcp__github__*` tools are exposed to
-  this session**: `tool_search` for GitHub returns zero hits, and the connector
-  catalogue — listed in full, unfiltered — contains exactly two providers
-  (`matrix` and `email_workbench_credentials`) and **zero** occurrences of
-  "github": `mcode-tools connector tools` returns `{"tools": [],
-  "partial": false, "provider_failures": []}` for the keywords `github` and
-  `repository`;
+- the GitHub MCP server (`https://api.githubcopilot.com/mcp/`) was registered
+  but reported **`authState: needs_auth`**, while the Supabase and Cloudflare
+  servers in the same profile report `authorized` — so the mechanism works and
+  GitHub's OAuth consent simply had not been granted;
+- because the server was unauthorised, **no `mcp__github__*` tools were exposed**:
+  `tool_search` for GitHub returns zero hits, and the connector catalogue —
+  listed in full, unfiltered — contains exactly two providers (`matrix` and
+  `email_workbench_credentials`) and **zero** occurrences of "github";
 - the **GitHub plugin is not installed**: `plugin_list` returns seven plugins and
   none of them is `github`, and the marketplace entry reports `installed: false`,
   `enabled: false`, `readiness: needs-install`, with its App provider
   `disconnected`. A plugin that has not been granted OAuth consent exposes no
-  tools, so "installed and ready" in the plugin list is not the same thing as
-  authorised.
+  tools, so "ready" in the plugin list is not the same thing as authorised.
 
-**One user action unblocks it:** authorise the GitHub MCP server in the desktop
-app's MCP settings (the same place the Supabase and Cloudflare servers are
-authorised). The tools then appear in this session and the publish can be done
-from here.
+The route that worked was the **in-app browser**, which was already signed in to
+the account **`zihadmir2008-star`**. The repository was created there, a
+write-enabled deploy key was added, and `tools/publish.mjs` pushed over SSH.
 
-**There is a second route, and it is open — but it needs the user.** The in-app
-browser reaches GitHub and the account is **`zihadmir2008-star`** (confirmed from
-the signed-in dashboard: *"Good afternoon, zihadmir2008-star!"*). The sign-in
-needed the account's two-factor code, which the user typed on the browser tab —
-this agent never saw or handled it.
+Two things in that path needed the user, and this agent never handled either:
+the **two-factor code** and the **password** that GitHub demands in *sudo mode*
+before it will write to a repository's settings. Both were typed by the user on
+the browser tab.
 
-The repository-creation form is prepared and open in the browser panel: name
-`universal-premium-web-architect`, owner `zihadmir2008-star`, visibility
-**Public**, no template, no auto-generated README, `.gitignore` or licence. The
-"Create repository" button has **not** been clicked — an unauthenticated
-`git ls-remote` against `https://github.com/zihadmir2008-star/universal-premium-web-architect.git`
-answers *"Repository not found"*, so nothing exists on GitHub yet.
+**The deploy key was removed afterwards**, and the SSH key pair it used was
+deleted from disk. It existed only to make this one push.
 
 With the repository created, pushing 542 files needs git credentials, and the
 route that may not require the account password is a **repository deploy key**:
@@ -580,74 +575,65 @@ string and empties the form again. Opening the URL above is what puts the
 values back — so that URL is also the path for anyone completing the step in
 their own browser, and it is recorded here for exactly that reason.
 
-Per the brief: *do not fake the push*. The local repository is prepared and
-committed; publishing needs one of the following.
+### What was done, in order
 
-### The publish runbook
+1. **The repository was created** in the signed-in browser: owner
+   `zihadmir2008-star`, name `universal-premium-web-architect`, visibility
+   **Public**, no template, no auto-generated README, `.gitignore` or licence.
+   The form had emptied itself twice before this — the `github.com/new` page
+   reloaded and silently cleared the name and description, which would have
+   turned a prepared draft into an accidental empty repository. GitHub's
+   new-repository page reads its defaults from the query string, so the form is
+   opened as
 
-This is the path that is actually open today, because the browser is signed in to
-GitHub and the GitHub integration is not connected.
+   ```
+   https://github.com/new?name=universal-premium-web-architect&description=...
+   ```
 
-**You do — one click.** Open this URL, which carries the name and description, and
-click **Create repository**:
+   and opening *that* URL restores exactly the same values. GitHub confirmed
+   the result on the page: *"universal-premium-web-architect is available."*,
+   visibility Public, description 261/350.
 
-```
-https://github.com/new?name=universal-premium-web-architect&description=...
-```
+2. **A write-enabled deploy key was added**: repository → **Settings → Deploy
+   Keys → Add deploy key**, title `release publish 2026-12-05`, **Allow write
+   access**. GitHub demanded a password re-entry first — it puts a repository
+   settings change into *sudo mode* — and the user typed it on the browser tab.
 
-**The agent does — everything else.**
+3. **`node tools/publish.mjs` pushed the release.** It waits for the repository
+   to answer over SSH, sets a **local** `core.sshCommand` (the user's global
+   git configuration is never touched), adds the `origin` remote, pushes `main`
+   and the `v1.1.0` tag, and reads the refs back from the remote rather than
+   trusting the push output. The refs it read back:
 
-1. Add a write-enabled deploy key: repository → **Settings → Deploy Keys → Add
-   deploy key**, paste the public key printed by `node tools/publish.mjs`, tick
-   **Allow write access**. A deploy key is scoped to that one repository, and it
-   is deleted at the end.
-2. Run `node tools/publish.mjs`. It waits for the repository to answer over SSH,
-   sets a **local** `core.sshCommand` (your global git configuration is never
-   touched), adds the `origin` remote, pushes `main` and the `v1.1.0` tag, and
-   reads the refs back from the remote rather than trusting the push output.
-3. Create the release: repository → **Releases → Draft a new release**, tag
-   `v1.1.0`, title `v1.1.0`, notes *"See CHANGELOG.md."*, and attach
-   `universal-premium-web-architect-v1.1.0.zip` (388,172 bytes) from the
-   repository root.
-4. Delete the deploy key.
-5. Update this report with the public URL.
+   ```
+   7c807b8  refs/heads/main
+   aee654b  refs/tags/v1.1.0
+   7c807b8  refs/tags/v1.1.0^{}
+   ```
 
-**The equivalent, if you would rather authenticate with a tool** — the
-repository, the tag and the archive are already committed locally, so publishing
-is a pure push:
+   One bug in that script was found and fixed in the act: it waited for the
+   repository *before* configuring the SSH key, so the readiness probe ran with
+   no credentials and no host-key acceptance and sat at a password prompt
+   instead of reporting the truth.
 
-```bash
-# 1. Authenticate (choose one)
-gh auth login                             # GitHub CLI
-# or: set GITHUB_TOKEN and use the API
-# or: authorise the GitHub MCP server in the app, then ask the agent to publish
+4. **The release was published** at
+   `https://github.com/zihadmir2008-star/universal-premium-web-architect/releases/tag/v1.1.0`,
+   tagged `v1.1.0` as an existing tag, with the full release notes and
+   `universal-premium-web-architect-v1.1.0.zip` attached.
 
-# 2. From the repository root
-git remote add origin https://github.com/<you>/universal-premium-web-architect.git
-git push -u origin main
-git push origin v1.1.0
+5. **The deploy key was removed** and the SSH key pair deleted from disk. It
+   existed only to make this one push. The key pair lived outside the
+   repository, in `.publish-keys/` next to the workspace rather than inside the
+   git tree, so it could never be committed.
 
-# 3. Attach the archive to the release
-gh release create v1.1.0 \
-  universal-premium-web-architect-v1.1.0.zip \
-  --title "v1.1.0" \
-  --notes "See CHANGELOG.md. Skill package + a complete reference storefront built with it."
-```
+**The repository was audited for private data before it was published:** no
+credential, no environment file, no token; every email address is on a reserved
+`.test` or `.example` domain; the build machine's own absolute paths were removed
+from eight files and a CI step now fails the build if one comes back.
 
-Suggested topics, if publishing through the API: `agent-skills`, `ai-agents`,
-`website-builder`, `full-stack`, `ui-ux`, `ecommerce`, `web-development`,
-`automation`, `reverse-engineering`, `supabase`, `nextjs`,
-`design-engineering`.
-
-**The repository is ready to publish as-is.** It was audited for private data
-first: no credential, no environment file, no token; every email address is on
-a reserved `.test` or `.example` domain; the build machine's own absolute paths
-were removed from eight files. The tree is 542 files and 20.7 MB.
-
-If the browser route is taken, the SSH key pair generated for it lives outside
-the repository — in `.publish-keys/`, next to the workspace rather than inside
-the git tree, so it cannot be committed — and is deleted once the push is
-done.
+**To push again from this machine,** authenticate as yourself — `gh auth login`,
+a personal access token, or your own SSH key. The deploy key that made this
+publish work was deliberately removed, so it cannot be used again.
 
 ---
 
@@ -749,7 +735,7 @@ five of the twenty are built and tested; the other fifteen exist as blueprints a
 acceptance criteria only. The reference inspection did not use REA or Craft
 Anything. The product imagery is original vector artwork, not photography.
 Payments and the AI model call are labelled test adapters. The sites are not
-deployed, and the repository has not been pushed to GitHub.
+deployed; the repository is published to GitHub.
 
 **The most useful thing in the package** is `references/runtime-fallbacks.md`,
 because it encodes the situation this build was actually in: the preferred

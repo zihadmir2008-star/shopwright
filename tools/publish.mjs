@@ -71,6 +71,14 @@ if (!fs.existsSync(`${KEY}.pub`)) {
 process.stdout.write(`repository: https://github.com/${OWNER}/${REPO}\n`);
 process.stdout.write(`public key for the deploy-key form:\n${fs.readFileSync(`${KEY}.pub`, 'utf8').trim()}\n\n`);
 
+// The key has to be configured *before* the readiness probe. The probe is an
+// `ls-remote` over SSH, and without `core.sshCommand` it would run with the
+// default ssh: no key, and no host-key acceptance, so it would sit at a
+// password prompt instead of reporting that the repository is not ready yet.
+const sshCommand = `ssh -i "${KEY}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=15`;
+const configured = git(['config', '--local', 'core.sshCommand', sshCommand]);
+if (configured.code !== 0) fail(`could not configure core.sshCommand:\n${configured.out}`);
+
 let exists = false;
 const deadline = Date.now() + WAIT_SECONDS * 1000;
 for (;;) {
@@ -89,11 +97,6 @@ for (;;) {
 }
 
 process.stdout.write('repository is reachable\n');
-
-// Scope the key to this repository only - never the user's global config.
-const sshCommand = `ssh -i "${KEY}" -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new`;
-const configured = git(['config', '--local', 'core.sshCommand', sshCommand]);
-if (configured.code !== 0) fail(`could not configure core.sshCommand:\n${configured.out}`);
 
 const remote = git(['remote', 'get-url', REMOTE]);
 if (remote.code !== 0) {
