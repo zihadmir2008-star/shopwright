@@ -505,7 +505,7 @@ PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
 PASS  Package the release archive         39 files -> 387,784 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
 PASS  Repository state                    24 commits, 536 tracked files, clean tree
-PASS  Tag the release                      v1.1.0 created locally
+PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.
 ```
