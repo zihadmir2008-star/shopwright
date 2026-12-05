@@ -1,4 +1,17 @@
-﻿node.exe : [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned 
+﻿=============================================================================
+ NOTE: this is a captured run from an INTERMEDIATE iteration of the RLS
+ suite, kept because it records the failures that led to the fixes.
+
+ It is NOT the final result. At this point the suite had 16 tests and 8 of
+ them failed. The final suite has 19 tests and all of them pass — see
+ validation/final-acceptance-report.md §3.2, and the `showcase` job in
+ .github/workflows/validate-skill.yml, which runs them on every push.
+
+ The failures below are the ones that produced the policy and privilege
+ corrections described in §7 of that report.
+=============================================================================
+
+node.exe : [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned 
 to become the default in a future major version of Vite:
 At line:1 char:1
 + & "<node>" "<script>" "<script>"
