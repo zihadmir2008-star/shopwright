@@ -121,6 +121,17 @@ if (WITH_CI) {
   );
 }
 
+// 6. Tag the release locally. This is the last step that needs no credentials.
+{
+  const existing = await run('git', ['tag', '--list', 'v1.1.0']);
+  if (existing.out.trim()) {
+    record('Tag the release', true, 'v1.1.0 already exists');
+  } else {
+    const result = await run('git', ['tag', '-a', 'v1.1.0', '-m', 'v1.1.0']);
+    record('Tag the release', result.code === 0, 'v1.1.0 created locally');
+  }
+}
+
 process.stdout.write('\n');
 if (!steps.every((step) => step.ok)) {
   process.stdout.write('the release is NOT ready â€” see the failing step above\n');
@@ -130,6 +141,6 @@ if (!steps.every((step) => step.ok)) {
 process.stdout.write('Everything local is verified. Publishing still needs an authenticated GitHub:\n\n');
 process.stdout.write('  git remote add origin https://github.com/<you>/universal-premium-web-architect.git\n');
 process.stdout.write('  git push -u origin main\n');
-process.stdout.write('  git tag -a v1.1.0 -m "v1.1.0" && git push origin v1.1.0\n');
+process.stdout.write('  git push origin v1.1.0\n');
 process.stdout.write('  gh release create v1.1.0 universal-premium-web-architect-v1.1.0.zip \\\n');
 process.stdout.write('    --title "v1.1.0" --notes "See CHANGELOG.md."\n');
