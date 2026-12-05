@@ -455,20 +455,27 @@ authorised). The tools then appear in this session and the publish can be done
 from here.
 
 **There is a second route, and it is open — but it needs the user.** The in-app
-browser reached a signed-in GitHub dashboard on one check, so the profile can
-carry a session. It is not carrying one now: requesting `github.com/new`
-redirected to `https://github.com/login?return_to=…`, which is the sign-in
-form. The honest reading is that the session is not reliable, so this route
-needs the user to sign in on the browser tab before anything can be created.
+browser reaches GitHub and the account is **`zihadmir2008-star`** (confirmed from
+the signed-in dashboard: *"Good afternoon, zihadmir2008-star!"*). The sign-in
+needed the account's two-factor code, which the user typed on the browser tab —
+this agent never saw or handled it.
 
-With a signed-in tab, the repository can be created there. Pushing 538 files
-then needs git credentials, and the route that may not require the account
-password is a **repository deploy key**: generate an SSH key pair locally, add
-the public key under the new repository's *Settings → Deploy keys* with write
-access, and push over SSH. GitHub's behaviour here has not been verified in this
-environment, so a password prompt is still possible — but the deploy key is
-repository-scoped and reversible, and it is removed after the push. The publish
-is ready to run this way; the sign-in is the only thing outstanding.
+The repository-creation form is prepared and open in the browser panel: name
+`universal-premium-web-architect`, owner `zihadmir2008-star`, visibility
+**Public**, no template, no auto-generated README, `.gitignore` or licence. The
+"Create repository" button has **not** been clicked — an unauthenticated
+`git ls-remote` against `https://github.com/zihadmir2008-star/universal-premium-web-architect.git`
+answers *"Repository not found"*, so nothing exists on GitHub yet.
+
+With the repository created, pushing 538 files needs git credentials, and the
+route that may not require the account password is a **repository deploy key**:
+generate an SSH key pair locally, add the public key under the repository's
+*Settings → Deploy keys* with write access, and push over SSH. GitHub's
+behaviour here has not been verified in this environment, so a password prompt
+is still possible — but the deploy key is repository-scoped and reversible, and
+it is removed after the push. The SSH key pair generated for this lives outside
+the repository, in `.publish-keys/` next to the workspace rather than inside the
+git tree, so it cannot be committed.
 
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
