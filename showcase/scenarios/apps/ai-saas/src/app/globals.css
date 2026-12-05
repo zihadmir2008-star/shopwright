@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   CASSINI — Scenario B (Archetypes 7 + 6, AI web applications + SaaS)
+   Design system: dark-first, near-black surfaces, one luminous accent,
+   monospace for model names and run ids, 8 px grid, crisp 140 ms motion.
+   No decorative motion — motion communicates state, it does not perform.
+   ========================================================================== */
+
+@theme inline {
+  --color-void: #07080a;
+  --color-surface: #0d0f12;
+  --color-surface-raised: #14171b;
+  --color-surface-sunken: #090b0d;
+  --color-line: #232830;
+  --color-line-strong: #333a45;
+
+  --color-ink: #e8eaed;
+  --color-ink-body: #aab1ba;
+  --color-ink-muted: #6b7480;
+
+  --color-accent: #c6f24e;
+  --color-accent-dim: #9ecb2c;
+  --color-accent-soft: #1d2412;
+
+  --color-info: #5aa9e6;
+  --color-danger: #f06a6a;
+  --color-warn: #f0b429;
+
+  --font-display: var(--font-display-face), 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: var(--font-body-face), 'Inter', system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Flat surfaces, 8 px corners, 1 px borders — precise, not soft. */
+  --radius-panel: 8px;
+
+  --ease-crisp: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-ink-body);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  code,
+  kbd,
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 0.8125em;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .cs-container {
+    width: 100%;
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .cs-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  .cs-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+
+  .cs-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .cs-display {
+    font-size: clamp(2.25rem, 5.2vw, 4rem);
+  }
+
+  .cs-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-accent);
+    background: var(--color-accent);
+    color: #0a0c07;
+    padding: 0.55rem 1rem;
+    border-radius: 6px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    transition:
+      background-color 140ms var(--ease-crisp),
+      border-color 140ms var(--ease-crisp),
+      color 140ms var(--ease-crisp);
+  }
+
+  .cs-button:hover {
+    background: transparent;
+    color: var(--color-accent);
+  }
+
+  .cs-button-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-line-strong);
+  }
+
+  .cs-button-ghost:hover {
+    border-color: var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .cs-field {
+    width: 100%;
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+    font: inherit;
+    color: var(--color-ink);
+  }
+
+  .cs-field:focus {
+    border-color: var(--color-accent-dim);
+    outline: none;
+  }
+
+  .cs-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    padding: 0.15rem 0.6rem;
+    font-size: 0.6875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .cs-badge-accent {
+    border-color: var(--color-accent-dim);
+    color: var(--color-accent);
+  }
+
+  .cs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+
+  .cs-table th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--color-ink-muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .cs-table td {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink-body);
+    vertical-align: top;
+  }
+
+  .cs-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .cs-stat {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The platform's signature device: the run inspector's key/value strip. */
+  .cs-kv {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.35rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  .cs-kv dt {
+    color: var(--color-ink-muted);
+  }
+
+  .cs-kv dd {
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    word-break: break-word;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

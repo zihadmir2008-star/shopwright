@@ -1,0 +1,25 @@
+{
+  "name": "@sc/app-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared primitives for the scenario acceptance workspaces: first-party session auth, HTTP helpers, rate limiting, integer-cent money helpers and deterministic generated artwork.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./session": "./src/session.ts",
+    "./http": "./src/http.ts",
+    "./rate-limit": "./src/rate-limit.ts",
+    "./money": "./src/money.ts",
+    "./art": "./src/art.tsx"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "peerDependencies": {
+    "react": "^19"
+  },
+  "devDependencies": {
+    "@types/node": "^24",
+    "@types/react": "^19"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "scenario-marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Scenario D - Build a modern multi-vendor marketplace. Archetype 8 (Marketplaces). Buyer site, seller dashboard, operator admin, commission ledger.",
+  "scripts": {
+    "dev": "next dev -p 3104",
+    "build": "next build",
+    "start": "next start -p 3104",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "db:migrate": "tsx src/db/migrate.ts",
+    "db:seed": "tsx src/db/seed.ts"
+  },
+  "dependencies": {
+    "@sc/app-core": "*",
+    "@sc/db-core": "*",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

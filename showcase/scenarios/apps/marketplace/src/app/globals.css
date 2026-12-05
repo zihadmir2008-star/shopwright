@@ -1,0 +1,210 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   COMMONWORK — Scenario D (Archetype 8, Marketplaces)
+   Trust-forward and dense. Seller identity is visible on every card; the
+   platform accent is used sparingly so each maker's own colour carries the
+   identity. Serif for listing titles, sans for chrome, mono for references.
+   The grid is deliberately uneven — a uniform four-up product grid is the
+   strongest visual signal of a generic marketplace.
+   ========================================================================== */
+
+@theme inline {
+  --color-ground: #faf7f2;
+  --color-ground-raised: #ffffff;
+  --color-ground-sunken: #f0ebe2;
+  --color-ink: #1b1714;
+  --color-ink-body: #453d36;
+  --color-ink-muted: #7d7268;
+
+  --color-platform: #2f5d50;
+  --color-platform-soft: #e4ece9;
+
+  --color-line: #e2dacd;
+  --color-line-strong: #cfc4b2;
+
+  --color-danger: #a4392f;
+  --color-warn: #9a7414;
+
+  --font-display: var(--font-libre), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-archivo), 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+
+  --radius-panel: 8px;
+
+  --ease-market: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ground);
+    color: var(--color-ink-body);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.14;
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-platform);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .mk-container {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .mk-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  .mk-eyebrow {
+    font-size: 0.6875rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .mk-display {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 5vw, 4rem);
+  }
+
+  .mk-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-ground);
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-panel);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    transition:
+      background-color 200ms var(--ease-market),
+      color 200ms var(--ease-market),
+      border-color 200ms var(--ease-market);
+  }
+
+  .mk-button:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .mk-button-platform {
+    border-color: var(--color-platform);
+    background: var(--color-platform);
+    color: #ffffff;
+  }
+
+  .mk-button-platform:hover {
+    background: transparent;
+    color: var(--color-platform);
+  }
+
+  .mk-button-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-line-strong);
+  }
+
+  .mk-button-ghost:hover {
+    border-color: var(--color-ink);
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .mk-field {
+    width: 100%;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-ground-raised);
+    border-radius: var(--radius-panel);
+    padding: 0.55rem 0.7rem;
+    font: inherit;
+    color: var(--color-ink);
+  }
+
+  .mk-field:focus {
+    border-color: var(--color-platform);
+    outline: none;
+  }
+
+  .mk-error {
+    color: var(--color-danger);
+    font-size: 0.8125rem;
+    margin-top: 0.3rem;
+  }
+
+  .mk-panel {
+    background: var(--color-ground-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+  }
+
+  .mk-ref {
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+  }
+
+  .mk-price {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The maker card — the marketplace's signature device. It appears on every
+     listing, every review and every maker page. */
+  .mk-maker-card {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8125rem;
+  }
+
+  .mk-maker-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,52 @@
+[
+  {
+    "app": "portfolio",
+    "baseUrl": "http://localhost:3101",
+    "routes": [
+      { "path": "/", "name": "home" },
+      { "path": "/work", "name": "work" },
+      { "path": "/work/harbour-lines", "name": "project" },
+      { "path": "/contact", "name": "contact" }
+    ]
+  },
+  {
+    "app": "ai-saas",
+    "baseUrl": "http://localhost:3102",
+    "routes": [
+      { "path": "/", "name": "home" },
+      { "path": "/pricing", "name": "pricing" },
+      { "path": "/app", "name": "console" },
+      { "path": "/sign-in", "name": "sign-in" }
+    ]
+  },
+  {
+    "app": "restaurant",
+    "baseUrl": "http://localhost:3103",
+    "routes": [
+      { "path": "/", "name": "home" },
+      { "path": "/menu", "name": "menu" },
+      { "path": "/reservations", "name": "reservations" },
+      { "path": "/menu/ember-hare", "name": "dish" }
+    ]
+  },
+  {
+    "app": "real-estate",
+    "baseUrl": "http://localhost:3105",
+    "routes": [
+      { "path": "/", "name": "home" },
+      { "path": "/properties", "name": "search" },
+      { "path": "/properties/the-lantern-house", "name": "listing" },
+      { "path": "/agents", "name": "agents" }
+    ]
+  },
+  {
+    "app": "marketplace",
+    "baseUrl": "http://localhost:3104",
+    "routes": [
+      { "path": "/", "name": "home" },
+      { "path": "/discover", "name": "discover" },
+      { "path": "/listings/walnut-salt-cellar", "name": "listing" },
+      { "path": "/makers", "name": "makers" }
+    ]
+  }
+]

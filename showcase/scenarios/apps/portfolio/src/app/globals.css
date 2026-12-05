@@ -1,0 +1,211 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   ALDEN ROWE — Scenario F (Archetype 9, Portfolios)
+   Design system generated from the archetype register:
+   expressive, oversized display type, asymmetric grid, motion as signature,
+   a deliberately narrow palette and sharp (0 px) corners.
+   ========================================================================== */
+
+@theme inline {
+  --color-paper: #f3efe7;
+  --color-paper-raised: #fbf9f4;
+  --color-paper-sunken: #e8e2d6;
+  --color-ink: #17130f;
+  --color-ink-soft: #3d362e;
+  --color-ink-muted: #7a7165;
+  --color-accent: #d8452a;
+  --color-accent-soft: #f6ded6;
+  --color-forest: #274b3d;
+  --color-line: #d9d2c4;
+
+  --font-display: var(--font-display-face), 'Iowan Old Style', Georgia, serif;
+  --font-sans: var(--font-body-face), 'Helvetica Neue', Arial, sans-serif;
+
+  /* Expressive motion: slow reveals, clip-path, no bounce. */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-reveal: 520ms;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .pf-container {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .pf-container {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .pf-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .pf-display {
+    font-size: clamp(2.75rem, 9vw, 8.5rem);
+    line-height: 0.92;
+  }
+
+  .pf-display-sm {
+    font-size: clamp(1.9rem, 5vw, 3.6rem);
+  }
+
+  .pf-rule {
+    border-top: 1px solid var(--color-line);
+  }
+
+  /* The studio's signature device: an index line that carries the number and
+     the discipline, with a rule that fills on hover. */
+  .pf-index-row {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--color-line);
+    transition: padding-left 320ms var(--ease-reveal);
+  }
+
+  .pf-index-row:hover {
+    padding-left: 0.75rem;
+  }
+
+  .pf-index-row:hover .pf-index-title {
+    color: var(--color-accent);
+  }
+
+  .pf-index-title {
+    transition: color 240ms var(--ease-reveal);
+  }
+
+  .pf-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.8rem 1.4rem;
+    font-size: 0.8125rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition:
+      background-color 240ms var(--ease-reveal),
+      color 240ms var(--ease-reveal);
+  }
+
+  .pf-button:hover {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .pf-button-ghost {
+    background: transparent;
+    color: var(--color-ink);
+  }
+
+  .pf-button-ghost:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .pf-field {
+    width: 100%;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper-raised);
+    padding: 0.8rem 0.9rem;
+    font: inherit;
+    color: var(--color-ink);
+  }
+
+  .pf-field:focus {
+    border-color: var(--color-ink);
+    outline: none;
+  }
+
+  .pf-error {
+    color: var(--color-accent);
+    font-size: 0.8125rem;
+    margin-top: 0.35rem;
+  }
+}
+
+/* Scroll-driven reveal. Disabled entirely when the visitor asks for reduced
+   motion — the content is visible by default, the animation only enhances. */
+@media (prefers-reduced-motion: no-preference) {
+  .pf-reveal {
+    animation: pf-reveal-in var(--duration-reveal) var(--ease-reveal) both;
+  }
+}
+
+@keyframes pf-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pf-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
