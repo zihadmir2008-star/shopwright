@@ -90,15 +90,15 @@ export type SellerOrderLine = {
 };
 
 export async function listSellerOrderLines(sellerMemberId: string): Promise<SellerOrderLine[]> {
+  // The query runs through a SECURITY DEFINER function because a seller must
+  // not hold a privilege on mk_orders — an order row carries the buyer's
+  // identity and the total across every maker. The function returns only the
+  // seller's own lines, with the two order columns a seller legitimately needs.
   return query<SellerOrderLine>(
     'mk_seller',
-    `SELECT oi.id, oi.order_id, oi.listing_id, oi.title_snapshot, oi.unit_price_cents,
-            oi.quantity, oi.commission_cents, oi.shipping_cents,
-            o.reference AS order_reference, o.status AS order_status, o.created_at
-     FROM mk_order_items oi
-     JOIN mk_orders o ON o.id = oi.order_id
-     WHERE oi.seller_id = app.current_seller_id() OR app.current_role_code() = 'mk_staff'
-     ORDER BY o.created_at DESC`,
+    `SELECT id, order_id, listing_id, title_snapshot, unit_price_cents, quantity,
+            commission_cents, shipping_cents, order_reference, order_status, created_at
+     FROM app.seller_order_lines()`,
     [],
     { userId: sellerMemberId, appRole: 'mk_seller' },
   );

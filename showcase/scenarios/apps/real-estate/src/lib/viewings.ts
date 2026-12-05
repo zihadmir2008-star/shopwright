@@ -125,8 +125,12 @@ export async function listAgentViewings(agentId: string): Promise<
 > {
   return query(
     're_agent',
-    `SELECT v.id, v.property_id, v.agent_id, v.name, v.email, v.phone, v.requested_date,
-            v.message, v.status, v.created_at,
+    // The dates are cast to text in SQL: a Postgres `date` arrives as a JavaScript
+    // Date, and React cannot render one — it throws "Objects are not valid as a
+    // React child" and the dashboard returns 500.
+    `SELECT v.id, v.property_id, v.agent_id, v.name, v.email, v.phone,
+            v.requested_date::text AS requested_date,
+            v.message, v.status, v.created_at::text AS created_at,
             p.title AS property_title, p.slug AS property_slug
      FROM re_viewings v
      JOIN re_properties p ON p.id = v.property_id
@@ -142,8 +146,9 @@ export async function listAllViewings(): Promise<
 > {
   return query(
     're_staff',
-    `SELECT v.id, v.property_id, v.agent_id, v.name, v.email, v.phone, v.requested_date,
-            v.message, v.status, v.created_at,
+    `SELECT v.id, v.property_id, v.agent_id, v.name, v.email, v.phone,
+            v.requested_date::text AS requested_date,
+            v.message, v.status, v.created_at::text AS created_at,
             p.title AS property_title, a.display_name AS agent_name
      FROM re_viewings v
      JOIN re_properties p ON p.id = v.property_id
