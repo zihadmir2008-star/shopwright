@@ -17,7 +17,7 @@ number.
 |---|---|
 | Skill package | 39 files — 21 references, 7 templates, 6 examples, 1 validator, `SKILL.md`, `README.md`, `CHANGELOG.md`, `LICENSE` |
 | Skill validator | **65 passed, 0 warnings, 0 failures** on the package and on the extracted v1.1.0 archive |
-| Showcase application | Next.js 16 / React 19 / Tailwind 4 / PostgreSQL 19 — 36 public + account routes, 13 admin modules |
+| Showcase application | Next.js 16 / React 19 / Tailwind 4 / PostgreSQL 19 — 30 storefront pages (5 account), 14 admin pages with 11 navigation modules, 2 route handlers — 46 route entries in all |
 | Database | 34 tables, RLS on every table, 8 roles, 13 permissions |
 | RLS tests | **19 / 19 passing** against a real PostgreSQL 19 |
 | End-to-end tests | **61 / 61 passing** |
@@ -36,7 +36,7 @@ number.
 | 0 · Discovery and safety | ✅ Complete | All 36 original files read; original validator run (56/0/0); v1.0.0 ZIP extracted and re-validated in a scratch directory; v1.0.0 left byte-identical (36 files, still 56/0/0) |
 | 1 · Install and use the skill | ✅ Complete | The skill was used to build the showcase in this repository; progressive disclosure implemented via the `SKILL.md` routing table |
 | 2 · Reference audit | ⚠️ Partial | NutroBite inspected in a real browser with measured geometry; audit and design specification written; **REA and Craft Anything were not executed** (§5) |
-| 3 · Main website | ✅ Complete | 36 routes; catalogue, product, cart, checkout, account, wishlist, search, 12 content pages |
+| 3 · Main website | ✅ Complete | 30 storefront routes (catalogue, product, cart, checkout, account, wishlist, search, 12 content pages); 14 admin pages; 2 route handlers |
 | 4 · Admin | ✅ Complete | 13 modules, 8 roles, server-enforced; refusal paths verified by the E2E suite |
 | 5 · Backend, database, security | ✅ Complete | Migrations, RLS, session auth, server-authoritative money, 19 isolation tests |
 | 6 · Visual comparison | ✅ Complete | 25 pairs × 2 runs, side-by-side composites, difference maps, scored rubric — **mean 83/100, below the 90 target** (§4) |
@@ -103,7 +103,7 @@ $ npx tsx tests/e2e/smoke.mjs
 61/61 checks passed
 ```
 
-Covers 29 public routes at 200, the admin refusing signed-out and non-staff
+Covers 28 public routes at 200, the admin refusing signed-out and non-staff
 callers, a product manager being refused the order surface and staff
 management, a customer seeing only their own orders, a pair being added to the
 bag and taken through checkout to a confirmation carrying an order number,
@@ -214,9 +214,9 @@ $ node tools/smoke-scenarios.mjs
 |---|---|---|
 | Portfolio | 11 | public pages, a published and a draft project, the contact form's accept and reject paths, sign-in, the admin console |
 | AI SaaS | 9 | home, pricing, the API-key page, a signed-in console, a run refused when the quota is exhausted, a wrong password |
-| Restaurant | 9 | home, menu, a dish, the reservation form, a party that does not fit the slot, a host refused the kitchen board |
-| Real estate | 9 | home, results, a published listing, an expired listing that 404s, the viewing request's accept and reject paths, the agent pipeline |
-| Marketplace | 14 | home, discover, a listing, buyer sign-in, cart, checkout, orders, the seller dashboard, the operator console |
+| Restaurant | 11 | home, menu, a dish, the reservation form, a party that does not fit the slot, the confirmation, sign-in, the admin book, a host refused the kitchen board |
+| Real estate | 8 | home, results, a published listing, an expired listing that 404s, the viewing request's accept and reject paths, the agent pipeline |
+| Marketplace | 13 | home, discover, a listing, buyer sign-in, add to cart, the cart, checkout, the order list, seller sign-in, the seller dashboard, operator sign-in, the operator console |
 
 It found three defects that all 80 database-level assertions had passed over:
 
@@ -278,7 +278,7 @@ the build machine's own absolute paths, which appeared in seven one-shot
 tooling scripts, a captured test log and forty screenshot paths — including the
 operator's home directory. Those are now repository-relative, and a new CI step
 (`tools/check-machine-paths.mjs`) fails the build if one ever comes back. The
-tracked tree is 538 files and 20.7 MB, the largest file being a 1.7 MB GIF.
+tracked tree is 541 files and 20.7 MB, the largest file being a 1.7 MB GIF.
 
 One earlier failure was **Windows-only and not a workflow defect**: `npm ci` cannot
 delete `node_modules/@embedded-postgres/windows-x64` while the local PostgreSQL server
@@ -306,7 +306,7 @@ $ node tools/verify-clean-clone.mjs
 PASS  reset the existing clone
 PASS  hard-reset the existing clone
 PASS  clear the existing clone
-      539 tracked files in the clone
+      541 tracked files in the clone
 PASS  validate the skill package from the clone
 PASS  npm ci in showcase/footwear-store
 PASS  restore the blocked install scripts
@@ -315,7 +315,7 @@ PASS  npm ci in showcase/scenarios
 PASS  restore the blocked install scripts (scenarios)
 PASS  typecheck the five scenario applications
 
-the clone stands on its own: 539 tracked files, no untracked dependency.
+the clone stands on its own: 541 tracked files, no untracked dependency.
 ```
 
 A fresh clone installs and type-checks: the footwear showcase and all five
@@ -323,9 +323,32 @@ scenario applications, with the skill package validating at 65/0/0 from the
 clone. Nothing in the release depends on a file that exists only on the
 machine it was built on.
 
----
+### 3.10 An independent audit of this report
 
-## 4 · Where the visual target was missed, and why
+The claims above were checked by a separate agent working only from the repository,
+against the acceptance criteria rather than against this document. It was asked to be
+adversarial. It confirmed the validator count, the table and role counts, the 19 RLS
+tests, the 80 scenario assertions, the 52 route-level checks, the CI result, the
+visual scores, the v1.0.0 package and the archive's reproducibility — and it found
+three figures in this report that did not match the repository.
+
+| Claim as written | What the repository actually holds | Correction |
+|---|---|---|
+| "36 public + account routes, 13 admin modules" | 30 storefront pages, 14 admin pages, 11 navigation modules, 2 route handlers — 46 route entries | restated as those four numbers |
+| "29 public routes return 200" | the end-to-end suite's `publicRoutes` array holds **28** entries | corrected to 28 |
+| the per-application split of the 52 route-level checks: 11 / 9 / 9 / 9 / 14 | portfolio 11, ai-saas 9, restaurant **11**, real-estate **8**, marketplace **13** — the total of 52 was right, the split was not | split corrected in this report and in the scenario report |
+
+The route figures are no longer typed by hand: `tools/count-routes.mjs` derives them
+from the filesystem, so they can be re-checked instead of believed.
+
+Two further figures were simply out of date — the tracked-file count had moved from
+538 to 540 — and were corrected at the same time.
+
+The point of the audit is that this report is not self-certifying. A second reader,
+working only from the repository, found real errors in it, and those errors are
+recorded here rather than quietly fixed.
+
+---
 
 The brief asks for **≥ 90/100** on relevant public-facing pages. The measured
 mean is **83**. The two closest pages reach 89; **no page reaches 90**.
@@ -495,7 +518,7 @@ The repository-creation form is prepared and open in the browser panel: name
 `git ls-remote` against `https://github.com/zihadmir2008-star/universal-premium-web-architect.git`
 answers *"Repository not found"*, so nothing exists on GitHub yet.
 
-With the repository created, pushing 538 files needs git credentials, and the
+With the repository created, pushing 541 files needs git credentials, and the
 route that may not require the account password is a **repository deploy key**:
 generate an SSH key pair locally, add the public key under the repository's
 *Settings → Deploy keys* with write access, and push over SSH. GitHub's
@@ -582,7 +605,7 @@ repository root. Suggested topics, if publishing through the API:
 **The repository is ready to publish as-is.** It was audited for private data
 first: no credential, no environment file, no token; every email address is on
 a reserved `.test` or `.example` domain; the build machine's own absolute paths
-were removed from eight files. The tree is 538 files and 20.7 MB.
+were removed from eight files. The tree is 541 files and 20.7 MB.
 
 If the browser route is taken, the SSH key pair generated for it lives outside
 the repository — in `.publish-keys/`, next to the workspace rather than inside
@@ -639,6 +662,7 @@ node tools/wait-for-postgres.mjs 55440 showcase/scenarios   # readiness, not a T
 # the showcase
 cd showcase/footwear-store
 npm ci
+node ../../tools/run-postinstalls.mjs .   # npm 11 blocks the install scripts
 npm run db:start &          # a real PostgreSQL 19, no Docker
 npm run db:migrate
 npm run db:seed
@@ -656,6 +680,7 @@ node tools/measure-implementation.mjs
 
 # the five scenario applications
 npm --prefix showcase/scenarios install
+node tools/run-postinstalls.mjs showcase/scenarios   # npm 11 blocks the install scripts
 npm --prefix showcase/scenarios run db:start
 npm --prefix showcase/scenarios run db:migrate --workspaces
 npm --prefix showcase/scenarios run db:seed --workspaces

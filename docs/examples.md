@@ -71,7 +71,8 @@ These are shape references, not content to copy.
 One full run, for the footwear archetype, in
 [`showcase/footwear-store/`](../showcase/footwear-store):
 
-- 36 public and account routes, plus a 13-module admin;
+- 30 storefront pages (5 of them account pages), plus a 14-page admin whose
+  navigation has 11 modules;
 - a 34-table PostgreSQL schema with RLS on every table;
 - 8 roles and 13 permissions;
 - server-authoritative cart and checkout;

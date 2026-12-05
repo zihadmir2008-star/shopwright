@@ -2,7 +2,7 @@
 
 ## [1.1.0] — 2026-12-05
 
-Validated against two production builds: the premium footwear storefront (36 routes,
+Validated against two production builds: the premium footwear storefront (46 route entries,
 a 34-table schema, working RLS, a role-based admin and a 61-check end-to-end suite)
 **and** a five-application multi-industry acceptance run (AI SaaS, restaurant,
 marketplace, real estate and portfolio — 80 database-backed assertions across five

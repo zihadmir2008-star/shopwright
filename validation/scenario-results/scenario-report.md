@@ -324,9 +324,9 @@ database.
 |---|---|---|
 | Portfolio | 11 | home, work index, a published project, a draft project, the contact form's accept and reject paths, sign-in, the admin console, a signed-in admin console |
 | AI SaaS | 9 | home, pricing, the API-key page, a signed-in console, run history, a run refused when the quota is exhausted, a wrong password |
-| Restaurant | 9 | home, menu, a dish, the reservation form, a party that does not fit the slot, the confirmation, sign-in, the admin book, a host refused the kitchen board |
-| Real estate | 9 | home, results, a published listing, an expired listing that 404s, the viewing request's accept and reject paths, sign-in, the agent pipeline |
-| Marketplace | 14 | home, discover, a listing, buyer sign-in, add to cart, the cart, checkout, the order list, seller sign-in, the seller dashboard, operator sign-in, the operator console |
+| Restaurant | 11 | home, menu, a dish, the reservation form, a party that does not fit the slot, the confirmation, sign-in, the admin book, a host refused the kitchen board |
+| Real estate | 8 | home, results, a published listing, an expired listing that 404s, the viewing request's accept and reject paths, sign-in, the agent pipeline |
+| Marketplace | 13 | home, discover, a listing, buyer sign-in, add to cart, the cart, checkout, the order list, seller sign-in, the seller dashboard, operator sign-in, the operator console |
 
 **52 checks, 52 passing.** The suite is a CI job (`scenarios` in
 `.github/workflows/validate-skill.yml`), so a lost privilege is a red build rather than a

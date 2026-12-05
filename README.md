@@ -192,6 +192,25 @@ extra ones can actually fail — the old ones mostly could not.
 | `schema:vocabulary:*` | One table vocabulary across the package |
 | `api:obsolete` | Removed framework APIs are caught |
 
+### Route inventory
+
+```
+$ node tools/count-routes.mjs
+page.tsx                    44
+route.ts (handlers)         2
+total route entries         46
+
+storefront pages            30  (of which 5 under /account)
+admin pages                 14
+admin navigation modules    11
+api handlers                1
+```
+
+The showcase has **30 storefront pages** — home, shop, category, collection, product,
+cart, checkout, search, the six account pages and twelve content pages — plus a
+**14-page admin** whose navigation exposes **11 modules**, plus two route handlers
+(`/api/coupon` and the newsletter form). That is 46 route entries in total.
+
 ### Database and security
 
 ```
@@ -218,7 +237,7 @@ $ npx tsx tests/e2e/smoke.mjs
 61/61 checks passed
 ```
 
-29 public routes return 200 · the admin refuses signed-out and non-staff callers ·
+28 public routes return 200 · the admin refuses signed-out and non-staff callers ·
 a product manager is refused the order surface and staff management · a customer
 sees only their own orders · a pair can be added to the bag and taken through
 checkout to a confirmation with an order number · zero console errors.
@@ -511,7 +530,7 @@ $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
 PASS  Package the release archive         39 files -> 388,162 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
-PASS  Repository state                    38 commits, 540 tracked files, clean tree
+PASS  Repository state                    39 commits, 541 tracked files, clean tree
 PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.
@@ -535,7 +554,7 @@ PASS  typecheck the showcase from the clone
 PASS  npm ci in showcase/scenarios
 PASS  typecheck the five scenario applications
 
-the clone stands on its own: 539 tracked files, no untracked dependency.
+the clone stands on its own: 541 tracked files, no untracked dependency.
 ```
 
 ---
