@@ -244,6 +244,42 @@ leads, and a past-due SaaS workspace loses its paid entitlements.
 768×1024, 390×844 and 360×800, with side-by-side composites and pixel-difference
 images in [`validation/visual-comparisons/`](validation/visual-comparisons/).
 
+#### Reference beside implementation
+
+Three of the composites, reference above and the original-branded implementation
+below, at the same viewport and the same moment.
+
+| Shop / listing — the closest match, 6.89 % different |
+|---|
+| <img src="docs/media/comparisons/shop-desktop-1440x900-comparison.png" alt="NutroBite shop page above, the CAIRN and CO. shop page below" width="100%"/> |
+
+| Product detail — 12.40 % different |
+|---|
+| <img src="docs/media/comparisons/product-desktop-1440x900-comparison.png" alt="NutroBite product page above, the CAIRN and CO. product page below" width="100%"/> |
+
+| Homepage — 37.13 % different |
+|---|
+| <img src="docs/media/comparisons/home-desktop-1440x900-comparison.png" alt="NutroBite homepage above, the CAIRN and CO. homepage below" width="100%"/> |
+
+The pixel-difference maps for the same three pairs:
+
+| Shop | Product | Home |
+|---|---|---|
+| <img src="docs/media/comparisons/shop-desktop-1440x900-difference.png" alt="Pixel difference map, shop page" width="100%"/> | <img src="docs/media/comparisons/product-desktop-1440x900-difference.png" alt="Pixel difference map, product page" width="100%"/> | <img src="docs/media/comparisons/home-desktop-1440x900-difference.png" alt="Pixel difference map, homepage" width="100%"/> |
+
+**What the comparison shows.** The structural match is close: the same
+filter-sidebar-plus-four-column-grid composition, the same circular discount
+badge, the same result-count-and-sort row, the same flat card treatment. The
+difference that remains is content and imagery — a Bengali grocery storefront
+against an English footwear brand, with the reference's product photography
+against original vector artwork.
+
+**Attribution.** The reference screenshots are of [nutrobite.com](https://nutrobite.com)
+and belong to NutroBite. They are included here only to document the comparison
+audit, and no ownership of NutroBite's assets, brand or content is claimed. The
+implementation is an original adaptation of publicly observable design patterns,
+with its own brand, copy, catalogue and artwork.
+
 | Page | Pixel difference (5 viewports) | Rubric |
 |---|---|---:|
 | Shop / listing | **4.71 % – 13.22 %** | **89** / 100 |
