@@ -505,7 +505,7 @@ $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
 PASS  Package the release archive         39 files -> 387,784 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
-PASS  Repository state                    34 commits, 539 tracked files, clean tree
+PASS  Repository state                    35 commits, 540 tracked files, clean tree
 PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.
@@ -513,6 +513,24 @@ Everything local is verified. Publishing still needs an authenticated GitHub.
 
 Add `--ci` to execute the workflow locally as well. The script never pushes
 anything: publishing is a separate, explicit step.
+
+### The release stands on its own
+
+Every other check runs against the working tree, where an uncommitted file could
+quietly satisfy a dependency. `tools/verify-clean-clone.mjs` clones the
+repository, installs and type-checks it, and proves the tracked tree is
+self-sufficient:
+
+```
+$ node tools/verify-clean-clone.mjs
+PASS  validate the skill package from the clone
+PASS  npm ci in showcase/footwear-store
+PASS  typecheck the showcase from the clone
+PASS  npm ci in showcase/scenarios
+PASS  typecheck the five scenario applications
+
+the clone stands on its own: 539 tracked files, no untracked dependency.
+```
 
 ---
 

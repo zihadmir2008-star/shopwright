@@ -295,6 +295,34 @@ warnings, 0 failures** on the extracted copy.
 **The workflow has still never run on GitHub**, because the repository has not
 been pushed (§6). No CI badge is claimed anywhere in this repository.
 
+### 3.9 The release stands on its own
+
+Every other check in this report runs against the working tree, where a file
+that was never committed could quietly satisfy a dependency. A clone contains
+only what git tracks, so this is where that shows up.
+
+```
+$ node tools/verify-clean-clone.mjs
+PASS  reset the existing clone
+PASS  hard-reset the existing clone
+PASS  clear the existing clone
+      539 tracked files in the clone
+PASS  validate the skill package from the clone
+PASS  npm ci in showcase/footwear-store
+PASS  restore the blocked install scripts
+PASS  typecheck the showcase from the clone
+PASS  npm ci in showcase/scenarios
+PASS  restore the blocked install scripts (scenarios)
+PASS  typecheck the five scenario applications
+
+the clone stands on its own: 539 tracked files, no untracked dependency.
+```
+
+A fresh clone installs and type-checks: the footwear showcase and all five
+scenario applications, with the skill package validating at 65/0/0 from the
+clone. Nothing in the release depends on a file that exists only on the
+machine it was built on.
+
 ---
 
 ## 4 · Where the visual target was missed, and why
