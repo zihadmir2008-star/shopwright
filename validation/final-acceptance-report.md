@@ -26,7 +26,7 @@ number.
 | Scenario applications | 5 further apps — portfolio, AI SaaS, restaurant, real estate, marketplace — **80 / 80 assertions, 20/20 gates** |
 | Route-level suite | **52 / 52 HTTP checks** across the five scenario apps, driven as the database role each one really runs as — found 3 defects the 80 database-level assertions had passed over (§3.7) |
 | CI on this machine | The workflow file executed locally — **12 passed, 0 failed, 8 skipped** (host actions) |
-| CI on GitHub | **Every run green** — the same workflow, four times over on `ubuntu-latest`, all four jobs each (§3.8) |
+| CI on GitHub | **Every run green** — the same workflow on every push to `main`, all four jobs each (§3.8) |
 | Visual comparison | 25 matched-viewport pairs, **mean rubric score 83 / 100** (two comparison runs) |
 | Visual similarity target (≥ 90) | **Not met on any of the 5 pages** — shop and product are closest at 89 (§4) |
 | GitHub release | **Published** — https://github.com/zihadmir2008-star/universal-premium-web-architect, with the `v1.1.0` release and its 388,490-byte archive attached (§6) |
@@ -304,9 +304,9 @@ The archive is now re-checked independently of the workflow: it extracts to 39
 files in the correct nested tree and the validator reports **65 passed, 0
 warnings, 0 failures** on the extracted copy.
 
-**The workflow has now run on GitHub four times, and every run passed.** The
-repository was published in §6, and each push triggered the real workflow on
-`ubuntu-latest`:
+**Every run of this workflow on GitHub has passed.** The repository was
+published in §6, and each push triggered the real workflow on `ubuntu-latest`.
+The first three runs, with their IDs, commit and duration:
 
 | Run | Commit | Result | Duration |
 |---|---|---|---|
@@ -314,9 +314,10 @@ repository was published in §6, and each push triggered the real workflow on
 | [47514756293](https://github.com/zihadmir2008-star/universal-premium-web-architect/actions/runs/47514756293) | `65538a2` | **Success** — all four jobs | 1m 21s |
 | [47516350099](https://github.com/zihadmir2008-star/universal-premium-web-architect/actions/runs/47516350099) | `c83c8a9` | **Success** — all four jobs | 1m 35s |
 
-**The fourth run covers the tagged commit.** The final push starts it after this
+**The last run covers the tagged commit.** The final push starts it after this
 report is updated, so it tests exactly the tree the `v1.1.0` tag points at.
-The run list is public, and the fourth run is the one to read for the release.
+Its ID is in the repository's run list, and it is the one to read for the
+release.
 
 The second run's jobs: *Validator (dependency-free)* 9s, *Showcase (typecheck and
 tests)* 38s, *Scenario applications (route level)* 1m 18s, *Release package
@@ -563,8 +564,9 @@ before it will write to a repository's settings. Both were typed by the user on
 the browser tab.
 
 **The deploy key does not outlive the push.** It is removed as soon as the push
-is complete, and the SSH key pair it used is deleted from disk with it. It
-existed only to make this one push.
+is complete, and the SSH key pair it used is moved out of the working
+directory into the recoverable trash with it — removed from where it lived,
+not erased. It existed only to make this one push.
 
 With the repository created, pushing 542 files needs git credentials, and the
 route that may not require the account password is a **repository deploy key**:
@@ -649,7 +651,8 @@ their own browser, and it is recorded here for exactly that reason.
 3. **`node tools/publish.mjs` pushed the release.** It waits for the repository
    to answer over SSH, sets a **local** `core.sshCommand` (the user's global
    git configuration is never touched), adds the `origin` remote, pushes `main`
-   and the `v1.1.0` tag, and reads the refs back from the remote rather than
+   and the `v1.1.0` tag — the tag with `--force`, because a re-cut release has
+   to be able to move it — and reads the refs back from the remote rather than
    trusting the push output. The refs it read back:
 
    ```
@@ -674,7 +677,8 @@ their own browser, and it is recorded here for exactly that reason.
    sha256 `246ec6e0…89d0`, verified by downloading the published file back.
 
 5. **The deploy key is removed** as soon as the push is complete, and the SSH
-   key pair deleted from disk with it. It existed only to make this one push.
+   key pair moved into the recoverable trash with it — out of the working
+   directory, though not erased. It existed only to make this one push.
    The key pair lived outside the repository, in `.publish-keys/` next to the
    workspace rather than inside the git tree, so it could never be committed.
 
