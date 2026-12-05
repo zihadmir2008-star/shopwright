@@ -452,6 +452,7 @@ $ node tools/verify-ci.mjs
 PASS  Validate the skill package
 PASS  Check the package layout
 PASS  Check for committed secrets
+PASS  Check for committed machine paths
 === job: showcase ===
 PASS  Install showcase dependencies
 PASS  Restore blocked install scripts
@@ -464,7 +465,7 @@ PASS  Build, start and exercise the five scenario applications
 === job: release ===
 PASS  Validate the extracted release archive
 
-11 passed, 0 failed, 8 skipped (host actions)
+12 passed, 0 failed, 8 skipped (host actions)
 ```
 
 The `uses:` steps are host actions and are reported as **skipped**, not as passed.
@@ -504,7 +505,7 @@ $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
 PASS  Package the release archive         39 files -> 387,784 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
-PASS  Repository state                    24 commits, 536 tracked files, clean tree
+PASS  Repository state                    29 commits, 538 tracked files, clean tree
 PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.

@@ -1,7 +1,7 @@
 {
-  "verifiedAt": "2026-12-05T08:25:37.472Z",
+  "verifiedAt": "2026-12-05T08:37:17.934Z",
   "bash": "C:\\Program Files\\Git\\bin\\bash.exe",
-  "passed": 11,
+  "passed": 12,
   "failed": 0,
   "skipped": 8,
   "results": [
@@ -22,7 +22,7 @@
       "step": "Validate the skill package",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 0.2,
+      "seconds": 0.3,
       "tail": "\u001b[32mPASS\u001b[0m api:obsolete — No removed framework APIs referenced. | \u001b[32mPASS\u001b[0m65 passed\u001b[0m  \u001b[33mWARN\u001b[0m0 warning(s)\u001b[0m  \u001b[31mFAIL\u001b[0m0 failure(s)\u001b[0m | Skill package is valid."
     },
     {
@@ -42,6 +42,14 @@
       "tail": "no environment files committed"
     },
     {
+      "job": "validate",
+      "step": "Check for committed machine paths",
+      "status": "passed",
+      "exitCode": 0,
+      "seconds": 0.4,
+      "tail": "no machine-specific paths in the tracked files"
+    },
+    {
       "job": "showcase",
       "step": "uses: actions/checkout@v4",
       "status": "skipped",
@@ -58,7 +66,7 @@
       "step": "Install showcase dependencies",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 20.8,
+      "seconds": 29.8,
       "tail": "npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js) | npm warn install-scripts | npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     {
@@ -74,7 +82,7 @@
       "step": "Typecheck",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 2.3,
+      "seconds": 2.6,
       "tail": "> footwear-store@0.1.0 typecheck | > tsc --noEmit"
     },
     {
@@ -82,8 +90,8 @@
       "step": "Unit and integration tests (RLS)",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 6.7,
-      "tail": "      Tests  19 passed (19) |    Start at  14:24:04 |    Duration  373ms (tests 63%, import 19%, transform 15%, worker 2%)"
+      "seconds": 6.2,
+      "tail": "      Tests  19 passed (19) |    Start at  14:35:47 |    Duration  418ms (tests 63%, import 20%, transform 15%, worker 2%)"
     },
     {
       "job": "scenarios",
@@ -102,7 +110,7 @@
       "step": "Install scenario dependencies",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 43.3,
+      "seconds": 35.2,
       "tail": "npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js) | npm warn install-scripts | npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     {
@@ -118,7 +126,7 @@
       "step": "Build, start and exercise the five scenario applications",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 48.9,
+      "seconds": 53.5,
       "tail": "PASS  marketplace GET /admin — the operator console |  | 52 passed, 0 failed"
     },
     {
@@ -138,7 +146,7 @@
       "step": "Validate the extracted release archive",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 0.5,
+      "seconds": 0.6,
       "tail": "\u001b[32mPASS\u001b[0m api:obsolete — No removed framework APIs referenced. | \u001b[32mPASS\u001b[0m65 passed\u001b[0m  \u001b[33mWARN\u001b[0m0 warning(s)\u001b[0m  \u001b[31mFAIL\u001b[0m0 failure(s)\u001b[0m | Skill package is valid."
     }
   ]

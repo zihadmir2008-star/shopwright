@@ -247,6 +247,7 @@ $ node tools/verify-ci.mjs
 PASS  Validate the skill package
 PASS  Check the package layout
 PASS  Check for committed secrets
+PASS  Check for committed machine paths
 === job: showcase ===
 PASS  Install showcase dependencies
 PASS  Restore blocked install scripts
@@ -259,7 +260,7 @@ PASS  Build, start and exercise the five scenario applications
 === job: release ===
 PASS  Validate the extracted release archive
 
-11 passed, 0 failed, 8 skipped (host actions)
+12 passed, 0 failed, 8 skipped (host actions)
 ```
 
 | # | Defect | Detection | Fix |
@@ -268,6 +269,16 @@ PASS  Validate the extracted release archive
 | 18 | The workflow waited for the database with `nc -z`, and `nc` is not present on every runner image | The local runner failed with `nc: command not found` | The wait now uses a one-line Node socket check, and Node is guaranteed because the job sets up Node first |
 | 19 | npm 11 blocks dependency `postinstall` scripts by default, so a fresh `npm ci` left esbuild without its native binary and embedded-postgres without its hydrated links | The scenarios job failed at `npm run db:migrate` with `command failed … tsx src/db/migrate.ts` — a message that reads like a broken migration | `tools/run-postinstalls.mjs` runs exactly those two scripts explicitly and then verifies the artifacts. `npm rebuild` does **not** lift the block, and `npm install-scripts approve --all` would disable a supply-chain protection to work around two known packages |
 | 20 | The workflow waited for PostgreSQL with a **TCP connect**, which is not a readiness check: PostgreSQL binds its port and then starts up, so the connect succeeds while the first real query fails | The showcase and scenarios jobs both failed with `the database system is starting up`, inside the migration | `tools/wait-for-postgres.mjs` asks the server a question (`SELECT 1`) and waits for the answer, retrying on any error |
+
+**Before publishing publicly, the repository was audited for private data.**
+No credential, token or key is committed — the only match for a secret pattern is
+the validator's own detection regex. No `.env` file is tracked. Every email
+address is on a reserved `.test` or `.example` domain. The one real finding was
+the build machine's own absolute paths, which appeared in seven one-shot
+tooling scripts, a captured test log and forty screenshot paths — including the
+operator's home directory. Those are now repository-relative, and a new CI step
+(`tools/check-machine-paths.mjs`) fails the build if one ever comes back. The
+tracked tree is 538 files and 20.7 MB, the largest file being a 1.7 MB GIF.
 
 One earlier failure was **Windows-only and not a workflow defect**: `npm ci` cannot
 delete `node_modules/@embedded-postgres/windows-x64` while the local PostgreSQL server
