@@ -408,7 +408,7 @@ place rather than bypassing the safety mechanism. It contains one file:
 
 ---
 
-## 6 · GitHub release — blocked on one authorisation
+## 6 · GitHub release — not pushed; two routes, both needing the user
 
 **The repository is complete and committed locally, but nothing was pushed.**
 
@@ -430,14 +430,29 @@ The blocker, precisely:
   (`matrix` and `email_workbench_credentials`) and **zero** occurrences of
   "github": `mcode-tools connector tools` returns `{"tools": [],
   "partial": false, "provider_failures": []}` for the keywords `github` and
-  `repository`.
+  `repository`;
+- the **GitHub plugin is not installed**: `plugin_list` returns seven plugins and
+  none of them is `github`, and the marketplace entry reports `installed: false`,
+  `enabled: false`, `readiness: needs-install`, with its App provider
+  `disconnected`. A plugin that has not been granted OAuth consent exposes no
+  tools, so "installed and ready" in the plugin list is not the same thing as
+  authorised.
 
 **One user action unblocks it:** authorise the GitHub MCP server in the desktop
 app's MCP settings (the same place the Supabase and Cloudflare servers are
 authorised). The tools then appear in this session and the publish can be done
-from here. The GitHub plugin reports itself as installed and ready, but a
-plugin that has not been granted OAuth consent exposes no tools, so "ready" in
-the plugin list is not the same thing as authorised.
+from here.
+
+**There is a second route, and it is open.** The in-app browser carries a
+signed-in GitHub session — `github.com` loads the dashboard, not a sign-in
+page — so the repository can be created through it. Pushing 536 files then needs
+git credentials, and the only route that does not ask for the account password
+is a **repository deploy key**: generate an SSH key pair locally, add the public
+key under the new repository's *Settings → Deploy keys* with write access, and
+push over SSH. That is a reversible, repository-scoped permission, and it can be
+removed afterwards. The publish is ready to run this way; what it needs is for
+browser control to come back from the user, because the browser was taken over
+mid-flow.
 
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
