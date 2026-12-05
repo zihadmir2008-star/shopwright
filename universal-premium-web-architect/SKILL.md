@@ -242,6 +242,8 @@ Worked examples — read the one closest to the request when you want to see the
 | `examples/saas-platform-example.md` | The request is a SaaS product or an AI application |
 | `examples/restaurant-website-example.md` | The request is a restaurant, café or hospitality venue |
 | `examples/marketplace-example.md` | The request involves more than one seller |
+| `examples/real-estate-example.md` | The request is about property, listings, agents or viewings |
+| `examples/portfolio-example.md` | The request is for personal work, case studies or creative practice |
 
 ---
 

@@ -1102,3 +1102,87 @@ await adminDb.from('product_images').insert({
 - [ ] Logs contain no passwords, tokens, card data, or full PII.
 
 Next: `references/database-design.md` for the schema, `references/authentication-and-rbac.md` for the guards referenced above, and `references/application-security.md` for the ASVS mapping these controls must satisfy.
+
+---
+
+## 16. Monorepos and shared packages
+
+A skill that produces several applications — or an acceptance run that builds one
+application per industry — hits the same three traps every time.
+
+### 16.1 `turbopack.root` must be the workspace root
+
+Next.js resolves modules inside `turbopack.root`. When dependencies are hoisted to a
+workspace root but the app lives in `apps/<name>/`, the app's own directory becomes
+the resolution root and every hoisted package is "not found":
+
+```
+Module not found: Can't resolve 'react'
+Module not found: Can't resolve '@acme/db-core'
+```
+
+The packages are installed. They are simply above the root Turbopack is allowed to
+look in.
+
+```ts
+// next.config.ts — inside apps/<name>/
+import path from 'node:path';
+const workspaceRoot = path.resolve(process.cwd(), '..', '..');
+
+export default {
+  outputFileTracingRoot: workspaceRoot,
+  turbopack: { root: workspaceRoot },
+};
+```
+
+Verify it with a **production build**, not a dev server: the dev server resolves
+more generously and hides the problem until the release build.
+
+### 16.2 Do not register the Tailwind loader twice
+
+With Turbopack, the Tailwind loader belongs in `next.config.ts`:
+
+```ts
+turbopack: { rules: { '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' } } }
+```
+
+Adding a `postcss.config.mjs` that registers `@tailwindcss/turbopack` as a PostCSS
+plugin as well runs the CSS pipeline twice and crashes the build inside the loader's
+child process:
+
+```
+Failed to write app endpoint /page
+- [project]/apps/<name>/src/app/globals.css.css [app-client] (css)
+- creating new process
+- Node.js process exited with exit code: 0
+- reading packet length
+- unexpected end of file
+```
+
+The "exit code: 0" is the misleading part — the child process succeeded and the pipe
+closed early.
+
+### 16.3 Extract the shared data layer before you clone the app
+
+When the same access layer is copied into every application, every bug becomes a
+five-way bug and every fix is a five-way fix. Put the shared parts in one package
+and let the applications depend on it:
+
+```
+packages/db-core/     the access layer: withDb, query, queryOne, migrate
+packages/app-core/    sessions, HTTP helpers, rate limiting, money, artwork
+apps/<industry>/      its own routes, design system, migrations and tests
+```
+
+Keep the shared package small and boring: a transaction wrapper, a role allowlist,
+a migration runner. Everything that is *domain* — table names, policies, routes,
+design tokens — stays in the application that owns it. The parts that differ per
+application (the database name, the role names) are constructor arguments, not
+globals.
+
+### 16.4 One shared package is also what makes the acceptance run cheap
+
+With a shared data layer, building the second application is a matter of writing its
+migration, its service layer and its pages. Without one, every application
+reimplements the transaction wrapper, the session handling and the money helpers —
+and each reimplementation is a place where a subtle RLS bug can hide.

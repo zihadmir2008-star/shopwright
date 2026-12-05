@@ -118,6 +118,42 @@ original copy, original vector product artwork.
 
 ---
 
+## Five more industries, one skill
+
+A skill that only works for shops is a shop template. To prove the routing is real,
+the same package was used to build **five further applications** — each one a
+separate Next.js app with its own database, migrations, row-level-security
+policies, design system and test suite.
+
+| Application | Prompt | Archetype | What proves it is *this* industry |
+|---|---|---|---|
+| **Cassini** | "Build a premium AI SaaS platform." | AI apps + SaaS | No cart, no SKU. Plans and subscriptions only. The quota is checked before the model is called. |
+| **Ember & Ash** | "Build a premium restaurant website." | Restaurant + booking | No cart, no checkout. Capacity is time-bound: two guests cannot book the last table. |
+| **Commonwork** | "Build a modern multi-vendor marketplace." | Marketplaces | One order spans several makers; the commission is snapshotted per line; the maker's balance is derived from a ledger. |
+| **Northquay** | "Build a premium real estate platform." | Real estate | No basket, no payment. A viewing request becomes a lead that belongs to one agent. |
+| **Alden Rowe** | "Build a premium creative portfolio website." | Portfolios | No cart, no price, no SKU. A case study and an enquiry form. |
+
+| | | |
+|---|---|---|
+| <img src="docs/media/screenshots/scenario-ai-saas-desktop.png" alt="Cassini, the AI SaaS platform" width="100%"/> | <img src="docs/media/screenshots/scenario-restaurant-desktop.png" alt="Ember and Ash, the restaurant site" width="100%"/> | <img src="docs/media/screenshots/scenario-marketplace-desktop.png" alt="Commonwork, the marketplace" width="100%"/> |
+| <img src="docs/media/screenshots/scenario-real-estate-desktop.png" alt="Northquay, the property search" width="100%"/> | <img src="docs/media/screenshots/scenario-portfolio-desktop.png" alt="Alden Rowe, the design portfolio" width="100%"/> | <img src="docs/media/screenshots/scenario-portfolio-mobile.png" alt="Alden Rowe on mobile" width="100%"/> |
+
+**80 assertions across the five applications, 20/20 gates green.** The anti-template
+check is mechanical: each test suite fails if the database contains a table that
+belongs to a *different* archetype, so a generic storefront cannot pass a portfolio's
+suite.
+
+The full evidence — blueprint selection per scenario, the references consulted, the
+defects found and fixed, and the honest limitations — is in
+[`validation/scenario-results/scenario-report.md`](validation/scenario-results/scenario-report.md).
+
+The five applications live in [`showcase/scenarios/`](showcase/scenarios/) and share
+two small packages (`db-core` for the transaction-and-RLS access layer, `app-core`
+for sessions, HTTP helpers and money), which is what kept a five-application run
+affordable.
+
+---
+
 ## The numbers
 
 Every figure below was produced by a command in this repository. None are
@@ -178,6 +214,25 @@ $ npx tsx tests/e2e/smoke.mjs
 a product manager is refused the order surface and staff management · a customer
 sees only their own orders · a pair can be added to the bag and taken through
 checkout to a confirmation with an order number · zero console errors.
+
+### Multi-industry scenario suite
+
+```
+$ npm --prefix showcase/scenarios run test --workspaces
+portfolio      15 passed (15)
+ai-saas        12 passed (12)
+restaurant     23 passed (23)
+real-estate    19 passed (19)
+marketplace    11 passed (11)
+```
+
+80 assertions across five separate applications. Every one of them also passes
+`tsc --noEmit`, `eslint` and `next build` — 20/20 gates. The assertions that matter
+most are the negative ones: each suite fails if the database contains a table that
+belongs to a different archetype, and each suite proves the isolation the archetype
+demands — a restaurant's last table cannot be double-booked, a marketplace's maker
+cannot read another maker's ledger, a real-estate agent cannot read another agent's
+leads, and a past-due SaaS workspace loses its paid entitlements.
 
 ### Visual comparison against the reference
 
@@ -306,7 +361,11 @@ does not appear in the storefront's sitemap.
 
 ```
 universal-premium-web-architect/   the skill package (publishable on its own)
-showcase/footwear-store/           the reference implementation
+showcase/
+├── footwear-store/                  the reference implementation (the shoe storefront)
+└── scenarios/                      five more industries, one npm workspace
+    ├── apps/{portfolio,ai-saas,restaurant,real-estate,marketplace}/
+    └── packages/{db-core,app-core}/   the shared access layer and session helpers
 validation/
 ├── reference-audit/               NutroBite audit + measured design spec
 ├── visual-comparisons/            matched-viewport captures + diffs
@@ -336,6 +395,12 @@ media · Events · Service businesses.
 Each archetype carries its own acceptance additions — what must exist, what must
 **not** exist, and the extra gates. A portfolio gets no checkout. A marketplace
 gets seller onboarding and per-seller order scoping.
+
+Five of those archetypes are not just described here — they are **built and tested**
+in [`showcase/scenarios/`](showcase/scenarios/): portfolio, AI SaaS, restaurant,
+marketplace and real estate. The remaining fifteen are covered by the archetype
+blueprints and the worked examples in the skill package, and have **not** been
+built as runnable applications.
 
 ---
 

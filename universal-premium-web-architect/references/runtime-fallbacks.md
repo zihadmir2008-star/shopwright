@@ -237,3 +237,58 @@ wrapped in `<Suspense>`.
 - [ ] Migrations run against the admin URL; the app runs against the app URL.
 - [ ] The completion report separates *implemented*, *tested*, *unverified* and
       *blocked*, and names the exact missing credential or service.
+
+---
+
+## 7. Windows and encoding traps
+
+The fallback stack is most likely to be run on the machine you are sitting at, and
+that machine is often Windows. Three traps cost real time.
+
+### 7.1 PostgreSQL refuses a migration file that starts with a BOM
+
+PowerShell's `Set-Content -Encoding UTF8` writes a UTF-8 BOM. PostgreSQL reads the
+file as UTF-8 and stops:
+
+```
+character with byte sequence 0xef 0xbb 0xbf in encoding "UTF8" has no equivalent
+in encoding "WIN1252"
+```
+
+The error names an encoding, not a BOM, so it reads like a server configuration
+problem. Strip the BOM before applying:
+
+```bash
+node -e "const fs=require('fs');const p=process.argv[1];const b=fs.readFileSync(p);if(b[0]===0xef&&b[1]===0xbb&&b[2]===0xbf)fs.writeFileSync(p,b.subarray(3));" <migration.sql>
+```
+
+Write migration files with a tool that does not add a BOM, and check the first three
+bytes when a migration fails immediately with no other output.
+
+### 7.2 npm blocks install scripts by default
+
+Recent npm versions do not run `postinstall` scripts unless they are explicitly
+allowed. Packages that ship a native binary through a postinstall step install
+successfully and then fail at runtime with a missing or corrupt binary.
+
+```bash
+npm install install-scripts ls      # review what was skipped
+npm install install-scripts approve <package>
+```
+
+Two that matter for the fallback stack:
+
+| Package | What the script does | Symptom if skipped |
+|---|---|---|
+| `esbuild` | places the platform binary | vitest fails to start |
+| `embedded-postgres` | hydrates the PostgreSQL symlinks | the server starts and then cannot find `initdb` |
+
+A truncated download looks exactly like a skipped script: the package is present and
+the binary is the wrong size. Check the file size before changing any code.
+
+### 7.3 PowerShell 5.1 has no `&&` and no `||`
+
+Chain with separate statements and check `$LASTEXITCODE` after each native command.
+A wrapper that treats stderr as an error will report a failure for a command that
+only printed a warning — and will report it as a failure with the warning text
+buried in the error stream.

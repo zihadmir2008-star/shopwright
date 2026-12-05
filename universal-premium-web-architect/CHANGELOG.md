@@ -1,15 +1,48 @@
 # Changelog
 
-## [1.1.0] — 2026-11-30
+## [1.1.0] — 2026-12-05
 
-Validated against a complete production build of a premium footwear storefront:
-36 routes, a 34-table schema, working RLS, a role-based admin, and a
-61-check end-to-end suite. Every change below was made because the build
-found a real problem.
+Validated against two production builds: the premium footwear storefront (36 routes,
+a 34-table schema, working RLS, a role-based admin and a 61-check end-to-end suite)
+**and** a five-application multi-industry acceptance run (AI SaaS, restaurant,
+marketplace, real estate and portfolio — 80 database-backed assertions across five
+separate Next.js applications, 20/20 gates green). Every change below was made
+because a build found a real problem.
 
 ### Fixed
 
-- **Canonical table vocabulary.** `references/database-design.md`,
+- **The creation order for RLS helpers was never stated.** PostgreSQL validates a
+  `LANGUAGE sql` function body when the function is created, so a helper that reads
+  a table cannot exist before that table, and a policy that calls a helper cannot
+  exist before that helper. The order is now tables → helper functions → policies
+  → grants, with the two misleading error messages spelled out.
+- **`INSERT … RETURNING` needs the SELECT policies too.** A public role that may
+  insert a contact form but may not read the inbox was refused the new row's id
+  with `new row violates row-level security policy`. The fix — granting a blanket
+  `SELECT` — would have reopened the leak the policy prevented. The working
+  pattern is a single-use token carried on the row and published as the session
+  key, and it is now documented with the SQL.
+- **The privilege error and the policy error were indistinguishable.** A missing
+  `SELECT` privilege and a missing `SELECT` policy produced two different
+  failures, one of which points at the wrong layer. The distinction is now
+  tabulated.
+- **A buyer could have been given `UPDATE` on inventory.** Reserving stock at
+  checkout is a platform operation; the write now belongs in a `SECURITY DEFINER`
+  function that takes the row lock and returns a sentinel, and the pattern is
+  documented.
+- **Postgres roles are cluster-wide, so two applications can silently share one
+  role's policies.** The namespacing rule is now in the schema reference.
+- **`turbopack.root` had to be the workspace root.** With hoisted dependencies and
+  an app in `apps/<name>/`, React and the shared packages resolved as "not found"
+  even though they were installed. Documented, with the release-build check that
+  catches it.
+- **A `postcss.config.mjs` that registers the Tailwind loader a second time
+  crashes the CSS pipeline** with an "exit code: 0" that means the child process
+  succeeded and the pipe closed early. Documented.
+- **PostgreSQL refuses a migration file that starts with a UTF-8 BOM**, which is
+  exactly what PowerShell's `Set-Content -Encoding UTF8` writes. The error names
+  an encoding, not a BOM. Documented, with the one-line fix.
+- **The canonical table vocabulary.** `references/database-design.md`,
   `references/ecommerce-blueprint.md` and `references/admin-dashboard-blueprint.md`
   used three different names for the same tables (`variants` / `product_variants`,
   `inventory_levels` / `inventory`, `stock_movements` / `inventory_movements`).
@@ -37,6 +70,23 @@ found a real problem.
 
 ### Added
 
+- **`examples/real-estate-example.md`** and **`examples/portfolio-example.md`** —
+  the package had no worked example for two of the twenty archetypes, and the
+  worked examples are the fastest way to understand a blueprint's shape. Both are
+  now written, with the classification, the design direction, the route map, the
+  entities, the backend decisions, the journeys to test and the acceptance
+  criteria.
+- **The multi-industry acceptance run.** Five separate Next.js applications —
+  portfolio, AI SaaS, restaurant, real estate and marketplace — each with its own
+  database, migrations, RLS policies, design system and test suite. The five
+  applications assert that each other archetype's commerce model is *absent*, so a
+  generic storefront cannot pass. 80 assertions, 20/20 gates.
+- **`references/database-design.md` §9** — the runtime rules above, written down
+  rather than left to be rediscovered.
+- **`references/backend-architecture.md` §16** — monorepos, shared packages and
+  the module-resolution traps.
+- **`references/runtime-fallbacks.md` §7** — the Windows and encoding traps, plus
+  the npm install-script behaviour that silently breaks a fallback stack.
 - **`references/runtime-fallbacks.md`** — the ordered fallback plan for when
   Supabase, Docker or provider credentials are unavailable: a real local
   PostgreSQL with the same schema and the same RLS, first-party session auth,

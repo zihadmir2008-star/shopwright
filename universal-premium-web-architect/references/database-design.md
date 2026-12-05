@@ -964,3 +964,119 @@ Related: `references/backend-architecture.md` (service layer, transactions),
 `references/supabase-security-and-architecture.md` (RLS, migrations, backups),
 `references/payment-integration.md` (payment tables), `references/admin-dashboard-blueprint.md`
 (audit log usage), `templates/database-schema-template.md` (the schema document artifact).
+
+---
+
+## 9. Rules that only surface when you actually run it
+
+These four rules cost real debugging time during a five-application acceptance run.
+Each one fails with an error message that points somewhere other than the cause, so
+they are written down here rather than left to be rediscovered.
+
+### 9.1 The creation order is tables → helper functions → policies
+
+PostgreSQL validates the body of a `LANGUAGE sql` function when the function is
+created. A function that reads a table therefore cannot exist before that table, and
+a policy that calls a function cannot be created before that function. The only
+order that works is:
+
+1. `CREATE TABLE` — every table the helpers will read
+2. `CREATE FUNCTION` — the helpers, in the `app` schema
+3. `CREATE POLICY` — the policies that call them
+4. `GRANT` — the table privileges
+
+The failures name a relation or a function that does not exist, and in both cases the
+name is correct: only the order is wrong.
+
+### 9.2 `INSERT … RETURNING` is evaluated against the SELECT policies too
+
+An `INSERT ... RETURNING id` needs **two** things:
+
+- the `INSERT` privilege, and an `INSERT` policy whose `WITH CHECK` passes, and
+- the `SELECT` privilege on the returned column, and a `SELECT` policy that can see
+  the row.
+
+Fail them separately and you get two different errors:
+
+| Missing | Error |
+|---|---|
+| `INSERT` privilege | `permission denied for table "x"` |
+| `SELECT` privilege | `permission denied for table "x"` (the same message) |
+| `SELECT` policy | `new row violates row-level security policy for table "x"` |
+
+The third one is the trap. A public role that may insert a contact form but may not
+read the inbox is refused the new row's id. The obvious fix — granting the public
+role `SELECT` on the table — reopens exactly the leak the policy prevented.
+
+**The pattern that works** is a single-use token carried on the row:
+
+```sql
+-- the row carries the token
+ALTER TABLE contact_messages
+  ADD COLUMN submission_token text NOT NULL DEFAULT '';
+
+-- the request publishes it as app.session_key; only that row is readable
+CREATE POLICY contact_public_read ON contact_messages
+  FOR SELECT TO app_anon
+  USING (submission_token = nullif(current_setting('app.session_key', true), ''));
+
+-- the insert must carry the same token
+CREATE POLICY contact_public_insert ON contact_messages
+  FOR INSERT TO app_anon
+  WITH CHECK (submission_token = nullif(current_setting('app.session_key', true), ''));
+```
+
+The application generates a random token per request, writes it on the row and
+publishes it as the session key. The public role can insert a row and read back
+exactly that row. Every other row stays invisible — the read returns nothing rather
+than an error.
+
+### 9.3 Not every role may write the row it logically owns
+
+A buyer completing a checkout must not decrement `inventory` directly. If the public
+role holds `UPDATE` on inventory, it can reserve stock for an unpublished listing.
+
+Keep the privilege narrow and put the write in a `SECURITY DEFINER` function that
+takes the row lock, checks the condition and returns a sentinel when it cannot
+proceed:
+
+```sql
+CREATE OR REPLACE FUNCTION app.reserve_stock(p_listing_id uuid, p_quantity int)
+RETURNS int
+LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp
+AS $$
+DECLARE v_available int;
+BEGIN
+  SELECT on_hand - reserved INTO v_available
+    FROM inventory WHERE listing_id = p_listing_id FOR UPDATE;
+  IF v_available IS NULL OR v_available < p_quantity THEN RETURN -1; END IF;
+  UPDATE inventory SET reserved = reserved + p_quantity WHERE listing_id = p_listing_id;
+  RETURN v_available - p_quantity;
+END $$;
+```
+
+The caller treats `-1` as "not enough stock" and refuses the order. The function
+owner bypasses RLS, so the row lock and the check **are** the boundary — which is
+why the function has to be written defensively and granted `EXECUTE` narrowly.
+
+### 9.4 The privilege/policy split is worth stating in the schema document
+
+Coarse privilege plus fine policy is the intended shape, and it is easy to invert by
+accident:
+
+| Mechanism | Question it answers |
+|---|---|
+| Table privilege | "May this role ask at all?" |
+| Row policy | "Which rows may it see, and which may it write?" |
+| `SECURITY DEFINER` function | "Which platform operation may it trigger?" |
+
+Record all three in the schema document. A review that sees only the policies cannot
+tell whether a role can reach the table at all.
+
+### 9.5 Roles are cluster-wide, so namespace them per application
+
+Roles are not per-database. Two applications that both want an `app_anon` role
+collide on the second `CREATE ROLE`, and the second application then silently
+assumes the first one's policies. Prefix every role with the application's namespace
+— `saas_anon`, `rest_anon`, `mk_anon` — and keep the table grants per-database, which
+PostgreSQL already does for you.

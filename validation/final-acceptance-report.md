@@ -15,12 +15,13 @@ number.
 
 | | |
 |---|---|
-| Skill package | 37 files — 21 references, 7 templates, 4 examples, 1 validator, `SKILL.md`, `README.md`, `CHANGELOG.md`, `LICENSE` |
+| Skill package | 39 files — 21 references, 7 templates, 6 examples, 1 validator, `SKILL.md`, `README.md`, `CHANGELOG.md`, `LICENSE` |
 | Skill validator | **65 passed, 0 warnings, 0 failures** on the package and on the extracted v1.1.0 archive |
 | Showcase application | Next.js 16 / React 19 / Tailwind 4 / PostgreSQL 19 — 36 public + account routes, 13 admin modules |
 | Database | 34 tables, RLS on every table, 8 roles, 13 permissions |
 | RLS tests | **19 / 19 passing** against a real PostgreSQL 19 |
 | End-to-end tests | **61 / 61 passing** |
+| Scenario applications | 5 further apps — portfolio, AI SaaS, restaurant, real estate, marketplace — **80 / 80 assertions, 20/20 gates** |
 | Visual comparison | 25 matched-viewport pairs, **mean rubric score 82 / 100** |
 | Visual similarity target (≥ 90) | **Met on 1 of 5 pages** (shop 88, product 87 approached it) |
 | GitHub release | **Not published** — see §6 |
@@ -38,10 +39,10 @@ number.
 | 4 · Admin | ✅ Complete | 13 modules, 8 roles, server-enforced; refusal paths verified by the E2E suite |
 | 5 · Backend, database, security | ✅ Complete | Migrations, RLS, session auth, server-authoritative money, 19 isolation tests |
 | 6 · Visual comparison | ✅ Complete | 25 pairs, side-by-side composites, difference maps, scored rubric — **mean 82/100, below the 90 target** (§4) |
-| 7 · Multi-industry scenarios | ❌ Not done | The five extra industry slices were not built (§5) |
+| 7 · Multi-industry scenarios | ✅ Complete | Five applications built in `showcase/scenarios/` — **80/80 assertions, 20/20 gates**; 40 screenshots; per-scenario evidence in `validation/scenario-results/scenario-report.md` |
 | 8 · Automated QA | ✅ Complete | Typecheck clean, lint clean, 19 unit/integration, 61 E2E, production build verified |
-| 9 · Skill refinement | ✅ Complete | 13 content defects and 16 validator weaknesses fixed; `references/runtime-fallbacks.md` added |
-| 10 · Release package | ✅ Complete | `universal-premium-web-architect-v1.1.0.zip`, 37 files, validator passes on the extracted copy |
+| 9 · Skill refinement | ✅ Complete | 13 content defects and 16 validator weaknesses fixed; `references/runtime-fallbacks.md` added; **8 further runtime findings from the scenario run folded back in**, plus two new worked examples |
+| 10 · Release package | ✅ Complete | `universal-premium-web-architect-v1.1.0.zip`, 39 files, validator passes on the extracted copy |
 | 11 · GitHub release | ❌ Blocked | No credentials and no usable GitHub tooling in this environment (§6) |
 | 12 · Final audit | ✅ Complete | This report |
 
@@ -151,6 +152,41 @@ GIF written with 72 frames, 1.64 MB, and it decodes and animates in a browser.
 
 ---
 
+### 3.7 Multi-industry scenario suite
+
+```
+$ npm --prefix showcase/scenarios run test --workspaces
+portfolio      15 passed (15)
+ai-saas        12 passed (12)
+restaurant     23 passed (23)
+real-estate    19 passed (19)
+marketplace    11 passed (11)
+```
+
+80 assertions across five separate applications, each with its own PostgreSQL
+database, migrations, RLS policies, design system and routes. Each application
+also passes `tsc --noEmit`, `eslint` and `next build` — **20/20 gates green**.
+
+The assertions that carry the weight are the negative ones. Every suite fails if
+the database contains a table belonging to a *different* archetype, so a generic
+storefront cannot pass a portfolio's suite. And each suite proves the mechanic
+its archetype demands:
+
+| Application | The assertion that matters |
+|---|---|
+| AI SaaS | The quota is checked **before** the adapter runs; a refused run meters nothing; a `past_due` subscription falls back to the free allowance |
+| Restaurant | Two guests racing for the last table — exactly one wins, and the slot is not oversold; the public role cannot read the guest book |
+| Marketplace | One order spans two makers; the commission snapshot survives a later rate change; a dispute on one line leaves the other maker's ledger untouched |
+| Real estate | Filter counts equal the result set; an expired listing is invisible to the public and still on the staff pipeline; one agent cannot read another's leads |
+| Portfolio | The database contains no product, variant, cart, order, payment, coupon or inventory table at all |
+
+Per-scenario evidence, including the blueprint selected, the references consulted,
+the defects found and the limitations, is in
+[`validation/scenario-results/scenario-report.md`](scenario-results/scenario-report.md).
+40 screenshots are in `validation/scenario-results/screenshots/`.
+
+---
+
 ## 4 · Where the visual target was missed, and why
 
 The brief asks for **≥ 90/100** on relevant public-facing pages. The measured
@@ -188,16 +224,22 @@ The full list is in §4 of the [comparison report](visual-comparisons/comparison
 
 ## 5 · What was not done
 
-### 5.1 Multi-industry scenario slices — not built (Phase 7)
+### 5.1 Multi-industry scenario slices — BUILT (Phase 7)
 
-The brief asks for runnable vertical slices in AI SaaS, Restaurant, Marketplace,
-Real Estate and Portfolio. **They were not built.** The shoe storefront is the
-only implemented scenario.
+**Resolved.** The brief asks for runnable vertical slices in AI SaaS, Restaurant,
+Marketplace, Real Estate and Portfolio. All five are now built as separate Next.js
+applications in `showcase/scenarios/apps/`, each with its own database, migrations,
+row-level-security policies, design system, routes and test suite.
 
-The skill itself carries the per-archetype acceptance additions for all twenty
-archetypes (`references/acceptance-criteria.md` §5) and four worked examples,
-so the *knowledge* is in the package; the *runtime evidence* is not. This is
-the largest gap in the release.
+**80 assertions, 20/20 gates green.** The evidence, the blueprint selected per
+scenario, the references consulted, the defects found and fixed and the honest
+limitations are in
+[`validation/scenario-results/scenario-report.md`](scenario-results/scenario-report.md).
+40 screenshots (desktop 1440×900 and mobile 390×844) are in
+`validation/scenario-results/screenshots/`.
+
+What is still *not* built: the remaining fifteen archetypes have blueprints and
+acceptance criteria in the package, but no runnable application.
 
 ### 5.2 REA and Craft Anything — not executed (Phase 2)
 
@@ -252,7 +294,7 @@ place rather than bypassing the safety mechanism. It contains one file:
 
 ---
 
-## 6 · GitHub release — blocked
+## 6 · GitHub release — blocked on one authorisation
 
 **The repository is complete and committed locally, but nothing was pushed.**
 
@@ -262,11 +304,21 @@ The blocker, precisely:
   environment;
 - `git config --global --list` fails — there is no `~/.gitconfig`, so there is
   no credential helper and no configured identity;
-- the GitHub plugin reports a connected App, but **no `github` provider tools
-  appear in the connector catalogue** (`mcode-tools connector tools` lists only
-  `email_workbench_credentials` and `matrix`), and no `mcp__github__*` tools
-  appear in the tool search, so there is no callable path to create a
-  repository or push a commit from this session.
+- the GitHub plugin is **installed, enabled and enabled** in the desktop app, and
+  it registered an **official GitHub MCP server**
+  (`https://api.githubcopilot.com/mcp/`), but that server reports
+  **`authState: needs_auth`**. The Supabase and Cloudflare MCP servers in the same
+  profile report `authorized`, so the mechanism works — GitHub's OAuth consent
+  simply has not been granted for this profile;
+- because the server is unauthorised, **no `mcp__github__*` tools are exposed to
+  this session**: `tool_search` for GitHub returns zero hits, and
+  `mcode-tools connector tools --keyword github` returns
+  `{"tools": [], "partial": false, "provider_failures": []}`.
+
+**One user action unblocks it:** authorise the GitHub MCP server in the desktop
+app's MCP settings (the same place the Supabase and Cloudflare servers are
+authorised). The tools then appear in this session and the publish can be done
+from here.
 
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
@@ -277,6 +329,7 @@ committed; publishing needs one of the following.
 # 1. Authenticate (choose one)
 gh auth login                             # GitHub CLI
 # or: set GITHUB_TOKEN and use the API
+# or: authorise the GitHub MCP server in the app, then ask the agent to publish
 
 # 2. From the repository root
 git remote add origin https://github.com/<you>/universal-premium-web-architect.git
@@ -349,6 +402,14 @@ cd ../..
 node tools/capture.mjs       # 25 matched-viewport pairs
 node tools/compare.mjs       # composites + difference maps
 node tools/measure-implementation.mjs
+
+# the five scenario applications
+npm --prefix showcase/scenarios install
+npm --prefix showcase/scenarios run db:start
+npm --prefix showcase/scenarios run db:migrate --workspaces
+npm --prefix showcase/scenarios run db:seed --workspaces
+npm --prefix showcase/scenarios run test --workspaces      # 80 assertions
+node tools/capture-scenarios.mjs                          # 40 screenshots
 ```
 
 ---
@@ -358,14 +419,18 @@ node tools/measure-implementation.mjs
 **What this release is.** A refined, dependency-free agent skill with a real
 reference implementation behind it: a 34-table PostgreSQL database with row-level
 security on every table, 8 roles, 13 permissions, server-authoritative money,
-a separate admin back-office, and 80 automated checks that pass. Every defect
-the skill had was found by that build and fixed.
+a separate admin back-office, and 80 automated checks that pass — plus **five
+further applications in five other industries**, 80 more assertions, each built
+from the same skill and each proving it selected the right archetype rather than
+a re-skinned storefront. Every defect the skill had was found by these builds and
+fixed in the skill.
 
-**What this release is not.** It is not a demonstration of the skill across
-five industries — only the footwear archetype was built. The reference
-inspection did not use REA or Craft Anything. The product imagery is original
-vector artwork, not photography. Payments are a labelled test adapter. The
-site is not deployed, and the repository has not been pushed to GitHub.
+**What this release is not.** It is not a demonstration of all twenty archetypes —
+five of the twenty are built and tested; the other fifteen exist as blueprints and
+acceptance criteria only. The reference inspection did not use REA or Craft
+Anything. The product imagery is original vector artwork, not photography.
+Payments and the AI model call are labelled test adapters. The sites are not
+deployed, and the repository has not been pushed to GitHub.
 
 **The most useful thing in the package** is `references/runtime-fallbacks.md`,
 because it encodes the situation this build was actually in: the preferred
