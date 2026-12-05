@@ -530,6 +530,21 @@ profile** — `mcp list` now returns only Supabase and Cloudflare, both
 So the browser is the only route that works, and the only outstanding step is
 one click on the prepared form.
 
+**The form kept emptying itself, and the URL is the fix.** Two separate times
+the `github.com/new` page reloaded and silently cleared the name and
+description, which would have turned a prepared draft into an accidental empty
+repository. GitHub's new-repository page reads its defaults from the query
+string, so the form is now opened as
+
+```
+https://github.com/new?name=universal-premium-web-architect&description=...
+```
+
+and a reload restores exactly the same values. GitHub confirmed the result on
+the page: *"universal-premium-web-architect is available."*, visibility
+Public, description 261/350, no template, no README, no `.gitignore`, no
+licence.
+
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
 
