@@ -156,6 +156,10 @@ two small packages (`db-core` for the transaction-and-RLS access layer, `app-cor
 for sessions, HTTP helpers and money), which is what kept a five-application run
 affordable.
 
+Each application also carries the skill's own Step 3 artefact — a project brief
+recording its classification, design direction and decisions — at
+`showcase/scenarios/apps/<app>/docs/project-brief.md`.
+
 ---
 
 ## The numbers
