@@ -19,6 +19,10 @@ an honest report on what was and was not verified.
 ![Stack](https://img.shields.io/badge/Next.js-16-000000?logo=next.js&logoColor=white)
 ![Stack](https://img.shields.io/badge/PostgreSQL-19-4169e1?logo=postgresql&logoColor=white)
 
+**[github.com/zihadmir2008-star/universal-premium-web-architect](https://github.com/zihadmir2008-star/universal-premium-web-architect)** ·
+[Release v1.1.0](https://github.com/zihadmir2008-star/universal-premium-web-architect/releases/tag/v1.1.0) ·
+[CI runs](https://github.com/zihadmir2008-star/universal-premium-web-architect/actions)
+
 </div>
 
 ---
@@ -496,10 +500,25 @@ PASS  Validate the extracted release archive
 ```
 
 The `uses:` steps are host actions and are reported as **skipped**, not as passed.
-**The workflow has still never run on GitHub**, because the repository has not
-been pushed, so no CI badge is claimed anywhere in this repository.
 
-Running it found **three real defects** that would have failed on a runner:
+**It has now run on GitHub too.** The repository is published, and the push triggered the real
+workflow on `ubuntu-latest` — twice, both green:
+
+```
+Run #1  7c807b8  Success — all four jobs  1m 39s
+Run #2  65538a2  Success — all four jobs  1m 21s
+         Validator (dependency-free)          9s
+         Showcase (typecheck and tests)      38s   Vitest: 1 file passed, 19 tests passed
+         Scenario applications (route level) 1m 18s
+         Release package integrity           10s
+```
+
+Those runs are what confirmed the platform-dependent install-script fix on Linux, and what
+exposed a real defect in the workflow itself: `actions/checkout@v4` and `actions/setup-node@v4`
+target a deprecated Node 20, so a stale major keeps a build green while printing a warning nobody
+reads. Both are now at `@v7` on Node 24.
+
+**Running it found three real defects** that would have failed on a runner:
 
 - The release archive had been built with PowerShell's `Compress-Archive`, which
   writes entry names with backslashes. On a Linux runner `unzip` flattens those
@@ -530,9 +549,9 @@ image.
 ```
 $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
-PASS  Package the release archive         39 files -> 388,162 bytes
+PASS  Package the release archive         39 files -> 388,490 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
-PASS  Repository state                    44 commits, 542 tracked files, clean tree
+PASS  Repository state                    46 commits, 542 tracked files, clean tree
 PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.

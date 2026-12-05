@@ -23,6 +23,8 @@ number.
 | End-to-end tests | **61 / 61 passing** |
 | Scenario applications | 5 further apps — portfolio, AI SaaS, restaurant, real estate, marketplace — **80 / 80 assertions, 20/20 gates** |
 | Route-level suite | **52 / 52 HTTP checks** across the five scenario apps, driven as the database role each one really runs as — found 3 defects the 80 database-level assertions had passed over (§3.7) |
+| CI on this machine | The workflow file executed locally — **12 passed, 0 failed, 8 skipped** (host actions) |
+| CI on GitHub | **Two real runs, both green** — all four jobs on `ubuntu-latest` (§3.8) |
 | Visual comparison | 25 matched-viewport pairs, **mean rubric score 83 / 100** (two comparison runs) |
 | Visual similarity target (≥ 90) | **Not met on any of the 5 pages** — shop and product are closest at 89 (§4) |
 | GitHub release | **Published** — https://github.com/zihadmir2008-star/universal-premium-web-architect (§6) |
@@ -300,8 +302,33 @@ The archive is now re-checked independently of the workflow: it extracts to 39
 files in the correct nested tree and the validator reports **65 passed, 0
 warnings, 0 failures** on the extracted copy.
 
-**The workflow has still never run on GitHub**, because the repository has not
-been pushed (§6). No CI badge is claimed anywhere in this repository.
+**The workflow has now run on GitHub, twice, and both runs passed.** The
+repository was published in §6, and the push triggered the real workflow on
+`ubuntu-latest`:
+
+| Run | Commit | Result | Duration |
+|---|---|---|---|
+| [47513901863](https://github.com/zihadmir2008-star/universal-premium-web-architect/actions/runs/47513901863) | `7c807b8` | **Success** — all four jobs | 1m 39s |
+| [47514756293](https://github.com/zihadmir2008-star/universal-premium-web-architect/actions/runs/47514756293) | `65538a2` | **Success** — all four jobs | 1m 21s |
+
+The second run's jobs: *Validator (dependency-free)* 9s, *Showcase (typecheck and
+tests)* 38s, *Scenario applications (route level)* 1m 18s, *Release package
+integrity* 10s. Its showcase job published a Vitest report: **1 test file passed,
+19 tests passed**.
+
+This is the first point in the project where a check ran on GitHub's own
+infrastructure rather than on this machine, and it is worth stating plainly what
+that proved and what it did not. The **scenario** job ran the full route-level
+suite — building and starting all five applications against a real PostgreSQL —
+so the platform-dependent install-script fix is now confirmed on Linux, not just
+on Windows. It also confirmed that the Windows-only `npm ci` failure documented
+below was indeed an artefact of a locked binary on this machine.
+
+The runs also reported a real defect in this repository's own workflow:
+`actions/checkout@v4` and `actions/setup-node@v4` target Node 20, which GitHub
+has deprecated, and a Node 20 runtime as well. Both were raised to the current
+majors (`@v7`) and the runtime to Node 24. That change is covered by the runs
+above only in its previous form; the version bump is verified by the next run.
 
 ### 3.9 The release stands on its own
 

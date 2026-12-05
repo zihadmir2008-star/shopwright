@@ -60,6 +60,11 @@ below was made because a build found a real problem.
   library sonames on Linux x64 and none on Windows, so the script is a no-op
   on Windows and the same instructions fail elsewhere with a confusing
   missing-library error. The reference now says so explicitly.
+- **The CI examples pinned `actions/checkout@v4` and `actions/setup-node@v4`** —
+  three majors behind — and a Node 20 runtime that GitHub has deprecated. The
+  examples now use `@v7` on Node 24, and the reference says to check the current
+  major before copying it. A stale major keeps the build green while printing a
+  deprecation warning on every run, which nobody reads.
 - **The canonical table vocabulary.** `references/database-design.md`,
   `references/ecommerce-blueprint.md` and `references/admin-dashboard-blueprint.md`
   used three different names for the same tables (`variants` / `product_variants`,

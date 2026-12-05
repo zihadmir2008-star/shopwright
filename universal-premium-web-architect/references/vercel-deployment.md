@@ -448,9 +448,9 @@ jobs:
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
       AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -469,6 +469,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+> **Check the action majors before you copy this file.** `actions/checkout` and
+> `actions/setup-node` move fast, and an old major keeps working while
+> printing a deprecation warning on every run — the build stays green and
+> nobody reads the warning. Look at the release page for each action to see the
+> current major, and use a Node major that is still supported.
 
       - name: Install Supabase CLI
         run: |
@@ -495,8 +501,8 @@ jobs:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
