@@ -348,7 +348,7 @@ to each other.
 | Test suites | `apps/*/tests/*.test.ts` — 80 assertions |
 | Screenshots (desktop 1440×900 and mobile 390×844) | `validation/scenario-results/screenshots/` — 40 images |
 | Capture report | `validation/scenario-results/capture-report.json` |
-| Per-scenario briefs | `apps/*/docs/project-brief.md` |
+| Per-scenario briefs | `apps/*/docs/project-brief.md` — the skill's Step 3 output for each scenario: classification, brand, design direction, journeys, page inventory, entities, backend decisions and the honest integration status |
 | Tooling | `showcase/scenarios/scripts/` and `tools/capture-scenarios.mjs` |
 
 ### Running it
