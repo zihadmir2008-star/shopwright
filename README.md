@@ -12,7 +12,7 @@ database, server-enforced permissions, an admin back-office, an automated test s
 an honest report on what was and was not verified.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-b45309.svg)](LICENSE)
-![Package](https://img.shields.io/badge/package-37%20files-1c1917)
+![Package](https://img.shields.io/badge/package-39%20files-1c1917)
 ![Validator](https://img.shields.io/badge/validator-65%20checks%20passed-15803d)
 ![Showcase tests](https://img.shields.io/badge/showcase-61%2F61%20e2e-15803d)
 ![Database](https://img.shields.io/badge/RLS-19%2F19%20tests-15803d)
@@ -29,7 +29,7 @@ Two things, and the second one is the proof of the first.
 
 | | |
 |---|---|
-| **`universal-premium-web-architect/`** | The skill: 37 files, 21 references, 7 templates, 4 worked examples, 1 validator. Zero dependencies. |
+| **`universal-premium-web-architect/`** | The skill: 39 files, 21 references, 7 templates, 6 worked examples, 1 validator. Zero dependencies. |
 | **`showcase/footwear-store/`** | The proof: a premium footwear storefront built *by* the skill, running against a real PostgreSQL 19 with real row-level security. |
 
 Everything in this repository was produced by running the skill. The defects listed in
@@ -290,7 +290,7 @@ universal-premium-web-architect/
 │   ├── runtime-fallbacks.md    # NEW in v1.1.0
 │   └── … 11 more
 ├── templates/                  # 7 fill-in-the-blank artefacts
-├── examples/                   # 4 worked examples, four different industries
+├── examples/                   # 6 worked examples, six different industries
 └── scripts/validate-skill.mjs  # dependency-free validator
 ```
 
