@@ -583,18 +583,44 @@ their own browser, and it is recorded here for exactly that reason.
 Per the brief: *do not fake the push*. The local repository is prepared and
 committed; publishing needs one of the following.
 
-### The exact remaining steps
+### The publish runbook
 
-The `v1.1.0` tag **already exists locally** (created by `tools/release.mjs`), the
-working tree is clean and the archive is tracked, so publishing is a pure push:
+This is the path that is actually open today, because the browser is signed in to
+GitHub and the GitHub integration is not connected.
+
+**You do — one click.** Open this URL, which carries the name and description, and
+click **Create repository**:
+
+```
+https://github.com/new?name=universal-premium-web-architect&description=...
+```
+
+**The agent does — everything else.**
+
+1. Add a write-enabled deploy key: repository → **Settings → Deploy Keys → Add
+   deploy key**, paste the public key printed by `node tools/publish.mjs`, tick
+   **Allow write access**. A deploy key is scoped to that one repository, and it
+   is deleted at the end.
+2. Run `node tools/publish.mjs`. It waits for the repository to answer over SSH,
+   sets a **local** `core.sshCommand` (your global git configuration is never
+   touched), adds the `origin` remote, pushes `main` and the `v1.1.0` tag, and
+   reads the refs back from the remote rather than trusting the push output.
+3. Create the release: repository → **Releases → Draft a new release**, tag
+   `v1.1.0`, title `v1.1.0`, notes *"See CHANGELOG.md."*, and attach
+   `universal-premium-web-architect-v1.1.0.zip` (388,172 bytes) from the
+   repository root.
+4. Delete the deploy key.
+5. Update this report with the public URL.
+
+**The equivalent, if you would rather authenticate with a tool** — the
+repository, the tag and the archive are already committed locally, so publishing
+is a pure push:
 
 ```bash
 # 1. Authenticate (choose one)
 gh auth login                             # GitHub CLI
 # or: set GITHUB_TOKEN and use the API
 # or: authorise the GitHub MCP server in the app, then ask the agent to publish
-# or: sign in on the browser tab, then let the agent create the repository and
-#     push over SSH with a repository-scoped deploy key
 
 # 2. From the repository root
 git remote add origin https://github.com/<you>/universal-premium-web-architect.git
@@ -608,11 +634,10 @@ gh release create v1.1.0 \
   --notes "See CHANGELOG.md. Skill package + a complete reference storefront built with it."
 ```
 
-The archive to attach is `universal-premium-web-architect-v1.1.0.zip` at the
-repository root. Suggested topics, if publishing through the API:
-`agent-skills`, `ai-agents`, `website-builder`, `full-stack`, `ui-ux`,
-`ecommerce`, `web-development`, `automation`, `reverse-engineering`,
-`supabase`, `nextjs`, `design-engineering`.
+Suggested topics, if publishing through the API: `agent-skills`, `ai-agents`,
+`website-builder`, `full-stack`, `ui-ux`, `ecommerce`, `web-development`,
+`automation`, `reverse-engineering`, `supabase`, `nextjs`,
+`design-engineering`.
 
 **The repository is ready to publish as-is.** It was audited for private data
 first: no credential, no environment file, no token; every email address is on
