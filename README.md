@@ -60,7 +60,7 @@ reference document to load and the check that closes it:
 13  Deploy or prepare                    → credentials or an honest manual step
 ```
 
-`SKILL.md` is 376 lines and routes every reference by trigger, so the agent loads
+`SKILL.md` is 378 lines and routes every reference by trigger, so the agent loads
 what it needs and nothing else.
 
 <img src="docs/media/architecture-diagram.svg" alt="Architecture diagram: classify, design, build, gate — and the six applications that came out" width="100%"/>
@@ -265,7 +265,7 @@ for the per-page rubric, what was fixed, and what was deliberately left differen
 
 ```
 universal-premium-web-architect/
-├── SKILL.md                    # 376 lines — the 13-step workflow + routing
+├── SKILL.md                    # 378 lines — the 13-step workflow + routing
 ├── references/                 # 21 documents, loaded only when triggered
 │   ├── industry-archetypes.md  # 20 archetypes and the routing table
 │   ├── design-system-playbook.md

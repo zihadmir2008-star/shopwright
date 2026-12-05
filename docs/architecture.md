@@ -6,7 +6,7 @@ Two artefacts live in this repository, and they are deliberately separate.
 ┌──────────────────────────────────────────────────────────────────────────┐
 │  universal-premium-web-architect/          the SKILL (shippable on its own)│
 │                                                                          │
-│   SKILL.md ─ 13 steps, 376 lines, a routing table                       │
+│   SKILL.md ─ 13 steps, 378 lines, a routing table                       │
 │      │                                                                   │
 │      ├─► references/  21 documents, loaded only when their trigger fires │
 │      ├─► templates/    7 fill-in-the-blank artefacts                     │
