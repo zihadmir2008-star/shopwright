@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const APP =
-  'D:/Organized/01_Coding_Projects/Skills Dev/E-commerce Web Build Skill/universal-premium-web-architect-release/showcase/footwear-store/src';
+const APP = path.join(
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'),
+  'showcase', 'footwear-store', 'src',
+);
 
 const from = `            page={result.page}
             pages={result.pages}

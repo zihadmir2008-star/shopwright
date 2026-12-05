@@ -41,6 +41,16 @@ jobs:
           fi
           echo "no environment files committed"
 
+      - name: Check for committed machine paths
+        run: |
+          set -euo pipefail
+          # The repository is public. A hard-coded absolute path leaks the
+          # machine it was built on and does not work anywhere else.
+          if git grep -nI -E '[A-Za-z]:[\\/]{1,2}(Organized|Users)[\\/]' -- .; then
+            echo "a machine-specific path is committed"; exit 1
+          fi
+          echo "no machine-specific paths committed"
+
   showcase:
     name: Showcase (typecheck and tests)
     runs-on: ubuntu-latest

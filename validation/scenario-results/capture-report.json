@@ -5,241 +5,241 @@
       "app": "portfolio",
       "route": "/",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-home-desktop.png"
+      "file": "validation/scenario-results/screenshots/portfolio-home-desktop.png"
     },
     {
       "app": "portfolio",
       "route": "/work",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-work-desktop.png"
+      "file": "validation/scenario-results/screenshots/portfolio-work-desktop.png"
     },
     {
       "app": "portfolio",
       "route": "/work/harbour-lines",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-project-desktop.png"
+      "file": "validation/scenario-results/screenshots/portfolio-project-desktop.png"
     },
     {
       "app": "portfolio",
       "route": "/contact",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-contact-desktop.png"
+      "file": "validation/scenario-results/screenshots/portfolio-contact-desktop.png"
     },
     {
       "app": "portfolio",
       "route": "/",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-home-mobile.png"
+      "file": "validation/scenario-results/screenshots/portfolio-home-mobile.png"
     },
     {
       "app": "portfolio",
       "route": "/work",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-work-mobile.png"
+      "file": "validation/scenario-results/screenshots/portfolio-work-mobile.png"
     },
     {
       "app": "portfolio",
       "route": "/work/harbour-lines",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-project-mobile.png"
+      "file": "validation/scenario-results/screenshots/portfolio-project-mobile.png"
     },
     {
       "app": "portfolio",
       "route": "/contact",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\portfolio-contact-mobile.png"
+      "file": "validation/scenario-results/screenshots/portfolio-contact-mobile.png"
     },
     {
       "app": "ai-saas",
       "route": "/",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-home-desktop.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-home-desktop.png"
     },
     {
       "app": "ai-saas",
       "route": "/pricing",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-pricing-desktop.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-pricing-desktop.png"
     },
     {
       "app": "ai-saas",
       "route": "/app",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-console-desktop.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-console-desktop.png"
     },
     {
       "app": "ai-saas",
       "route": "/sign-in",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-sign-in-desktop.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-sign-in-desktop.png"
     },
     {
       "app": "ai-saas",
       "route": "/",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-home-mobile.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-home-mobile.png"
     },
     {
       "app": "ai-saas",
       "route": "/pricing",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-pricing-mobile.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-pricing-mobile.png"
     },
     {
       "app": "ai-saas",
       "route": "/app",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-console-mobile.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-console-mobile.png"
     },
     {
       "app": "ai-saas",
       "route": "/sign-in",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\ai-saas-sign-in-mobile.png"
+      "file": "validation/scenario-results/screenshots/ai-saas-sign-in-mobile.png"
     },
     {
       "app": "restaurant",
       "route": "/",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-home-desktop.png"
+      "file": "validation/scenario-results/screenshots/restaurant-home-desktop.png"
     },
     {
       "app": "restaurant",
       "route": "/menu",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-menu-desktop.png"
+      "file": "validation/scenario-results/screenshots/restaurant-menu-desktop.png"
     },
     {
       "app": "restaurant",
       "route": "/reservations",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-reservations-desktop.png"
+      "file": "validation/scenario-results/screenshots/restaurant-reservations-desktop.png"
     },
     {
       "app": "restaurant",
       "route": "/menu/ember-hare",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-dish-desktop.png"
+      "file": "validation/scenario-results/screenshots/restaurant-dish-desktop.png"
     },
     {
       "app": "restaurant",
       "route": "/",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-home-mobile.png"
+      "file": "validation/scenario-results/screenshots/restaurant-home-mobile.png"
     },
     {
       "app": "restaurant",
       "route": "/menu",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-menu-mobile.png"
+      "file": "validation/scenario-results/screenshots/restaurant-menu-mobile.png"
     },
     {
       "app": "restaurant",
       "route": "/reservations",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-reservations-mobile.png"
+      "file": "validation/scenario-results/screenshots/restaurant-reservations-mobile.png"
     },
     {
       "app": "restaurant",
       "route": "/menu/ember-hare",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\restaurant-dish-mobile.png"
+      "file": "validation/scenario-results/screenshots/restaurant-dish-mobile.png"
     },
     {
       "app": "real-estate",
       "route": "/",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-home-desktop.png"
+      "file": "validation/scenario-results/screenshots/real-estate-home-desktop.png"
     },
     {
       "app": "real-estate",
       "route": "/properties",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-search-desktop.png"
+      "file": "validation/scenario-results/screenshots/real-estate-search-desktop.png"
     },
     {
       "app": "real-estate",
       "route": "/properties/the-lantern-house",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-listing-desktop.png"
+      "file": "validation/scenario-results/screenshots/real-estate-listing-desktop.png"
     },
     {
       "app": "real-estate",
       "route": "/agents",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-agents-desktop.png"
+      "file": "validation/scenario-results/screenshots/real-estate-agents-desktop.png"
     },
     {
       "app": "real-estate",
       "route": "/",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-home-mobile.png"
+      "file": "validation/scenario-results/screenshots/real-estate-home-mobile.png"
     },
     {
       "app": "real-estate",
       "route": "/properties",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-search-mobile.png"
+      "file": "validation/scenario-results/screenshots/real-estate-search-mobile.png"
     },
     {
       "app": "real-estate",
       "route": "/properties/the-lantern-house",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-listing-mobile.png"
+      "file": "validation/scenario-results/screenshots/real-estate-listing-mobile.png"
     },
     {
       "app": "real-estate",
       "route": "/agents",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\real-estate-agents-mobile.png"
+      "file": "validation/scenario-results/screenshots/real-estate-agents-mobile.png"
     },
     {
       "app": "marketplace",
       "route": "/",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-home-desktop.png"
+      "file": "validation/scenario-results/screenshots/marketplace-home-desktop.png"
     },
     {
       "app": "marketplace",
       "route": "/discover",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-discover-desktop.png"
+      "file": "validation/scenario-results/screenshots/marketplace-discover-desktop.png"
     },
     {
       "app": "marketplace",
       "route": "/listings/walnut-salt-cellar",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-listing-desktop.png"
+      "file": "validation/scenario-results/screenshots/marketplace-listing-desktop.png"
     },
     {
       "app": "marketplace",
       "route": "/makers",
       "viewport": "desktop",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-makers-desktop.png"
+      "file": "validation/scenario-results/screenshots/marketplace-makers-desktop.png"
     },
     {
       "app": "marketplace",
       "route": "/",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-home-mobile.png"
+      "file": "validation/scenario-results/screenshots/marketplace-home-mobile.png"
     },
     {
       "app": "marketplace",
       "route": "/discover",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-discover-mobile.png"
+      "file": "validation/scenario-results/screenshots/marketplace-discover-mobile.png"
     },
     {
       "app": "marketplace",
       "route": "/listings/walnut-salt-cellar",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-listing-mobile.png"
+      "file": "validation/scenario-results/screenshots/marketplace-listing-mobile.png"
     },
     {
       "app": "marketplace",
       "route": "/makers",
       "viewport": "mobile",
-      "file": "D:\\Organized\\01_Coding_Projects\\Skills Dev\\E-commerce Web Build Skill\\universal-premium-web-architect-release\\validation\\scenario-results\\screenshots\\marketplace-makers-mobile.png"
+      "file": "validation/scenario-results/screenshots/marketplace-makers-mobile.png"
     }
   ]
 }
