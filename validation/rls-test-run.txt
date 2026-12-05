@@ -1,7 +1,7 @@
 ﻿node.exe : [33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned 
 to become the default in a future major version of Vite:
 At line:1 char:1
-+ & "<node>" "<script>" "C:\Users\Jiha ...
++ & "<node>" "<script>" "<script>"
 + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: ([33m(!) Your V...ersion of Vite::String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError

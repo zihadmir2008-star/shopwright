@@ -399,7 +399,7 @@ nothing was deployed, and no deployment is claimed.
 
 ### 5.7 Minor: one stray directory outside the workspace
 
-A file was written once to a mistyped path outside the workspace (`D:\…`) because of a
+A file was written once to a mistyped path outside the workspace, because of a
 mistyped path. It was copied to the correct location and is a harmless
 duplicate. The runtime's recoverable-delete launcher refuses targets outside
 the workspace and permanent deletion is blocked by policy, so it was left in

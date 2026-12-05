@@ -45,11 +45,10 @@ jobs:
         run: |
           set -euo pipefail
           # The repository is public. A hard-coded absolute path leaks the
-          # machine it was built on and does not work anywhere else.
-          if git grep -nI -E '[A-Za-z]:[\\/]{1,2}(Organized|Users)[\\/]' -- .; then
-            echo "a machine-specific path is committed"; exit 1
-          fi
-          echo "no machine-specific paths committed"
+          # machine it was built on and does not work anywhere else. The drive
+          # letter needs a word boundary in front of it, or the tail of every
+          # URL in the repository matches.
+          node tools/check-machine-paths.mjs
 
   showcase:
     name: Showcase (typecheck and tests)
