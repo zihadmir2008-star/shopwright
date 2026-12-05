@@ -63,6 +63,10 @@ reference document to load and the check that closes it:
 `SKILL.md` is 376 lines and routes every reference by trigger, so the agent loads
 what it needs and nothing else.
 
+<img src="docs/media/architecture-diagram.svg" alt="Architecture diagram: classify, design, build, gate — and the six applications that came out" width="100%"/>
+
+The full routing map is in [`docs/architecture.md`](docs/architecture.md).
+
 ---
 
 ## The showcase

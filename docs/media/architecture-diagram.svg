@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" width="1280" height="820" role="img" aria-labelledby="title desc">
+  <title id="title">Universal Premium Web Architect — how one sentence becomes a product</title>
+  <desc id="desc">A four-stage flow: classify the request against the twenty industry archetypes, generate the design system and route map, build the full stack with row-level security, then gate and deliver. Six applications below show the shoe showcase and five further industry scenarios.</desc>
+
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#141210"/>
+      <stop offset="100%" stop-color="#0d0c0a"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#8a8072"/>
+    </marker>
+    <style>
+      .h1 { font: 600 30px Georgia, 'Times New Roman', serif; fill: #f5f1ea; letter-spacing: -0.4px; }
+      .stage { font: 600 15px 'Helvetica Neue', Arial, sans-serif; fill: #b45309; letter-spacing: 3px; }
+      .boxTitle { font: 600 16px 'Helvetica Neue', Arial, sans-serif; fill: #f5f1ea; }
+      .body { font: 400 13px 'Helvetica Neue', Arial, sans-serif; fill: #a89c8c; }
+      .mono { font: 400 12px 'SF Mono', Menlo, Consolas, monospace; fill: #c8b79c; }
+      .appTitle { font: 600 14px 'Helvetica Neue', Arial, sans-serif; fill: #f5f1ea; }
+      .appMeta { font: 400 11.5px 'Helvetica Neue', Arial, sans-serif; fill: #8a8072; }
+      .caption { font: 400 12.5px 'Helvetica Neue', Arial, sans-serif; fill: #7d7365; }
+    </style>
+  </defs>
+
+  <rect width="1280" height="820" fill="url(#ground)" />
+
+  <text x="60" y="64" class="h1">One sentence → a working product</text>
+  <text x="60" y="92" class="body">The skill classifies the request, loads only what that archetype needs, builds the whole stack, and proves it with gates.</text>
+
+  <!-- Stage 1 -->
+  <g>
+    <rect x="60" y="130" width="272" height="330" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <text x="84" y="164" class="stage">1 · CLASSIFY</text>
+    <text x="84" y="196" class="boxTitle">industry-archetypes.md</text>
+    <text x="84" y="218" class="body">Twenty archetypes, a routing table</text>
+    <text x="84" y="238" class="body">and three rules for composing them.</text>
+    <line x1="84" y1="258" x2="308" y2="258" stroke="#332c25"/>
+    <text x="84" y="284" class="mono">actor · intent · object</text>
+    <text x="84" y="306" class="mono">register · motion · density</text>
+    <text x="84" y="328" class="mono">entities · security · flows</text>
+    <line x1="84" y1="348" x2="308" y2="348" stroke="#332c25"/>
+    <text x="84" y="374" class="body">Blueprint chosen, not guessed.</text>
+    <text x="84" y="394" class="body">A portfolio gets no checkout;</text>
+    <text x="84" y="414" class="body">a marketplace gets a ledger.</text>
+    <text x="84" y="440" class="caption">Each archetype also says what</text>
+    <text x="84" y="456" class="caption">must NOT exist. That is the route.</text>
+  </g>
+
+  <line x1="340" y1="295" x2="384" y2="295" stroke="#8a8072" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 2 -->
+  <g>
+    <rect x="392" y="130" width="272" height="330" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <text x="416" y="164" class="stage">2 · DESIGN</text>
+    <text x="416" y="196" class="boxTitle">design-system-playbook.md</text>
+    <text x="416" y="218" class="body">Palette, type, spacing, radius</text>
+    <text x="416" y="238" class="body">and motion, derived from the</text>
+    <text x="416" y="258" class="body">register — not from a template.</text>
+    <line x1="416" y1="278" x2="640" y2="278" stroke="#332c25"/>
+    <text x="416" y="304" class="mono">routes · entities · boundaries</text>
+    <text x="416" y="326" class="mono">admin modules · roles</text>
+    <line x1="416" y1="346" x2="640" y2="346" stroke="#332c25"/>
+    <text x="416" y="372" class="body">Every archetype gets its own</text>
+    <text x="416" y="392" class="body">visual identity and its own</text>
+    <text x="416" y="412" class="body">data model.</text>
+    <text x="416" y="438" class="caption">Shared packages, separate apps.</text>
+  </g>
+
+  <line x1="672" y1="295" x2="716" y2="295" stroke="#8a8072" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 3 -->
+  <g>
+    <rect x="724" y="130" width="272" height="330" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <text x="748" y="164" class="stage">3 · BUILD</text>
+    <text x="748" y="196" class="boxTitle">backend + security</text>
+    <text x="748" y="218" class="body">Migrations, row-level security,</text>
+    <text x="748" y="238" class="body">sessions, server-authoritative</text>
+    <text x="748" y="258" class="body">money, a separate admin app.</text>
+    <line x1="748" y1="278" x2="972" y2="278" stroke="#332c25"/>
+    <text x="748" y="304" class="mono">SET LOCAL ROLE app_…</text>
+    <text x="748" y="326" class="mono">the database is the boundary</text>
+    <line x1="748" y1="346" x2="972" y2="346" stroke="#332c25"/>
+    <text x="748" y="372" class="body">A hidden button is not</text>
+    <text x="748" y="392" class="body">authorization. The policy is.</text>
+    <text x="748" y="418" class="caption">Test adapters are labelled,</text>
+    <text x="748" y="434" class="caption">never disguised as the real thing.</text>
+  </g>
+
+  <line x1="1004" y1="295" x2="1048" y2="295" stroke="#8a8072" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Stage 4 -->
+  <g>
+    <rect x="1056" y="130" width="164" height="330" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <text x="1080" y="164" class="stage">4 · GATE</text>
+    <text x="1080" y="196" class="boxTitle">Prove it</text>
+    <text x="1080" y="226" class="mono">typecheck</text>
+    <text x="1080" y="250" class="mono">lint</text>
+    <text x="1080" y="274" class="mono">unit + RLS</text>
+    <text x="1080" y="298" class="mono">E2E</text>
+    <text x="1080" y="322" class="mono">build</text>
+    <line x1="1080" y1="340" x2="1196" y2="340" stroke="#332c25"/>
+    <text x="1080" y="364" class="body">Then compare</text>
+    <text x="1080" y="382" class="body">visually, fix</text>
+    <text x="1080" y="400" class="body">what is broken,</text>
+    <text x="1080" y="418" class="body">and report honestly.</text>
+    <text x="1080" y="444" class="caption">Zero failures.</text>
+  </g>
+
+  <!-- Applications band -->
+  <text x="60" y="516" class="stage">WHAT CAME OUT — SIX APPLICATIONS, SIX DIFFERENT PRODUCTS</text>
+
+  <g>
+    <rect x="60" y="536" width="188" height="150" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <rect x="60" y="536" width="188" height="4" fill="#b45309"/>
+    <text x="84" y="572" class="appTitle">CAIRN &amp; CO.</text>
+    <text x="84" y="594" class="appMeta">Shoes &amp; footwear · archetype 3</text>
+    <text x="84" y="616" class="appMeta">34 tables · 8 roles · 19 RLS tests</text>
+    <text x="84" y="638" class="appMeta">61 E2E checks · 25 visual pairs</text>
+    <text x="84" y="664" class="caption">The reference implementation</text>
+  </g>
+
+  <g>
+    <rect x="264" y="536" width="188" height="150" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <rect x="264" y="536" width="188" height="4" fill="#c6f24e"/>
+    <text x="288" y="572" class="appTitle">CASSINI</text>
+    <text x="288" y="594" class="appMeta">AI platform · archetypes 7 + 6</text>
+    <text x="288" y="616" class="appMeta">12 tests · quota before the call</text>
+    <text x="288" y="638" class="appMeta">no cart · plans only</text>
+    <text x="288" y="664" class="caption">Dark, precise, mono ids</text>
+  </g>
+
+  <g>
+    <rect x="468" y="536" width="188" height="150" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <rect x="468" y="536" width="188" height="4" fill="#cf9139"/>
+    <text x="492" y="572" class="appTitle">EMBER &amp; ASH</text>
+    <text x="492" y="594" class="appMeta">Restaurant · archetypes 5 + 13</text>
+    <text x="492" y="616" class="appMeta">23 tests · no double booking</text>
+    <text x="492" y="638" class="appMeta">no cart · reservations</text>
+    <text x="492" y="664" class="caption">Dark, atmospheric, amber</text>
+  </g>
+
+  <g>
+    <rect x="672" y="536" width="188" height="150" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <rect x="672" y="536" width="188" height="4" fill="#2f5d50"/>
+    <text x="696" y="572" class="appTitle">COMMONWORK</text>
+    <text x="696" y="594" class="appMeta">Marketplace · archetype 8</text>
+    <text x="696" y="616" class="appMeta">11 tests · split orders</text>
+    <text x="696" y="638" class="appMeta">commission snapshot · ledger</text>
+    <text x="696" y="664" class="caption">Trust-forward, maker-coloured</text>
+  </g>
+
+  <g>
+    <rect x="876" y="536" width="188" height="150" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <rect x="876" y="536" width="188" height="4" fill="#0d6e63"/>
+    <text x="900" y="572" class="appTitle">NORTHQUAY</text>
+    <text x="900" y="594" class="appMeta">Real estate · archetype 14</text>
+    <text x="900" y="616" class="appMeta">19 tests · counts match</text>
+    <text x="900" y="638" class="appMeta">no basket · leads</text>
+    <text x="900" y="664" class="caption">Filter-first, image-rich</text>
+  </g>
+
+  <g>
+    <rect x="1080" y="536" width="140" height="150" rx="10" fill="#1b1815" stroke="#332c25"/>
+    <rect x="1080" y="536" width="140" height="4" fill="#d8452a"/>
+    <text x="1104" y="572" class="appTitle">ALDEN ROWE</text>
+    <text x="1104" y="594" class="appMeta">Portfolio · archetype 9</text>
+    <text x="1104" y="616" class="appMeta">15 tests · no SKU</text>
+    <text x="1104" y="638" class="appMeta">no price · no checkout</text>
+    <text x="1104" y="664" class="caption">Editorial, expressive</text>
+  </g>
+
+  <text x="60" y="736" class="caption">Every application asserts that the other archetypes' commerce model is absent — a generic storefront cannot pass a portfolio's suite.</text>
+  <text x="60" y="758" class="caption">160 automated assertions in total · 25 build gates green · the skill improved by every defect the builds exposed.</text>
+  <text x="60" y="784" class="mono">docs/architecture.md · validation/scenario-results/scenario-report.md · validation/final-acceptance-report.md</text>
+</svg>
