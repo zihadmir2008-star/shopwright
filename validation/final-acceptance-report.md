@@ -247,7 +247,7 @@ $ node tools/verify-ci.mjs
 PASS  Validate the skill package
 PASS  Check the package layout
 PASS  Check for committed secrets
-PASS  Check for committed machine paths
+PASS  Check the repository is safe to publish
 === job: showcase ===
 PASS  Install showcase dependencies
 PASS  Restore blocked install scripts
@@ -311,9 +311,7 @@ only what git tracks, so this is where that shows up.
 
 ```
 $ node tools/verify-clean-clone.mjs
-PASS  reset the existing clone
-PASS  hard-reset the existing clone
-PASS  clear the existing clone
+PASS  git clone
       542 tracked files in the clone
 PASS  validate the skill package from the clone
 PASS  npm ci in showcase/footwear-store

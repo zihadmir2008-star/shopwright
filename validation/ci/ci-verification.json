@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-05T08:37:17.934Z",
+  "verifiedAt": "2026-12-05T10:28:31.092Z",
   "bash": "C:\\Program Files\\Git\\bin\\bash.exe",
   "passed": 12,
   "failed": 0,
@@ -43,11 +43,11 @@
     },
     {
       "job": "validate",
-      "step": "Check for committed machine paths",
+      "step": "Check the repository is safe to publish",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 0.4,
-      "tail": "no machine-specific paths in the tracked files"
+      "seconds": 0.5,
+      "tail": "publish safety: 542 tracked files, no machine paths, no credentials, no real addresses"
     },
     {
       "job": "showcase",
@@ -66,7 +66,7 @@
       "step": "Install showcase dependencies",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 29.8,
+      "seconds": 54.3,
       "tail": "npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js) | npm warn install-scripts | npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     {
@@ -82,7 +82,7 @@
       "step": "Typecheck",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 2.6,
+      "seconds": 2.5,
       "tail": "> footwear-store@0.1.0 typecheck | > tsc --noEmit"
     },
     {
@@ -90,8 +90,8 @@
       "step": "Unit and integration tests (RLS)",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 6.2,
-      "tail": "      Tests  19 passed (19) |    Start at  14:35:47 |    Duration  418ms (tests 63%, import 20%, transform 15%, worker 2%)"
+      "seconds": 7.8,
+      "tail": "      Tests  19 passed (19) |    Start at  16:26:18 |    Duration  516ms (tests 76%, import 13%, transform 9%, worker 1%)"
     },
     {
       "job": "scenarios",
@@ -110,7 +110,7 @@
       "step": "Install scenario dependencies",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 35.2,
+      "seconds": 73.3,
       "tail": "npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js) | npm warn install-scripts | npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow."
     },
     {
@@ -126,7 +126,7 @@
       "step": "Build, start and exercise the five scenario applications",
       "status": "passed",
       "exitCode": 0,
-      "seconds": 53.5,
+      "seconds": 57.9,
       "tail": "PASS  marketplace GET /admin — the operator console |  | 52 passed, 0 failed"
     },
     {

@@ -478,6 +478,7 @@ $ node tools/verify-ci.mjs
 PASS  Validate the skill package
 PASS  Check the package layout
 PASS  Check for committed secrets
+PASS  Check the repository is safe to publish
 PASS  Check for committed machine paths
 === job: showcase ===
 PASS  Install showcase dependencies
@@ -531,7 +532,7 @@ $ node tools/release.mjs
 PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
 PASS  Package the release archive         39 files -> 388,162 bytes
 PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
-PASS  Repository state                    41 commits, 542 tracked files, clean tree
+PASS  Repository state                    42 commits, 542 tracked files, clean tree
 PASS  Tag the release                      v1.1.0 tagged at HEAD
 
 Everything local is verified. Publishing still needs an authenticated GitHub.
@@ -549,10 +550,14 @@ self-sufficient:
 
 ```
 $ node tools/verify-clean-clone.mjs
+PASS  git clone
+      542 tracked files in the clone
 PASS  validate the skill package from the clone
 PASS  npm ci in showcase/footwear-store
+PASS  restore the blocked install scripts
 PASS  typecheck the showcase from the clone
 PASS  npm ci in showcase/scenarios
+PASS  restore the blocked install scripts (scenarios)
 PASS  typecheck the five scenario applications
 
 the clone stands on its own: 542 tracked files, no untracked dependency.
