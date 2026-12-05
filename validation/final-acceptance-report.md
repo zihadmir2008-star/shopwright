@@ -127,6 +127,12 @@ above are from the final run.
 and 360×800, with side-by-side composites and pixel-difference maps. Full
 rubric in [`visual-comparisons/comparison-report.md`](visual-comparisons/comparison-report.md).
 
+Three composites and their difference maps are **committed** under
+`docs/media/comparisons/` and shown in the README, so the comparison the brief
+asks for is visible in the repository itself rather than only in a gitignored
+folder. The reference screenshots belong to NutroBite and are included solely to
+document the audit; no ownership of their assets, brand or content is claimed.
+
 | Page | Pixel difference range | Rubric score |
 |---|---|---:|
 | Shop | 4.71 % – 13.22 % | **89** / 100 |
