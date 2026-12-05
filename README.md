@@ -431,6 +431,21 @@ produce a byte-identical file.
 The workflow itself also stopped depending on `nc`, which is not present on
 every runner image, and now waits for the database port with Node.
 
+### One command for the whole release
+
+```
+$ node tools/release.mjs
+PASS  Validate the skill package          65 passed, 0 warning(s), 0 failure(s)
+PASS  Package the release archive         39 files -> 384,517 bytes
+PASS  Validate the extracted archive      39 files extracted; 65 passed, 0 warning(s), 0 failure(s)
+PASS  Repository state                    12 commits, 518 tracked files, clean tree
+
+Everything local is verified. Publishing still needs an authenticated GitHub.
+```
+
+Add `--ci` to execute the workflow locally as well. The script never pushes
+anything: publishing is a separate, explicit step.
+
 ---
 
 ## Industry coverage

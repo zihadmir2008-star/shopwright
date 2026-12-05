@@ -455,6 +455,10 @@ all addressed. The check count went from 56 to 65, and the new checks can fail.
 # the skill package
 node universal-premium-web-architect/scripts/validate-skill.mjs
 
+# the whole local release sequence in one command
+node tools/release.mjs               # validate, package, verify the archive, report the tree
+node tools/release.mjs --ci          # the same, and execute the CI workflow locally
+
 # the showcase
 cd showcase/footwear-store
 npm ci
