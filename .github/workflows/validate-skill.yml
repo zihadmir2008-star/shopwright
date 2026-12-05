@@ -41,14 +41,14 @@ jobs:
           fi
           echo "no environment files committed"
 
-      - name: Check for committed machine paths
+      - name: Check the repository is safe to publish
         run: |
           set -euo pipefail
-          # The repository is public. A hard-coded absolute path leaks the
-          # machine it was built on and does not work anywhere else. The drive
-          # letter needs a word boundary in front of it, or the tail of every
-          # URL in the repository matches.
-          node tools/check-machine-paths.mjs
+          # The repository is public. This checks the whole tracked tree, not
+          # just the skill package: no machine paths, no credentials, no email
+          # address on a domain that is not reserved for examples, and no
+          # committed environment file.
+          node tools/check-publish-safety.mjs
 
   showcase:
     name: Showcase (typecheck and tests)

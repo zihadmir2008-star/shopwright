@@ -277,8 +277,16 @@ address is on a reserved `.test` or `.example` domain. The one real finding was
 the build machine's own absolute paths, which appeared in seven one-shot
 tooling scripts, a captured test log and forty screenshot paths — including the
 operator's home directory. Those are now repository-relative, and a new CI step
-(`tools/check-machine-paths.mjs`) fails the build if one ever comes back. The
-tracked tree is 542 files and 20.7 MB, the largest file being a 1.7 MB GIF.
+(`tools/check-publish-safety.mjs`) fails the build if one ever comes back. That
+step also covers the two things the skill package's own validator cannot see,
+because it only scans the package: **credential shapes anywhere in the tracked
+tree**, and **email addresses on domains that are not reserved for examples**.
+The tracked tree is 542 files and 20.7 MB, the largest file being a 1.7 MB GIF.
+
+Running it over the whole tree found one real thing: the Clean Room audit of the
+reference site recorded the reference's own email address and phone number. The
+audit only needs the pattern — *a `mailto:` link and a `tel:` link in the
+utility bar* — so both are now described rather than republished.
 
 One earlier failure was **Windows-only and not a workflow defect**: `npm ci` cannot
 delete `node_modules/@embedded-postgres/windows-x64` while the local PostgreSQL server

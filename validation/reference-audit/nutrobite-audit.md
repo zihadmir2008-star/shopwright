@@ -41,7 +41,9 @@ A **Bengali-language grocery / specialty-food storefront** for the Bangladeshi m
 
 ### 2.1 Top utility bar
 - Height: ~28 px. Background: near-black (`#1a1a1a`-class), text in a light colour.
-- **Left:** `mailto:info@nutrobite.com` and `tel:+880 1352-121212`, each preceded by an icon.
+- **Left:** a `mailto:` link and a `tel:` link, each preceded by an icon. The
+  reference site's own contact details are not republished — only the pattern is
+  recorded.
 - **Right:** six social icons (Facebook, Instagram, TikTok, YouTube, LinkedIn, Pinterest).
 
 ### 2.2 Main header row

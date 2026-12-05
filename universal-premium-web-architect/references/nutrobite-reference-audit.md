@@ -25,7 +25,8 @@ without deeper inspection.
 
 ### 1.1 Utility bar (top strip) `[observed]`
 
-- Left: email link (`info@nutrobite.com`), phone link (`+880 1352-121212`).
+- Left: an email link and a phone link. Only the pattern is recorded here — the
+  reference site's own contact details are not republished.
 - Right: a row of social icons (Facebook, Instagram, TikTok, Twitter, LinkedIn, YouTube).
 - The bar is visually separated from the header below it.
 
