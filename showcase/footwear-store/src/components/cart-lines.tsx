@@ -17,11 +17,11 @@ export function CartLines({ lines }: { lines: CartLine[] }) {
   const [, startTransition] = useTransition();
 
   return (
-    <ul className="space-y-4">
+    <ul className="space-y-3">
       {lines.map((line) => (
         <li
           key={line.id}
-          className="flex gap-4 rounded-2xl border border-line bg-surface-raised p-4"
+          className="flex gap-3 rounded-2xl border border-line bg-surface-raised p-3"
         >
           <Link
             href={`/product/${line.productSlug}`}

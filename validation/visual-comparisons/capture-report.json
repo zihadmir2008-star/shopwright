@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-11-30T19:03:09.183Z",
+  "capturedAt": "2026-12-05T06:45:13.344Z",
   "viewports": [
     {
       "id": "desktop-1440x900",
@@ -71,9 +71,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 481344,
+        "changedPixels": 481148,
         "totalPixels": 1296000,
-        "changedPercent": 37.14
+        "changedPercent": 37.13
       }
     },
     {
@@ -92,9 +92,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 487964,
+        "changedPixels": 487755,
         "totalPixels": 2073600,
-        "changedPercent": 23.53
+        "changedPercent": 23.52
       }
     },
     {
@@ -113,9 +113,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 341638,
+        "changedPixels": 341356,
         "totalPixels": 786432,
-        "changedPercent": 43.44
+        "changedPercent": 43.41
       }
     },
     {
@@ -176,9 +176,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 87856,
+        "changedPixels": 89274,
         "totalPixels": 1296000,
-        "changedPercent": 6.78
+        "changedPercent": 6.89
       }
     },
     {
@@ -197,9 +197,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 96351,
+        "changedPixels": 97735,
         "totalPixels": 2073600,
-        "changedPercent": 4.65
+        "changedPercent": 4.71
       }
     },
     {
@@ -218,9 +218,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 103520,
+        "changedPixels": 103943,
         "totalPixels": 786432,
-        "changedPercent": 13.16
+        "changedPercent": 13.22
       }
     },
     {
@@ -239,9 +239,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 37394,
+        "changedPixels": 37445,
         "totalPixels": 329160,
-        "changedPercent": 11.36
+        "changedPercent": 11.38
       }
     },
     {
@@ -260,9 +260,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 35244,
+        "changedPixels": 35305,
         "totalPixels": 288000,
-        "changedPercent": 12.24
+        "changedPercent": 12.26
       }
     },
     {
@@ -281,9 +281,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 161011,
+        "changedPixels": 160759,
         "totalPixels": 1296000,
-        "changedPercent": 12.42
+        "changedPercent": 12.4
       }
     },
     {
@@ -302,9 +302,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 167691,
+        "changedPixels": 167339,
         "totalPixels": 2073600,
-        "changedPercent": 8.09
+        "changedPercent": 8.07
       }
     },
     {
@@ -323,9 +323,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 190289,
+        "changedPixels": 190372,
         "totalPixels": 786432,
-        "changedPercent": 24.2
+        "changedPercent": 24.21
       }
     },
     {
@@ -386,9 +386,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 577347,
+        "changedPixels": 577217,
         "totalPixels": 1296000,
-        "changedPercent": 44.55
+        "changedPercent": 44.54
       }
     },
     {
@@ -407,9 +407,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 1095068,
+        "changedPixels": 1094913,
         "totalPixels": 2073600,
-        "changedPercent": 52.81
+        "changedPercent": 52.8
       }
     },
     {
@@ -428,9 +428,9 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 403911,
+        "changedPixels": 403818,
         "totalPixels": 786432,
-        "changedPercent": 51.36
+        "changedPercent": 51.35
       }
     },
     {
@@ -491,7 +491,7 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 494727,
+        "changedPixels": 494688,
         "totalPixels": 1296000,
         "changedPercent": 38.17
       }
@@ -512,7 +512,7 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 791354,
+        "changedPixels": 791260,
         "totalPixels": 2073600,
         "changedPercent": 38.16
       }
@@ -533,7 +533,7 @@
         "consoleErrors": []
       },
       "comparison": {
-        "changedPixels": 182342,
+        "changedPixels": 182378,
         "totalPixels": 786432,
         "changedPercent": 23.19
       }

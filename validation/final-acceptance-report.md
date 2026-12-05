@@ -22,8 +22,8 @@ number.
 | RLS tests | **19 / 19 passing** against a real PostgreSQL 19 |
 | End-to-end tests | **61 / 61 passing** |
 | Scenario applications | 5 further apps — portfolio, AI SaaS, restaurant, real estate, marketplace — **80 / 80 assertions, 20/20 gates** |
-| Visual comparison | 25 matched-viewport pairs, **mean rubric score 82 / 100** |
-| Visual similarity target (≥ 90) | **Met on 1 of 5 pages** (shop 88, product 87 approached it) |
+| Visual comparison | 25 matched-viewport pairs, **mean rubric score 83 / 100** (two comparison runs) |
+| Visual similarity target (≥ 90) | **Not met on any of the 5 pages** — shop and product are closest at 89 (§4) |
 | GitHub release | **Not published** — see §6 |
 
 ---
@@ -38,7 +38,7 @@ number.
 | 3 · Main website | ✅ Complete | 36 routes; catalogue, product, cart, checkout, account, wishlist, search, 12 content pages |
 | 4 · Admin | ✅ Complete | 13 modules, 8 roles, server-enforced; refusal paths verified by the E2E suite |
 | 5 · Backend, database, security | ✅ Complete | Migrations, RLS, session auth, server-authoritative money, 19 isolation tests |
-| 6 · Visual comparison | ✅ Complete | 25 pairs, side-by-side composites, difference maps, scored rubric — **mean 82/100, below the 90 target** (§4) |
+| 6 · Visual comparison | ✅ Complete | 25 pairs × 2 runs, side-by-side composites, difference maps, scored rubric — **mean 83/100, below the 90 target** (§4) |
 | 7 · Multi-industry scenarios | ✅ Complete | Five applications built in `showcase/scenarios/` — **80/80 assertions, 20/20 gates**; 40 screenshots; per-scenario evidence in `validation/scenario-results/scenario-report.md` |
 | 8 · Automated QA | ✅ Complete | Typecheck clean, lint clean, 19 unit/integration, 61 E2E, production build verified |
 | 9 · Skill refinement | ✅ Complete | 13 content defects and 16 validator weaknesses fixed; `references/runtime-fallbacks.md` added; **8 further runtime findings from the scenario run folded back in**, plus two new worked examples |
@@ -129,12 +129,20 @@ rubric in [`visual-comparisons/comparison-report.md`](visual-comparisons/compari
 
 | Page | Pixel difference range | Rubric score |
 |---|---|---:|
-| Shop | 4.65 % – 13.16 % | **88** / 100 |
-| Product | 8.09 % – 24.20 % | **87** / 100 |
+| Shop | 4.71 % – 13.22 % | **89** / 100 |
+| Product | 8.07 % – 24.21 % | **89** / 100 |
 | Account | 10.65 % – 38.17 % | **79** / 100 |
-| Home | 23.53 % – 46.01 % | **79** / 100 |
-| Cart | 44.55 % – 52.81 % | **77** / 100 |
-| | | **mean 82** / 100 |
+| Home | 23.52 % – 46.01 % | **82** / 100 |
+| Cart | 44.54 % – 52.80 % | **78** / 100 |
+| | | **mean 83** / 100 |
+
+The scores above are from the **second** comparison run, after the layout
+geometry was corrected so that every measured geometric property matches the
+reference exactly (container 1190 px, sidebar 268 px, card image 201 × 201 px,
+column pitch 221 px, product gallery 565 × 565 px). The first run scored a mean
+of 82. The gain is real but small, and the reason is worth recording: the pixel
+difference moved by less than a tenth of a point, because the pixel difference is
+dominated by content and imagery, not by a ten-pixel container.
 
 ### 3.6 Animation asset
 
@@ -190,10 +198,19 @@ the defects found and the limitations, is in
 ## 4 · Where the visual target was missed, and why
 
 The brief asks for **≥ 90/100** on relevant public-facing pages. The measured
-mean is **82**. Two pages reach 87–88; three do not.
+mean is **83**. The two closest pages reach 89; **no page reaches 90**.
 
-The shortfall is concentrated in two measurable causes, both stated rather than
-absorbed:
+The comparison was run **twice**. The second run followed a correction to the
+layout geometry, which is worth reporting because of what it revealed. Before
+the correction the container was 1200 px, the filter sidebar 280 px, the card
+image 191 px, the column pitch 211 px and the product gallery 552 px — all close
+to, but not equal to, the reference's 1190 / 268 / 201 / 221 / 565. After the
+correction **every measured geometric property matches the reference exactly**.
+The mean moved from 82 to 83, and the pixel difference moved by less than a
+tenth of a point.
+
+That is the honest result: **the remaining gap is not geometry.** It is content
+and imagery, and the two causes below are stated rather than absorbed.
 
 1. **Image composition — mean 7/10.** The reference's product grid imagery is
    150 × 150 SVG placeholders; its hero is one photographic WebP. The
@@ -202,11 +219,17 @@ absorbed:
    generator refuses to run: every request returns
    `402 — image generation needs at least 100 credits`. The artwork is original,
    consistent and legible, but it is not photography, and the rubric says so.
-2. **Home and Cart structure.** Both carry materially **more** information than
-   the reference (a category strip, a brand band, a resole band; a designed
-   empty cart with a summary panel and a discount form). This is a product
+   **This is a credit limit, not a design decision** — it is the single largest
+   remaining gap and it would close with a working image generator.
+2. **Home, Cart and Account structure.** These carry materially **more**
+   information than the reference (a category strip, a brand band, a resole
+   band; a designed empty cart with a summary panel and a discount form; a
+   sign-in page with register and password recovery). This is a product
    decision for a premium footwear storefront, not a fidelity shortcut, and it
    costs structure points.
+
+An earlier draft of this report claimed the target was "met on 1 of 5 pages".
+That was wrong — no page has ever scored 90 — and it is corrected here.
 
 No page was scored above 90 on the strength of the reference's pixel
 similarity. The pixel percentages and the rubric scores are reported

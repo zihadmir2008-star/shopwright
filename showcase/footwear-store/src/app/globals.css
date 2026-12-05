@@ -113,18 +113,15 @@
    ========================================================================== */
 
 @layer components {
-  /* Container — 1200px content, matching the reference's 1190px rhythm ---- */
+  /* Container — 1190px, matching the reference's measured content width -----
+     The gutter stays at 1.5rem on every breakpoint: widening it at 768px
+     pushed the listing columns 8px narrower than the reference's 201px card
+     box. Measured, not guessed — see validation/visual-comparisons/. */
   .container-page {
     width: 100%;
-    max-width: 1200px;
+    max-width: 1190px;
     margin-inline: auto;
     padding-inline: 1.5rem;
-  }
-
-  @media (min-width: 768px) {
-    .container-page {
-      padding-inline: 2rem;
-    }
   }
 
   /* The reference's signature section heading: rule — label — rule --------- */

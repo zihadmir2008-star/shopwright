@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import { listProducts, getFacets, getCategories } from '@/lib/catalog';
 import { parseListingParams } from '@/lib/listing-params';
@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: 'Shop all products',
   description:
-    'Every pair CAIRN & CO. makes — sneakers, running shoes, court shoes, formal shoes, trail shoes and boots. Filter by size, colour and price.',
+    'Every pair CAIRN & CO. makes â€” sneakers, running shoes, court shoes, formal shoes, trail shoes and boots. Filter by size, colour and price.',
 };
 
 export default async function ShopPage({
@@ -48,13 +48,13 @@ export default async function ShopPage({
         <h1>Shop all products</h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-body">
           Fourteen models, made in one workshop. Use the filters to narrow by size, colour, price
-          and rating — availability is live, and a sold-out size cannot be added to your bag.
+          and rating â€” availability is live, and a sold-out size cannot be added to your bag.
         </p>
       </header>
 
       <ListingToolbar basePath="/shop" params={params} total={total} />
 
-      <div className="flex flex-col gap-8 lg:flex-row">
+      <div className="flex flex-col gap-2.5 lg:flex-row">
         <FilterSidebar
           basePath="/shop"
           params={params}

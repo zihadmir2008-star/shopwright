@@ -79,8 +79,10 @@ export default async function ProductPage({
         </ol>
       </nav>
 
-      {/* Two-column split, 565px + 565px — the reference's product layout --- */}
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-8">
+      {/* Two-column split, 565px + 565px — the reference's product layout ---
+          The 1142px content box less a 12px gutter is exactly two 565px
+          columns, which is what the reference measures. */}
+      <div className="grid gap-10 lg:grid-cols-2 lg:gap-3">
         {/* Gallery ---------------------------------------------------------- */}
         <div>
           <div className="relative aspect-square overflow-hidden rounded-2xl bg-surface-raised">

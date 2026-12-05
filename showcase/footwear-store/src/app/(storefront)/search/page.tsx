@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import { listProducts, getFacets, getCategories } from '@/lib/catalog';
 import { parseListingParams } from '@/lib/listing-params';
@@ -64,7 +64,7 @@ export default async function SearchPage({
         total={result.total}
       />
 
-      <div className="flex flex-col gap-8 lg:flex-row">
+      <div className="flex flex-col gap-2.5 lg:flex-row">
         <FilterSidebar basePath="/search" params={params} facets={facets} categories={categories} />
         <div className="min-w-0 flex-1">
           <ProductGrid products={result.products} />

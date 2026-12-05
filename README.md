@@ -179,9 +179,9 @@ extra ones can actually fail — the old ones mostly could not.
 | `skill:frontmatter` | The frontmatter parses as YAML, not as a regex scrape |
 | `skill:metadata` | The `metadata` map is real and flat — this check **never executed** in v1.0.0 |
 | `skill:frontmatter-keys` | Unknown top-level keys are rejected |
-| `refs:integrity` | 382 internal references and every `#anchor` resolve |
+| `refs:integrity` | 399 internal references and every `#anchor` resolve |
 | `refs:orphans` | Every reference, template and example is routed from `SKILL.md` |
-| `secret:scan` | 20 credential shapes across 37 files, including dotfiles |
+| `secret:scan` | 20 credential shapes across 39 files, including dotfiles |
 | `secret:env` | A `.env` file in the package is a failure, not a shrug |
 | `placeholder:scan` | Every text file, not just `.md` |
 | `coverage:*` | Distinct, *named* entries — stubs no longer pass |
@@ -244,18 +244,30 @@ leads, and a past-due SaaS workspace loses its paid entitlements.
 768×1024, 390×844 and 360×800, with side-by-side composites and pixel-difference
 images in [`validation/visual-comparisons/`](validation/visual-comparisons/).
 
-| Page | Pixel difference (5 viewports) |
-|---|---|
-| Shop / listing | **4.65 % – 13.16 %** |
-| Product detail | **8.09 % – 24.20 %** |
-| Account | **10.65 % – 38.17 %** |
-| Home | **23.53 % – 46.01 %** |
-| Cart | **44.55 % – 52.81 %** |
+| Page | Pixel difference (5 viewports) | Rubric |
+|---|---|---:|
+| Shop / listing | **4.71 % – 13.22 %** | **89** / 100 |
+| Product detail | **8.07 % – 24.21 %** | **89** / 100 |
+| Account | **10.65 % – 38.17 %** | **79** / 100 |
+| Home | **23.52 % – 46.01 %** | **82** / 100 |
+| Cart | **44.54 % – 52.80 %** | **78** / 100 |
+| | | **mean 83** / 100 |
 
-Read the scores honestly: the low numbers are where the structure genuinely
-matches. The high numbers are where the content is *supposed* to differ — a
-Bengali grocery hero against an English brand homepage, and an empty cart against
-a cart with three lines in it. See
+The comparison was run **twice**. The second run followed a correction to the
+layout geometry, and the result is worth reading carefully: after the fix every
+measured geometric property matches the reference exactly — container 1190 px,
+filter sidebar 268 px, card image 201 × 201 px, column pitch 221 px, product
+gallery 565 × 565 px — and the mean moved from 82 to 83 while the pixel
+difference moved by less than a tenth of a point. **The remaining gap is not
+geometry.** It is imagery (original vector artwork, because the image generator
+returns HTTP 402) and content that a premium storefront carries and a grocery
+site does not.
+
+Read the scores honestly: the low pixel numbers are where the structure
+genuinely matches. The high numbers are where the content is *supposed* to
+differ — a Bengali grocery hero against an English brand homepage, and an empty
+cart against a cart with three lines in it. The brief's ≥ 90 target is **not
+met on any page**; the two closest are at 89. See
 [`validation/visual-comparisons/comparison-report.md`](validation/visual-comparisons/comparison-report.md)
 for the per-page rubric, what was fixed, and what was deliberately left different.
 

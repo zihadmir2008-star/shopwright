@@ -84,7 +84,7 @@ export default async function CategoryPage({
        
       />
 
-      <div className="flex flex-col gap-8 lg:flex-row">
+      <div className="flex flex-col gap-2.5 lg:flex-row">
         <FilterSidebar
           basePath={`/category/${slug}`}
           params={params2}

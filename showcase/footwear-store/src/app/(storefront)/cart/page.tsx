@@ -52,7 +52,7 @@ export default async function CartPage() {
         </p>
       </header>
 
-      <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <div>
           <CartLines lines={cart.lines} />
         </div>

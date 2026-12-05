@@ -129,7 +129,7 @@ export function FilterSidebar({
   const activeColours = new Set(params.colours ?? []);
 
   return (
-    <aside className="w-full shrink-0 lg:w-[280px]" aria-label="Product filters">
+    <aside className="w-full shrink-0 lg:w-[268px]" aria-label="Product filters">
       <div className="space-y-8">
         {/* Categories ---------------------------------------------------------- */}
         <section>

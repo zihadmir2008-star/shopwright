@@ -74,7 +74,7 @@ export default async function CollectionPage({
         total={result.total}
       />
 
-      <div className="flex flex-col gap-8 lg:flex-row">
+      <div className="flex flex-col gap-2.5 lg:flex-row">
         <FilterSidebar
           basePath={`/collection/${slug}`}
           params={query}

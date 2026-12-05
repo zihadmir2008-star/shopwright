@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-30T19:03:27.666Z",
+  "measuredAt": "2026-12-05T06:42:26.409Z",
   "base": "http://localhost:3000",
   "measurements": {
     "home": {
@@ -8,8 +8,8 @@
       "fontSize": "16px",
       "textColor": "rgb(68, 64, 60)",
       "backgroundColor": "rgb(251, 250, 248)",
-      "containerWidth": 1200,
-      "containerX": 120,
+      "containerWidth": 1190,
+      "containerX": 125,
       "h1": {
         "text": "Built for thelong way round.",
         "size": "60px",
@@ -35,10 +35,10 @@
         "borderRadius": "100px"
       },
       "productCard": {
-        "width": 269,
+        "width": 271,
         "imageBox": {
-          "width": 269,
-          "height": 269,
+          "width": 271,
+          "height": 271,
           "naturalWidth": 1200,
           "naturalHeight": 1200
         },
@@ -56,19 +56,19 @@
       "gridColumns": 4
     },
     "shop": {
-      "sidebarWidth": 280,
-      "sidebarX": 152,
+      "sidebarWidth": 268,
+      "sidebarX": 149,
       "cardImage": {
-        "width": 191,
-        "height": 191
+        "width": 201,
+        "height": 201
       },
       "cardImageXPositions": [
-        464,
-        675,
-        886,
-        1097
+        427,
+        648,
+        869,
+        1090
       ],
-      "columnPitch": 211,
+      "columnPitch": 221,
       "sortSelect": {
         "height": 38,
         "border": "1px solid rgb(231, 229, 228)",
@@ -111,8 +111,8 @@
         "fontWeight": "700"
       },
       "galleryImage": {
-        "width": 552,
-        "height": 552
+        "width": 565,
+        "height": 565
       },
       "selectorLegends": [
         "Colour — Bone",
