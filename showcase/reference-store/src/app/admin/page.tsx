@@ -1,3 +1,8 @@
+import { notFound } from 'next/navigation';
+
+import { signOutAdmin } from '@/app/admin/actions';
+import { guardAdminPage } from '@/lib/admin/guard';
+import { getAdminSession } from '@/lib/admin/session';
 import { can, permissionsFor, ROLE_PERMISSIONS, ROLES } from '@/lib/admin/permissions';
 import { listProducts } from '@/lib/catalogue';
 
@@ -12,8 +17,19 @@ export const metadata = {
  * It answers two questions on one screen: what is in the catalogue, and what
  * each role is allowed to do. The matrix comes from the same module the
  * service layer uses, so the screen cannot drift from the rules.
+ *
+ * The screen asks for the catalogue permission on the server, in addition to
+ * the guard in the layout. The layout admits staff; this page admits staff
+ * who may read the catalogue.
  */
-export default function AdminPage() {
+export default async function AdminPage() {
+  const session = await getAdminSession();
+  const decision = guardAdminPage(session, 'products.read');
+
+  if (!decision.allowed) {
+    notFound();
+  }
+
   const products = listProducts();
   const published = products.filter((product) => product.priceMinor >= 0).length;
 
@@ -38,10 +54,18 @@ export default function AdminPage() {
           </div>
         </dl>
         <p className="mt-4 rounded-md border border-black/10 bg-white px-4 py-3 text-sm text-black/75">
-          Staff sign-in is not connected yet. Until it is, this overview is readable by anyone who
-          has the address. The next step is a session that resolves a role from the{' '}
-          <span className="font-mono">user_roles</span> table before any of these screens is served.
+          You are signed in as <span className="font-mono">{decision.role}</span>. Every screen in
+          this area is served only after the server has checked that session against the permission
+          matrix below.
         </p>
+        <form action={signOutAdmin} className="mt-4">
+          <button
+            type="submit"
+            className="inline-flex min-h-11 items-center rounded-md border border-black/20 px-4 text-sm hover:bg-black/5"
+          >
+            Sign out
+          </button>
+        </form>
       </section>
 
       <section aria-labelledby="matrix-heading">

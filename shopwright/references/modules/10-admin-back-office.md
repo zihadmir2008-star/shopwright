@@ -138,6 +138,32 @@ Append-only. An update or a delete on this table raises an error.
   seeded account unless an explicit development flag is set.
 - **The staff list is itself a permission.** An owner can add and remove staff.
 
+## What the generated project ships
+
+The scaffold does not ship a sign-in flow, because the identity provider is the shop's
+choice. It ships the part that must not be optional: the guard, the session it
+trusts, and the registry that makes the guard checkable.
+
+| File | What it holds |
+|---|---|
+| `src/lib/admin/permissions.ts` | The role matrix. `admin.access` is what admits someone to the back-office at all; a customer holds no permission, so it is not staff |
+| `src/lib/admin/guard.ts` | The decision. Deny by default: no session is refused, an account that is not staff is refused, a staff member without the permission is refused |
+| `src/lib/admin/session-token.ts` | The signed session token. The role is trusted because the server signed it, and there is no default secret, so a deployment that forgets to set one refuses every session |
+| `src/lib/admin/session.ts` | Resolves the session of the request on the server. It is the only code that reads the session cookie |
+| `src/lib/admin/registry.ts` | The inventory of the back-office. Every layout, page, route handler and server action under `src/app/admin` is listed with the permission it needs |
+| `src/app/admin/layout.tsx` | The one door. It resolves the session and refuses anyone who is not staff before a child is rendered |
+
+The three surfaces refuse in the way that suits them. A page answers with a
+not-found response, so the back-office does not confirm its own existence to a
+caller it has not admitted. A route handler answers with 401 when nobody is
+signed in and 403 when the account is not allowed. A server action throws before
+its body runs.
+
+The registry is what stops the guard from being forgotten. The scaffold
+regression test walks the generated `src/app/admin` tree and fails when a file is
+missing from the registry, when a registered file does not exist, and when a
+registered file does not call the guard. A new route cannot ship unguarded.
+
 ## Acceptance tests
 
 1. For each role and each permission, a test asserts the action is allowed or
@@ -154,6 +180,18 @@ Append-only. An update or a delete on this table raises an error.
     customer session grants access to it.
 11. With no `admin.access` permission, the back-office returns a refusal rather than
     a redirect loop.
+12. An anonymous request to the back-office is refused before any child is rendered,
+    and the refusal is a not-found response rather than a page that says "sign in".
+13. A signed-in customer is refused by the guard, and the reason recorded is that the
+    account is not staff.
+14. A staff member who does not hold the permission the surface needs is refused by
+    the guard, and the reason recorded is the missing permission.
+15. A staff member who holds the permission reaches the surface.
+16. A session whose signature does not verify, whose role is not one the matrix
+    knows, or whose expiry has passed is refused. There is no secret to fall back
+    on, so a deployment that has not set one refuses every session.
+17. Every file under the admin segment is in the registry, and every registered file
+    calls the guard. A file that is not in the registry fails the build.
 
 ## Do not
 

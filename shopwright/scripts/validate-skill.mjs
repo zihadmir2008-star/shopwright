@@ -15,6 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { policiesMissingWithCheck, describePolicy } from './lib/rls-policy-check.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -1331,6 +1332,49 @@ if (versionOffenders.length) {
   fail('repo:pinned-versions', `${versionOffenders.length} hard-coded framework version(s) in prose: ${versionOffenders.slice(0, 12).join(', ')}.`);
 } else {
   pass('repo:pinned-versions', 'No document prescribes a framework version.');
+}
+
+/* ------------------------------------------------------------------ */
+/* Row-level security: every write policy states both sides           */
+/* ------------------------------------------------------------------ */
+
+/**
+ * A policy that permits a write has two sides. The USING clause decides
+ * which rows the caller can see; the WITH CHECK clause decides which
+ * resulting rows the caller may write. A policy that states only USING
+ * leaves the write side unstated, and PostgreSQL's own catalogue reports
+ * such a policy with a NULL WITH CHECK. Every committed policy migration
+ * must state both sides.
+ */
+const policyFiles = (trackedFiles ?? []).filter((rel) => rel.endsWith('.sql'));
+const policyOffenders = [];
+
+for (const rel of policyFiles) {
+  const full = repoRoot ? path.join(repoRoot, rel) : path.join(ROOT, rel);
+  let sql;
+  try {
+    sql = fs.readFileSync(full, 'utf8');
+  } catch {
+    continue;
+  }
+  if (!/create\s+policy/i.test(sql)) continue;
+  for (const policy of policiesMissingWithCheck(sql)) {
+    policyOffenders.push(`${rel}: ${describePolicy(policy)}`);
+  }
+}
+
+if (policyOffenders.length) {
+  fail(
+    'repo:rls-with-check',
+    `${policyOffenders.length} write polic(y|ies) state no WITH CHECK clause: ${policyOffenders
+      .slice(0, 10)
+      .join(', ')}${policyOffenders.length > 10 ? ', …' : ''}`,
+  );
+} else {
+  pass(
+    'repo:rls-with-check',
+    `every write policy in ${policyFiles.length} committed SQL file(s) states a WITH CHECK clause.`,
+  );
 }
 
 /* ------------------------------------------------------------------ */

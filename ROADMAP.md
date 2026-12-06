@@ -47,17 +47,18 @@ reviewed without asking the author what they meant.
 
 These came out of installing the skill on an empty machine and running it for
 real. The full record is in [`docs/first-run-report.md`](docs/first-run-report.md).
-One of them is already fixed; the rest are open and are listed here so that
-they are not lost.
+Four of them are fixed; the rest are open and are listed here so that they are
+not lost.
 
 | # | Blocker | Severity | Acceptance check | Status |
 |---|---|---|---|---|
 | B1 | The generator rejected a brief written with a UTF-8 byte order mark | Medium | A brief written by `Set-Content -Encoding UTF8` scaffolds without error, and the scaffold regression test covers a BOM-prefixed brief | **Fixed** — `scripts/scaffold.mjs` strips a leading BOM |
-| B2 | The generated admin surface has no authentication guard | Critical | A request to `/admin` without a session is refused, and the refusal is covered by a test | Not started |
-| B3 | Three `WITH CHECK` clauses across sixty row-level-security policies | High | Every policy that permits a write carries a `WITH CHECK` that mirrors its `USING` clause, and the scaffold regression test asserts the count | Not started |
+| B2 | The generated admin surface has no authentication guard | Critical | A request to `/admin` without a session is refused, and the refusal is covered by a test | **Fixed** — `src/lib/admin/guard.ts` denies by default, `src/app/admin/layout.tsx` is the one door, and `tests/admin-guard.test.ts` covers the anonymous, customer, staff-without and staff-with cases |
+| B3 | Thirty-three write policies across sixty row-level-security policies state no `WITH CHECK` clause, and six customer write policies were never emitted | High | Every policy that permits a write carries a `WITH CHECK` that mirrors its `USING` clause, and the scaffold regression test asserts the count | **Fixed** — the generator emits 66 policies, 42 of which permit a write and all 42 state a `WITH CHECK`; `showcase/scenarios/scripts/rls-gate.mjs` proves it against a real PostgreSQL |
 | B4 | The application template ships a `SUPABASE_SERVICE_ROLE_KEY` variable | Medium | The generated `.env.example` contains no service-role key, and the migration job's template holds it instead | Not started |
 | B5 | The security gate cannot be worked to "verified" against a skeleton | Medium | The gate distinguishes "needs a running application" from "needs a credential", so the two are reported separately | Not started |
 | B6 | The repository-wide validator checks need a checkout | Low | The validator says which repository-wide checks it skipped and why, which it already does | **Done** — reported by `repo:skip` |
+| B7 | An anonymous cart was readable and writable by any caller | High | A browser session reads and writes only the cart that carries its own session key | **Fixed** — the cart policies bind the anonymous case to `app.cart_session_key`; the gate fails against the pre-fix migration |
 
 ---
 

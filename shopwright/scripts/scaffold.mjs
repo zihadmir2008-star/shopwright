@@ -362,6 +362,22 @@ function buildCatalogueSeed(brief) {
 /* Row-level-security policy block                                      */
 /* ------------------------------------------------------------------ */
 
+/**
+ * The scope of one cart.
+ *
+ * A cart belongs either to a signed-in shopper or to one anonymous browser
+ * session. The anonymous case is bound to the session key the runtime
+ * publishes on the connection — `app.cart_session_key`. The rule must not be
+ * "the user id is null": that would let any caller read and write every
+ * anonymous cart in the table, which is every other shopper's basket.
+ */
+const CART_SCOPE =
+  'user_id = auth.uid() or (user_id is null and session_key = current_setting(\'app.cart_session_key\', true))';
+
+/** The scope of one cart line: it follows the cart it belongs to. */
+const CART_ITEM_SCOPE =
+  'exists (select 1 from public.carts c where c.id = cart_id and (c.user_id = auth.uid() or (c.user_id is null and c.session_key = current_setting(\'app.cart_session_key\', true))))';
+
 const RLS_TABLES = [
   {
     table: 'profiles',
@@ -420,37 +436,31 @@ const RLS_TABLES = [
   {
     table: 'carts',
     comment: 'A cart belongs to one shopper or one anonymous session.',
-    customer:
-      'select, insert, update, delete using (user_id is null or user_id = auth.uid()) with check (user_id is null or user_id = auth.uid())',
-    customerWrite:
-      'select, insert, update, delete using (user_id is null or user_id = auth.uid()) with check (user_id is null or user_id = auth.uid())',
+    customer: `select using (${CART_SCOPE})`,
+    customerWrite: `all using (${CART_SCOPE}) with check (${CART_SCOPE})`,
     staff: 'all using (true)',
   },
   {
     table: 'cart_items',
     comment: 'Cart lines follow their cart.',
-    customer:
-      'select, insert, update, delete using (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id is null or c.user_id = auth.uid()))) with check (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id is null or c.user_id = auth.uid())))',
-    customerWrite:
-      'select, insert, update, delete using (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id is null or c.user_id = auth.uid()))) with check (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id is null or c.user_id = auth.uid())))',
+    customer: `select using (${CART_ITEM_SCOPE})`,
+    customerWrite: `all using (${CART_ITEM_SCOPE}) with check (${CART_ITEM_SCOPE})`,
     staff: 'all using (true)',
   },
   {
     table: 'wishlists',
     comment: 'Wishlists are private to their owner.',
-    customer:
-      'select, insert, update, delete using (user_id = auth.uid()) with check (user_id = auth.uid())',
-    customerWrite:
-      'select, insert, update, delete using (user_id = auth.uid()) with check (user_id = auth.uid())',
+    customer: 'select using (user_id = auth.uid())',
+    customerWrite: 'all using (user_id = auth.uid()) with check (user_id = auth.uid())',
     staff: 'all using (true)',
   },
   {
     table: 'wishlist_items',
     comment: 'Wishlist lines follow their wishlist.',
     customer:
-      'select, insert, update, delete using (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid())) with check (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid()))',
+      'select using (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid()))',
     customerWrite:
-      'select, insert, update, delete using (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid())) with check (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid()))',
+      'all using (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid())) with check (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid()))',
     staff: 'all using (true)',
   },
   {
@@ -609,10 +619,8 @@ const RLS_TABLES = [
   {
     table: 'sessions',
     comment: 'A session row belongs to one user.',
-    customer:
-      'select, update, delete using (user_id = auth.uid()) with check (user_id = auth.uid())',
-    customerWrite:
-      'select, update, delete using (user_id = auth.uid()) with check (user_id = auth.uid())',
+    customer: 'select using (user_id = auth.uid())',
+    customerWrite: 'update using (user_id = auth.uid()) with check (user_id = auth.uid())',
     staff: 'all using (true)',
   },
   {
@@ -646,20 +654,60 @@ function extractClause(text, keyword) {
 }
 
 /**
+ * The command a clause applies to.
+ *
+ * A clause may name the role before the expressions — "for all to
+ * authenticated using (...)" — so the leading "for" is dropped before the
+ * command is read. Returns null for a clause that only describes a read,
+ * because the read policy already covers it.
+ */
+function policyCommand(raw) {
+  const body = raw.replace(/^for\s+/, '').trim();
+  if (/^select\s*,\s*insert/.test(body)) return 'all';
+  if (/^all\b/.test(body)) return 'all';
+  if (/^update\b/.test(body)) return 'update';
+  if (/^insert\b/.test(body)) return 'insert';
+  if (/^delete\b/.test(body)) return 'delete';
+  return null;
+}
+
+/**
  * Turn a compact write clause into the parts a policy statement needs.
  * Returns null when the clause only describes a read, which the read policy
  * already covers.
  */
 function writePolicyClause(raw) {
+  const command = policyCommand(raw);
+  if (!command) return null;
   const using = extractClause(raw, 'using');
   const check = extractClause(raw, 'with check');
-  let command = 'all';
-  if (/^select\s*,\s*insert/.test(raw)) command = 'all';
-  else if (/^update\b/.test(raw)) command = 'update';
-  else if (/^insert\b/.test(raw)) command = 'insert';
-  else if (/^delete\b/.test(raw)) command = 'delete';
-  else return null;
   return { command, using, check };
+}
+
+/**
+ * Build the expression list for a write policy.
+ *
+ * A policy that permits a write must state both sides. The USING clause
+ * decides which rows the caller can see; the WITH CHECK clause decides which
+ * resulting rows the caller may write. PostgreSQL refuses an INSERT policy
+ * with no WITH CHECK, and a write policy that states only USING leaves the
+ * write side unstated — the row a caller writes is never checked against the
+ * rule that hides the rows it may read. So when a clause permits a write and
+ * names no check, the check mirrors the using expression.
+ */
+function writePolicyExpressions(command, using, check) {
+  if (command === 'insert') {
+    // PostgreSQL does not allow a USING clause on an INSERT policy.
+    if (!check) {
+      throw new Error('An INSERT policy needs a "with check" expression.');
+    }
+    return `with check (${check})`;
+  }
+  if (!using) {
+    throw new Error(`A ${command} policy needs a "using" expression.`);
+  }
+  const effectiveCheck = check ?? using;
+  return `using (${using}) with check (${effectiveCheck})`;
 }
 
 function buildRlsPolicyBlock() {
@@ -691,26 +739,27 @@ function buildRlsPolicyBlock() {
       lines.push('');
     }
 
-    if (
-      entry.customerWrite !== undefined
-      && entry.customerWrite !== 'none'
-      && entry.customerWrite !== entry.customer
-    ) {
+    // A customer clause that only describes a read produces no write policy:
+    // `writePolicyClause` returns null for it, and the read policy above
+    // already covers the rows.
+    if (entry.customerWrite !== undefined && entry.customerWrite !== 'none') {
       const clause = writePolicyClause(entry.customerWrite);
       if (clause) {
+        const expressions = writePolicyExpressions(clause.command, clause.using, clause.check);
         lines.push(`create policy ${entry.table}_customer_write on public.${entry.table}`);
-        let statement = `  for ${clause.command} to authenticated`;
-        if (clause.using) statement += ` using (${clause.using})`;
-        if (clause.check) statement += ` with check (${clause.check})`;
-        lines.push(`${statement};`);
+        lines.push(`  for ${clause.command} to authenticated ${expressions};`);
         lines.push('');
       }
     }
 
     if (entry.staff !== 'none') {
-      lines.push(`create policy ${entry.table}_staff_all on public.${entry.table}`);
-      lines.push('  for all to staff using (true);');
-      lines.push('');
+      const clause = writePolicyClause(entry.staff);
+      if (clause) {
+        const expressions = writePolicyExpressions(clause.command, clause.using, clause.check);
+        lines.push(`create policy ${entry.table}_staff_all on public.${entry.table}`);
+        lines.push(`  for ${clause.command} to staff ${expressions};`);
+        lines.push('');
+      }
     }
     lines.push('');
   }
@@ -1007,7 +1056,14 @@ const FEATURE_FILES = {
   admin: [
     'src/app/admin/layout.tsx',
     'src/app/admin/page.tsx',
+    'src/app/admin/actions.ts',
+    'src/app/admin/api/session/route.ts',
     'src/lib/admin/permissions.ts',
+    'src/lib/admin/guard.ts',
+    'src/lib/admin/session-token.ts',
+    'src/lib/admin/session.ts',
+    'src/lib/admin/registry.ts',
+    'tests/admin-guard.test.ts',
   ],
   wishlist: ['src/app/wishlist/page.tsx'],
   search: ['src/app/search/page.tsx'],

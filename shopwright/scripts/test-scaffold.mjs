@@ -20,6 +20,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  parsePolicies,
+  policiesMissingWithCheck,
+  describePolicy,
+} from './lib/rls-policy-check.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PACKAGE_ROOT = path.resolve(__dirname, '..');
@@ -90,7 +95,18 @@ const ALWAYS_EXPECTED = [
 
 /** Files emitted only when the matching feature is enabled. */
 const FEATURE_EXPECTED = {
-  admin: ['src/app/admin/layout.tsx', 'src/app/admin/page.tsx', 'src/lib/admin/permissions.ts'],
+  admin: [
+    'src/app/admin/layout.tsx',
+    'src/app/admin/page.tsx',
+    'src/app/admin/actions.ts',
+    'src/app/admin/api/session/route.ts',
+    'src/lib/admin/permissions.ts',
+    'src/lib/admin/guard.ts',
+    'src/lib/admin/session-token.ts',
+    'src/lib/admin/session.ts',
+    'src/lib/admin/registry.ts',
+    'tests/admin-guard.test.ts',
+  ],
   wishlist: ['src/app/wishlist/page.tsx'],
   search: ['src/app/search/page.tsx'],
   reviews: ['src/components/reviews.tsx'],
@@ -231,8 +247,149 @@ try {
   );
   check(
     'scaffold:rls-policies',
-    /create policy \w+_staff_all on public\.\w+/.test(rls) && /for all to staff using \(true\);/.test(rls),
-    'the policy migration contains a staff policy for every table.',
+    /create policy \w+_staff_all on public\.\w+/.test(rls) &&
+      /for all to staff using \(true\) with check \(true\);/.test(rls),
+    'the policy migration contains a staff policy for every table, and it states both sides.',
+  );
+
+  // Every policy that permits a write must state a WITH CHECK clause, so the
+  // rule that decides which rows may be written is written down rather than
+  // left to the database's default.
+  const parsedPolicies = parsePolicies(rls);
+  const writePolicies = parsedPolicies.filter((p) =>
+    ['insert', 'update', 'all'].includes(p.command),
+  );
+  const missingCheck = policiesMissingWithCheck(rls);
+  check(
+    'scaffold:rls-with-check',
+    missingCheck.length === 0,
+    missingCheck.length === 0
+      ? `all ${writePolicies.length} write policies state a WITH CHECK clause.`
+      : `these write policies state no WITH CHECK clause: ${missingCheck
+          .map(describePolicy)
+          .join(', ')}`,
+  );
+  check(
+    'scaffold:rls-policy-count',
+    parsedPolicies.length >= 60 && writePolicies.length >= 40,
+    `the policy migration states ${parsedPolicies.length} policies, ${writePolicies.length} of which permit a write.`,
+  );
+
+  // A shopper must be able to manage the rows that belong to them. The
+  // generator used to drop these clauses, which left the address book, the
+  // cart and the wishlist unwritable by their owner.
+  const customerWriteTables = parsedPolicies
+    .filter((p) => p.name.endsWith('_customer_write'))
+    .map((p) => p.table);
+  for (const table of ['addresses', 'carts', 'cart_items', 'wishlists', 'wishlist_items']) {
+    check(
+      `scaffold:rls-customer-write:${table}`,
+      customerWriteTables.includes(table),
+      customerWriteTables.includes(table)
+        ? `the shopper may write their own ${table}.`
+        : `the shopper may not write their own ${table}.`,
+    );
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* The back-office guard                                             */
+  /* ---------------------------------------------------------------- */
+
+  // Every file that can serve the back-office has to be in the registry and
+  // has to call the guard. A new page, route handler or server action that
+  // ships without a guard fails here, so it cannot reach the repository.
+  const ADMIN_ROOT = path.join(OUT_DIR, 'src', 'app', 'admin');
+  const ADMIN_SURFACE_NAMES = new Set(['layout.tsx', 'page.tsx', 'route.ts', 'actions.ts']);
+  const adminSurfaceFiles = [];
+
+  const walkAdmin = (dir) => {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walkAdmin(full);
+      else if (ADMIN_SURFACE_NAMES.has(entry.name)) {
+        adminSurfaceFiles.push(
+          path
+            .relative(path.join(OUT_DIR, 'src', 'app'), full)
+            .split(path.sep)
+            .join('/'),
+        );
+      }
+    }
+  };
+  walkAdmin(ADMIN_ROOT);
+
+  let registrySource = '';
+  try {
+    registrySource = fs.readFileSync(path.join(OUT_DIR, 'src/lib/admin/registry.ts'), 'utf8');
+  } catch {
+    // handled by the existence check below
+  }
+  const registeredFiles = [...registrySource.matchAll(/file:\s*'([^']+)'/g)].map((m) => m[1]);
+
+  check(
+    'scaffold:admin-registry-exists',
+    registeredFiles.length > 0,
+    `the back-office registry lists ${registeredFiles.length} surface(s).`,
+  );
+  check(
+    'scaffold:admin-surfaces-found',
+    adminSurfaceFiles.length > 0,
+    `the generated project has ${adminSurfaceFiles.length} back-office surface file(s).`,
+  );
+
+  for (const file of adminSurfaceFiles) {
+    check(
+      `scaffold:admin-registered:${file}`,
+      registeredFiles.includes(file),
+      registeredFiles.includes(file)
+        ? `"${file}" is in the back-office registry.`
+        : `"${file}" serves the back-office but is not in the registry.`,
+    );
+  }
+
+  const GUARD_CALL =
+    /requireAdminPermission\(|guardAdminPage\(|guardAdminRoute\(|guardAdminAction\(|checkAdminAccess\(/;
+
+  for (const file of registeredFiles) {
+    const target = path.join(OUT_DIR, 'src', 'app', ...file.split('/'));
+    const exists = fs.existsSync(target);
+    check(
+      `scaffold:admin-registry-file:${file}`,
+      exists,
+      exists ? `"${file}" exists.` : `"${file}" is registered but does not exist.`,
+    );
+    if (!exists) continue;
+    const source = fs.readFileSync(target, 'utf8');
+    check(
+      `scaffold:admin-guarded:${file}`,
+      GUARD_CALL.test(source),
+      GUARD_CALL.test(source)
+        ? `"${file}" calls the guard.`
+        : `"${file}" serves the back-office without calling the guard.`,
+    );
+  }
+
+  let guardSource = '';
+  try {
+    guardSource = fs.readFileSync(path.join(OUT_DIR, 'src/lib/admin/guard.ts'), 'utf8');
+  } catch {
+    // handled by the existence check below
+  }
+  check(
+    'scaffold:admin-guard-denies-by-default',
+    ['no-session', 'not-staff', 'missing-permission'].every((reason) =>
+      guardSource.includes(reason),
+    ),
+    'the guard refuses an absent session, an account that is not staff, and a missing permission.',
+  );
+
+  const layoutPath = path.join(OUT_DIR, 'src/app/admin/layout.tsx');
+  const layoutSource = fs.existsSync(layoutPath) ? fs.readFileSync(layoutPath, 'utf8') : '';
+  check(
+    'scaffold:admin-layout-guards',
+    GUARD_CALL.test(layoutSource),
+    'the back-office layout calls the guard, so every page under it is covered.',
   );
 
   // The design tokens must define a palette and a type scale.

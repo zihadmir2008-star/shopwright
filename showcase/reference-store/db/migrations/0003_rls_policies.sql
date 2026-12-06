@@ -25,7 +25,7 @@ create policy profiles_customer_write on public.profiles
   for update to authenticated using (id = auth.uid()) with check (id = auth.uid());
 
 create policy profiles_staff_all on public.profiles
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Address book. Owned by the customer, never readable by another customer.
@@ -35,8 +35,11 @@ alter table public.addresses force row level security;
 create policy addresses_customer_read on public.addresses
   for select to authenticated using (user_id = auth.uid());
 
+create policy addresses_customer_write on public.addresses
+  for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 create policy addresses_staff_all on public.addresses
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- A customer reads their own orders. Staff read orders inside their permission scope.
@@ -47,7 +50,7 @@ create policy orders_customer_read on public.orders
   for select to authenticated using (customer_id = auth.uid());
 
 create policy orders_staff_all on public.orders
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Order lines are readable only through an order the caller may read.
@@ -58,7 +61,7 @@ create policy order_items_customer_read on public.order_items
   for select to authenticated using (exists (select 1 from public.orders o where o.id = order_id and o.customer_id = auth.uid()));
 
 create policy order_items_staff_all on public.order_items
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- The order timeline. Customers read it, nobody but staff writes it.
@@ -69,7 +72,7 @@ create policy order_events_customer_read on public.order_events
   for select to authenticated using (exists (select 1 from public.orders o where o.id = order_id and o.customer_id = auth.uid()));
 
 create policy order_events_staff_all on public.order_events
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Payment records hold a provider reference only. No card data is ever stored here.
@@ -80,7 +83,7 @@ create policy payments_customer_read on public.payments
   for select to authenticated using (exists (select 1 from public.orders o where o.id = order_id and o.customer_id = auth.uid()));
 
 create policy payments_staff_all on public.payments
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Append-only webhook record, written by the service role.
@@ -88,7 +91,7 @@ alter table public.payment_events enable row level security;
 alter table public.payment_events force row level security;
 
 create policy payment_events_staff_all on public.payment_events
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- A cart belongs to one shopper or one anonymous session.
@@ -96,10 +99,13 @@ alter table public.carts enable row level security;
 alter table public.carts force row level security;
 
 create policy carts_customer_read on public.carts
-  for select to authenticated using (user_id is null or user_id = auth.uid());
+  for select to authenticated using (user_id = auth.uid() or (user_id is null and session_key = current_setting('app.cart_session_key', true)));
+
+create policy carts_customer_write on public.carts
+  for all to authenticated using (user_id = auth.uid() or (user_id is null and session_key = current_setting('app.cart_session_key', true))) with check (user_id = auth.uid() or (user_id is null and session_key = current_setting('app.cart_session_key', true)));
 
 create policy carts_staff_all on public.carts
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Cart lines follow their cart.
@@ -107,10 +113,13 @@ alter table public.cart_items enable row level security;
 alter table public.cart_items force row level security;
 
 create policy cart_items_customer_read on public.cart_items
-  for select to authenticated using (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id is null or c.user_id = auth.uid())));
+  for select to authenticated using (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id = auth.uid() or (c.user_id is null and c.session_key = current_setting('app.cart_session_key', true)))));
+
+create policy cart_items_customer_write on public.cart_items
+  for all to authenticated using (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id = auth.uid() or (c.user_id is null and c.session_key = current_setting('app.cart_session_key', true))))) with check (exists (select 1 from public.carts c where c.id = cart_id and (c.user_id = auth.uid() or (c.user_id is null and c.session_key = current_setting('app.cart_session_key', true)))));
 
 create policy cart_items_staff_all on public.cart_items
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Wishlists are private to their owner.
@@ -120,8 +129,11 @@ alter table public.wishlists force row level security;
 create policy wishlists_customer_read on public.wishlists
   for select to authenticated using (user_id = auth.uid());
 
+create policy wishlists_customer_write on public.wishlists
+  for all to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 create policy wishlists_staff_all on public.wishlists
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Wishlist lines follow their wishlist.
@@ -131,8 +143,11 @@ alter table public.wishlist_items force row level security;
 create policy wishlist_items_customer_read on public.wishlist_items
   for select to authenticated using (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid()));
 
+create policy wishlist_items_customer_write on public.wishlist_items
+  for all to authenticated using (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid())) with check (exists (select 1 from public.wishlists w where w.id = wishlist_id and w.user_id = auth.uid()));
+
 create policy wishlist_items_staff_all on public.wishlist_items
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- The catalogue is public to read. Staff publish.
@@ -143,7 +158,7 @@ create policy products_customer_read on public.products
   for select to authenticated using (published = true);
 
 create policy products_staff_all on public.products
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Variants follow their product.
@@ -154,7 +169,7 @@ create policy product_variants_customer_read on public.product_variants
   for select to authenticated using (exists (select 1 from public.products p where p.id = product_id and p.published = true));
 
 create policy product_variants_staff_all on public.product_variants
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Media follows its product or variant.
@@ -165,7 +180,7 @@ create policy product_images_customer_read on public.product_images
   for select to authenticated using (exists (select 1 from public.products p where p.id = product_id and p.published = true));
 
 create policy product_images_staff_all on public.product_images
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Taxonomy is public to read.
@@ -176,7 +191,7 @@ create policy categories_customer_read on public.categories
   for select to authenticated using (true);
 
 create policy categories_staff_all on public.categories
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Taxonomy is public to read.
@@ -187,7 +202,7 @@ create policy collections_customer_read on public.collections
   for select to authenticated using (true);
 
 create policy collections_staff_all on public.collections
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Join rows follow their collection.
@@ -198,7 +213,7 @@ create policy collection_products_customer_read on public.collection_products
   for select to authenticated using (true);
 
 create policy collection_products_staff_all on public.collection_products
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Stock levels are not public. Staff only.
@@ -206,7 +221,7 @@ alter table public.inventory enable row level security;
 alter table public.inventory force row level security;
 
 create policy inventory_staff_all on public.inventory
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- The stock ledger is immutable and staff-only.
@@ -214,7 +229,7 @@ alter table public.inventory_movements enable row level security;
 alter table public.inventory_movements force row level security;
 
 create policy inventory_movements_staff_all on public.inventory_movements
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Valid coupons are readable so the cart can apply them. Only staff write.
@@ -225,7 +240,7 @@ create policy coupons_customer_read on public.coupons
   for select to authenticated using (active = true);
 
 create policy coupons_staff_all on public.coupons
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Redemption counts must not be readable by a shopper.
@@ -233,7 +248,7 @@ alter table public.coupon_redemptions enable row level security;
 alter table public.coupon_redemptions force row level security;
 
 create policy coupon_redemptions_staff_all on public.coupon_redemptions
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Published reviews are public. Only the author may edit their own.
@@ -247,7 +262,7 @@ create policy reviews_customer_write on public.reviews
   for insert to authenticated with check (author_id = auth.uid());
 
 create policy reviews_staff_all on public.reviews
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Published content pages are public.
@@ -258,7 +273,7 @@ create policy cms_pages_customer_read on public.cms_pages
   for select to authenticated using (status = 'published');
 
 create policy cms_pages_staff_all on public.cms_pages
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Published questions are public.
@@ -269,7 +284,7 @@ create policy faqs_customer_read on public.faqs
   for select to authenticated using (published = true);
 
 create policy faqs_staff_all on public.faqs
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- The list is write-only for the public.
@@ -280,7 +295,7 @@ create policy newsletter_subscribers_customer_write on public.newsletter_subscri
   for insert to authenticated with check (true);
 
 create policy newsletter_subscribers_staff_all on public.newsletter_subscribers
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Contact form submissions are staff-only.
@@ -288,7 +303,7 @@ alter table public.contact_submissions enable row level security;
 alter table public.contact_submissions force row level security;
 
 create policy contact_submissions_staff_all on public.contact_submissions
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Notifications are private to their recipient.
@@ -299,7 +314,7 @@ create policy notifications_customer_read on public.notifications
   for select to authenticated using (user_id = auth.uid());
 
 create policy notifications_staff_all on public.notifications
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Role assignment is never self-service.
@@ -307,7 +322,7 @@ alter table public.user_roles enable row level security;
 alter table public.user_roles force row level security;
 
 create policy user_roles_staff_all on public.user_roles
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Role definitions are readable so the UI can label them, but not writable.
@@ -318,7 +333,7 @@ create policy roles_customer_read on public.roles
   for select to authenticated using (true);
 
 create policy roles_staff_all on public.roles
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Permission definitions are readable, never writable.
@@ -329,7 +344,7 @@ create policy permissions_customer_read on public.permissions
   for select to authenticated using (true);
 
 create policy permissions_staff_all on public.permissions
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- The permission matrix is staff-managed.
@@ -337,7 +352,7 @@ alter table public.role_permissions enable row level security;
 alter table public.role_permissions force row level security;
 
 create policy role_permissions_staff_all on public.role_permissions
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- The admin ledger. Append-only, staff-only.
@@ -345,7 +360,7 @@ alter table public.audit_logs enable row level security;
 alter table public.audit_logs force row level security;
 
 create policy audit_logs_staff_all on public.audit_logs
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- A session row belongs to one user.
@@ -355,8 +370,11 @@ alter table public.sessions force row level security;
 create policy sessions_customer_read on public.sessions
   for select to authenticated using (user_id = auth.uid());
 
+create policy sessions_customer_write on public.sessions
+  for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 create policy sessions_staff_all on public.sessions
-  for all to staff using (true);
+  for all to staff using (true) with check (true);
 
 
 -- Reset tokens are single-use and short-lived. Never readable by a customer.

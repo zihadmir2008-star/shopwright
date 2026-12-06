@@ -313,6 +313,7 @@ them.
   2. Return a redirect to the sign-in page for an anonymous request and a not-found response for a signed-in customer who lacks the permission.
   3. Apply the same check inside every Server Action and Route Handler under the admin segment — the layout guard alone is not enough.
   4. Keep the admin surface on its own route group with its own layout and its own origin (see G32).
+  5. What this package ships: the generated project keeps the guard in `src/lib/admin/guard.ts`, resolves the session in `src/lib/admin/session.ts` over a signed cookie, and enforces the check in `src/app/admin/layout.tsx`. The generated `src/app/admin/page.tsx` asks for `products.read` in addition to the layout's `admin.access`, so a staff member without the catalogue permission is refused as well. A route handler answers with 401 when nobody is signed in and 403 when the account is not allowed; a server action throws before its body runs.
 - **How to test:**
 
   ```bash
@@ -322,7 +323,7 @@ them.
   # Signed-in customer requesting an admin page
   curl -s -o /dev/null -w "%{http_code}\n" -H "Cookie: session=<customer-session>" https://shop.example.com/admin/orders
   ```
-- **Evidence to record:** The status codes from both requests, and a screenshot of the admin guard code showing the permission check on the server.
+- **Evidence to record:** The status codes from both requests, and a screenshot of the admin guard code showing the permission check on the server. The generated project proves the same four cases in `tests/admin-guard.test.ts`: an anonymous caller, a signed-in customer, a staff member without the permission, and a staff member with it.
 
 ### B05 — Secure authentication
 
@@ -1140,6 +1141,7 @@ group first, because the rest assume the server owns the truth.
   3. Require the permission in background jobs and webhook handlers as well — those are the paths most often missed.
   4. Return a not-found response for an authenticated caller without the permission, and a forbidden response only when the caller is allowed to know the resource exists.
   5. Generate a route inventory and check it against the declared permissions, so a new route cannot be added without one.
+  6. What this package ships: the generated project keeps that inventory in `src/lib/admin/registry.ts`. Every file under `src/app/admin` that can serve the back-office — a layout, a page, a route handler, a server action — is listed with the permission it needs. The scaffold regression test walks the generated `src/app/admin` tree and fails when a file is missing from the registry, when a registered file does not exist, or when a registered file does not call the guard. A new route therefore cannot ship unguarded.
 - **How to test:**
 
   ```bash
@@ -1149,7 +1151,7 @@ group first, because the rest assume the server owns the truth.
   # The route inventory test compares routes to declared permissions
   npm run test:permissions
   ```
-- **Evidence to record:** The grep output with each handler mapped to its permission, the inventory test report, and the guard implementation.
+- **Evidence to record:** The grep output with each handler mapped to its permission, the inventory test report, and the guard implementation. In this repository the equivalent check is `node shopwright/scripts/test-scaffold.mjs`, whose admin checks fail against the pre-fix generator and pass against the current one.
 
 ### G14 — NoSQL injection
 
