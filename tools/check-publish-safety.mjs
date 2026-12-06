@@ -93,10 +93,14 @@ for (const { name, regex } of PATTERNS) {
 }
 
 // An environment file, or anything that looks like one, must not be tracked.
+// A `.env.example` is a sanitised template with placeholder values and is
+// expected in a project, so it is allowed. The validator checks the same rule.
 const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n')
   .filter(Boolean);
-const envFiles = tracked.filter((file) => /(^|\/)\.env(\.|$)/.test(file));
+const envFiles = tracked.filter(
+  (file) => /(^|\/)\.env(\.|$)/.test(file) && !/\.example$/.test(file),
+);
 report('committed environment file', envFiles.map((file) => `${file}:1: committed environment file`));
 
 // Email addresses, minus the reserved example domains.
