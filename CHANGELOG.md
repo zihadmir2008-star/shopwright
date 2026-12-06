@@ -23,10 +23,10 @@ carrying pictures of websites.
 ### Breaking changes
 
 - **The skill is renamed.** The package folder, the `name` field in the frontmatter
-  and the package README title all change from `universal-premium-web-architect` to
-  **`shopwright`**. The GitHub repository is renamed to `shopwright` as the last
-  step of this change; that rename needs repository-administration permission, so
-  the owner performs it in **Settings → General → Repository → Name**.
+  and the package README title all changed from `universal-premium-web-architect` to
+  **`shopwright`**. The GitHub repository was renamed to `shopwright` as the last
+  step of this change; that rename needed repository-administration permission, so
+  the owner performed it in **Settings → General → Repository → Name**.
 - **`SKILL.md` is restructured around an E-commerce Fast Path.** The 13-step
   workflow becomes 8 ordered stages plus a stage 0 that scaffolds the project. The
   other industries remain as secondary archetypes, loaded only when the request is
