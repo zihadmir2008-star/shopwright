@@ -38,7 +38,9 @@ const PATTERNS = [
   { name: 'POSIX home directory', regex: '/(Users|home)/[A-Za-z0-9._-]+/' },
   {
     name: 'absolute path of this repository',
-    regex: '(^|[^A-Za-z0-9])[A-Za-z]:[\\\\/][^"\'\\n]*[\\\\/]universal-premium-web-architect-release',
+    // The repository was renamed to `shopwright`, but a working copy may still
+    // sit in a folder named after the old repository. Both are caught.
+    regex: '(^|[^A-Za-z0-9])[A-Za-z]:[\\\\/][^"\'\\n]*[\\\\/](universal-premium-web-architect|shopwright)-release',
   },
   { name: 'GitHub token', regex: '\\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{30,}' },
   { name: 'GitHub fine-grained token', regex: '\\bgithub_pat_[A-Za-z0-9_]{50,}' },
