@@ -193,7 +193,7 @@ The first release. Twenty references, seven templates, four worked examples and 
 dependency-free validator. Full detail in
 [`shopwright/CHANGELOG.md`](shopwright/CHANGELOG.md).
 
-[Unreleased]: https://github.com/zihadmir2008-star/universal-premium-web-architect/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/zihadmir2008-star/universal-premium-web-architect/compare/v1.1.0...v2.0.0
-[1.1.0]: https://github.com/zihadmir2008-star/universal-premium-web-architect/releases/tag/v1.1.0
-[1.0.0]: https://github.com/zihadmir2008-star/universal-premium-web-architect/releases/tag/v1.0.0
+[Unreleased]: https://github.com/zihadmir2008-star/shopwright/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/zihadmir2008-star/shopwright/compare/v1.1.0...v2.0.0
+[1.1.0]: https://github.com/zihadmir2008-star/shopwright/releases/tag/v1.1.0
+[1.0.0]: https://github.com/zihadmir2008-star/shopwright/releases/tag/v1.0.0
