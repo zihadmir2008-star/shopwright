@@ -134,7 +134,7 @@ project that builds. It is not a production store.
 |---|---|---|
 | `shopwright-motion.mp4` | h264 (High), yuv420p, 1920×1080, 30 fps, 36.00 s, **no audio stream** | 3,517,867 bytes |
 | `shopwright-motion.webm` | VP9, yuv420p, 1920×1080, 30 fps, 36.00 s, **no audio stream** | 1,702,232 bytes |
-| `shopwright-motion.gif` | 320×180, 6.25 fps, 36.00 s, looping | 1,780,626 bytes |
+| `shopwright-motion.gif` | 960×540, 20 fps, 6.05 s, looping, opens on the title card | 1,318,148 bytes |
 | `shopwright-motion-poster.png` | 1920×1080 still | 1,134,818 bytes |
 | `alt-text.md` | The text alternative | 7,510 bytes |
 
