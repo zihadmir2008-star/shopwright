@@ -31,7 +31,7 @@ Two things live here:
 
 ```bash
 # 1. the package must validate
-node scripts/validate-skill.mjs
+node shopwright/scripts/validate-skill.mjs
 
 # 2. the showcase must typecheck and pass its tests
 cd showcase/footwear-store
