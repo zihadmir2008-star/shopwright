@@ -4,7 +4,9 @@ import {
   addLine,
   buildIdempotencyKey,
   cartSubtotalMinor,
+  MAX_LINE_QUANTITY,
   mergeLines,
+  parseCartCookie,
   removeLine,
   setQuantity,
   type CartLine,
@@ -85,6 +87,41 @@ describe('cartSubtotalMinor', () => {
 
   it('refuses a quantity that is not a positive whole number', () => {
     expect(() => cartSubtotalMinor([{ unitPriceMinor: 28900, quantity: 0 }])).toThrow(RangeError);
+  });
+});
+
+describe('the per-line maximum', () => {
+  it('refuses a line that holds more than the maximum', () => {
+    expect(() => addLine(LINES, { variantId: 'FS-1', quantity: MAX_LINE_QUANTITY + 1 })).toThrow(
+      RangeError,
+    );
+    expect(() => setQuantity(LINES, 'ET-1', MAX_LINE_QUANTITY + 1)).toThrow(RangeError);
+  });
+
+  it('refuses to raise a line past the maximum', () => {
+    expect(() =>
+      addLine([{ variantId: 'ET-1', quantity: 8 }], { variantId: 'ET-1', quantity: 5 }),
+    ).toThrow(RangeError);
+  });
+
+  it('drops a cookie line that holds more than the maximum', () => {
+    const cookie = encodeURIComponent(
+      JSON.stringify([{ variantId: 'ET-1', quantity: 5000 }]),
+    );
+    expect(parseCartCookie(cookie)).toEqual([]);
+  });
+
+  it('drops a merged line that would hold more than the maximum', () => {
+    expect(
+      mergeLines([
+        { variantId: 'ET-1', quantity: 8 },
+        { variantId: 'ET-1', quantity: 5 },
+      ]),
+    ).toEqual([]);
+  });
+
+  it('keeps a line that is exactly at the maximum', () => {
+    expect(addLine(LINES, { variantId: 'FS-1', quantity: MAX_LINE_QUANTITY })).toHaveLength(3);
   });
 });
 

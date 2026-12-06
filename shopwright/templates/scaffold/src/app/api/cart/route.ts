@@ -43,7 +43,13 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     lines = existing;
   }
 
-  const response = NextResponse.redirect(new URL('/cart', request.url), 303);
+  // The location is a path, not an absolute URL. Building the URL from the
+  // request would take the origin from the Host header, and a request with a
+  // forged Host would send the shopper to another site.
+  const response = new NextResponse(null, {
+    status: 303,
+    headers: { location: '/cart' },
+  });
   response.cookies.set(CART_COOKIE, serializeCartCookie(mergeLines(lines)), {
     httpOnly: true,
     sameSite: 'lax',

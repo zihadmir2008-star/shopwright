@@ -30,11 +30,11 @@ node shopwright/scripts/validate-skill.mjs
 ```
 
 ```
-120 passed  0 warning(s)  0 failure(s)
+121 passed  0 warning(s)  0 failure(s)
 Skill package is valid.
 ```
 
-What those 120 checks cover:
+What those 121 checks cover:
 
 | Check | What it proves |
 |---|---|
@@ -54,6 +54,7 @@ What those 120 checks cover:
 | `repo:screenshots` | No raster interface screenshot is committed |
 | `repo:bengali` | Bengali text appears only under `docs/bn/` |
 | `repo:pinned-versions` | No document prescribes a framework version |
+| `repo:rls-with-check` | Every write policy in every committed SQL file states a `WITH CHECK` clause |
 | `coverage:*`, `schema:*`, `api:*` | Distinct named entries, one table vocabulary, no removed framework APIs |
 
 ## Scaffold generator
@@ -66,7 +67,7 @@ node shopwright/scripts/scaffold.mjs --brief shopwright/templates/brief.example.
 
 ```
 Scaffolded Aurelia Leatherworks into ./out
-  60 file(s) written
+  66 file(s) written
   currency USD, tax exclusive, tier 1
   features: admin, wishlist, search, reviews, newsletter, quickView
 ```
@@ -76,14 +77,15 @@ node shopwright/scripts/test-scaffold.mjs
 ```
 
 ```
-62 passed  0 failure(s)
+92 passed  0 failure(s)
 The scaffold generator emits what it should.
 ```
 
-The 62 assertions cover the file inventory, the feature-gated inclusions and
+The 92 assertions cover the file inventory, the feature-gated inclusions and
 exclusions, the absence of unresolved placeholders, the generated `package.json`
 and `.env.example`, the row-level-security coverage of the generated migration,
-the design tokens and the written brief.
+the design tokens, the written brief, the back-office registry and its guard, and
+the `WITH CHECK` clause on every write policy.
 
 ## Reference storefront — the Tier 1 reference implementation
 
@@ -95,7 +97,7 @@ the design tokens and the written brief.
 |---|---|---|
 | Typecheck | `npm run typecheck` | Exit 0, no output |
 | Lint | `npm run lint` | Exit 0, 0 errors, 0 warnings |
-| Unit tests | `npm test` | **56 passed (56)** in 3 test files |
+| Unit tests | `npm test` | **144 passed (144)** in 7 test files |
 | Build | `npm run build` | Exit 0, 14 routes, 6 static and 8 dynamic |
 
 The route table the build produced:
@@ -120,7 +122,8 @@ project that builds. It is not a production store.
 |---|---|---|
 | `tests/money.test.ts` | 19 | The minor-unit exponent per currency, the conversion in both directions, the refusal of a negative or non-finite amount, the half-up rounding of a multiplied price, and the formatted output |
 | `tests/pricing.test.ts` | 19 | The subtotal, the percentage discount rounding down, the fixed discount capped at the subtotal, the four ways a coupon is refused, the free-shipping threshold in both directions, the three tax modes, and the total never going negative |
-| `tests/cart.test.ts` | 18 | Adding, removing, setting a quantity, merging duplicate lines, the subtotal, the refusal of an invalid quantity, and two distinct idempotency keys |
+| `tests/cart.test.ts` | 23 | Adding, removing, setting a quantity, merging duplicate lines, the subtotal, the refusal of an invalid quantity, the per-line maximum, and two distinct idempotency keys |
+| `tests/admin-guard.test.ts` | 25 | The four callers the guard has to tell apart — anonymous, customer, staff without the permission, staff with it — against a page, a route handler and a server action, plus the signed session and the registry |
 
 ## Motion explainer
 
@@ -469,9 +472,10 @@ cover.
 
 ## The security gate
 
-Run against the generated candles project: **24 verified, 36 not verified, 12
-not applicable** across the 72 checks. Three findings, one of them Critical:
-the generated admin surface has no authentication guard. See
+Run against the generated candles project: **21 verified, 4 partly verified, 26
+not verified, 21 not applicable** across the 72 checks. Three findings: the first two
+were fixed by the run recorded below, and the third — the application template
+shipping a service-role key variable — is open. See
 [`docs/security-report-example.md`](security-report-example.md).
 
 ## The links
@@ -486,6 +490,71 @@ Eight broken links were found and fixed: seven in `docs/bn/README.md`, whose
 relative paths were written as if the file sat in `docs/` rather than
 `docs/bn/`, and one in `docs/examples.md` pointing at a validation report that
 the overhaul removed.
+
+## The security-fix run — 2026-12-06
+
+Two defects the first run found were fixed, and each fix is proved by a test that
+fails before it and passes after.
+
+### The back-office guard
+
+The generated admin surface shipped with no authentication guard. It ships one now.
+
+| File | What it holds |
+|---|---|
+| `src/lib/admin/permissions.ts` | The role matrix, and `admin.access`, the permission that admits someone to the back-office at all |
+| `src/lib/admin/guard.ts` | The decision, deny by default: no session, an account that is not staff, and a staff member without the permission are all refused |
+| `src/lib/admin/session-token.ts` | The signed session. No default secret, so a deployment that has not set one refuses every session |
+| `src/lib/admin/session.ts` | Resolves the session on the server. It is the only code that reads the cookie |
+| `src/lib/admin/registry.ts` | The inventory of the back-office: every layout, page, route handler and server action, with the permission it needs |
+
+```
+node shopwright/scripts/test-scaffold.mjs
+  92 passed  0 failure(s)
+  The scaffold generator emits what it should.
+```
+
+The new regression test **fails in 20 places** when it is run against the
+pre-fix generator (`6407f9b`) and passes 92 of 92 against this one. The 20
+failures name the missing guard files, the missing registry, the layout that does
+not guard itself, and the write policies with no `WITH CHECK`.
+
+### The row-level-security gate
+
+`showcase/scenarios/scripts/rls-gate.mjs` applies the **generated** migrations to
+a real PostgreSQL 17 server and asserts the catalogue and the behaviour.
+
+```
+node showcase/scenarios/scripts/rls-gate.mjs
+  20 passed  0 failure(s)
+  The row-level-security policies hold against a real PostgreSQL server.
+```
+
+| What the gate asserts | Result |
+|---|---|
+| Every policy that permits a write states a `WITH CHECK` clause, as `pg_policies` reports it | 42 of 42 |
+| A shopper reads only their own rows | 3 reads |
+| A forbidden insert or update is refused | SQLSTATE 42501, 5 writes |
+| An allowed write lands | 4 writes |
+| One browser session can neither read nor write another session's cart | 3 assertions |
+| The committed reference-store migration matches the generator's output byte for byte | identical |
+
+Against the pre-fix policy migration (`6407f9b`) the same gate **fails four of
+its twenty assertions**: `rls:catalog-with-check`,
+`rls:allow-insert-own-address`, `rls:guest-cart-isolation` and
+`rls:allow-guest-writing-own-cart`. The gate is wired into CI by
+`tools/ci-scenarios.sh`, which runs it as soon as the shared PostgreSQL cluster
+answers a query.
+
+### The counts after the fix
+
+| Gate | Before | After |
+|---|---|---|
+| `node shopwright/scripts/validate-skill.mjs` | 120 passed | **121 passed** |
+| `node shopwright/scripts/test-scaffold.mjs` | 62 passed | **92 passed** |
+| Reference storefront `npm test` | 56 passed | **144 passed** |
+| A generated project's `npm test` | 56 passed | **92 passed** |
+| Files the generator writes | 60 | **66** |
 
 ## What is **not** verified
 

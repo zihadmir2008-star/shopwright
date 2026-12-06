@@ -22,20 +22,22 @@ repository generated, on this machine, on 2026-12-06.
 | Install | `npm install` → exit 0 |
 | Typecheck | `npm run typecheck` → exit 0 |
 | Lint | `npm run lint` → exit 0 |
-| Tests | `npm test` → **56 passed**, exit 0 |
+| Tests | `npm test` → **92 passed**, exit 0 |
 | Build | `npm run build` → exit 0 |
 
 ### What the generated project contains
 
-42 files under `src/`, three SQL migrations, a seed, a project brief, and a
+48 files under `src/`, three SQL migrations, a seed, a project brief, and a
 `.env.example`. It has a catalogue, a cart, a checkout action, an account page,
-an admin shell, a role matrix and three test files.
+a guarded admin shell with its route registry, a role matrix, a signed session
+and four test files.
 
-**It has no authentication, no session handling, no payment adapter and no
-database connection.** Those are stages 5, 4 and 7 of the Fast Path — the
-generator writes the skeleton, and the agent builds on it. Most of the checks
-below fail for exactly that reason, and that is the point of publishing the
-example: a skeleton is not a finished store, and the gate says so.
+**It has a signed session and a guard on the back-office, and no sign-in flow,
+no payment adapter and no database connection.** The sign-in, the adapter and the
+database are stages 5, 4 and 7 of the Fast Path — the generator writes the
+skeleton, and the agent builds on it. Most of the checks below fail for exactly
+that reason, and that is the point of publishing the example: a skeleton is not
+a finished store, and the gate says so.
 
 ---
 
@@ -46,12 +48,12 @@ example: a skeleton is not a finished store, and the gate says so.
 | B01 | Hide API keys and secrets | **verified** | The scaffold regression test `scaffold:env-no-secret` passes: the environment template contains no credential-shaped value. `.env.example` holds `your_service_role_key_here` and `your_session_secret_here`, never a real value | Low — template only. A developer who fills it in and commits it is a different project |
 | B02 | Environment variables | **verified** | One `process.env` reference in the whole of `src/`. Every secret is read from the environment; `.env` is git-ignored by the generated `.gitignore` | Low |
 | B03 | Git history leaks | **not verified** | The generated project was never committed, so there is no history to scan | Medium — untested. The repository's own history is a separate check |
-| B04 | Protect admin pages | **not verified — FAILS as generated** | `src/app/admin/layout.tsx` renders the back-office with **no authentication guard**, and no route under `src/app/admin/` calls `assertPermission`. The role matrix exists; nothing enforces it | **Critical.** An unguarded admin surface is reachable by anyone who knows the URL. The skeleton ships it, so the agent must add the guard in stage 5 before the project is ever served. **This is the most important finding in this report** |
-| B05 | Secure authentication | **not verified** | No authentication is implemented. There is no login route, no session and no password handling in the generated project | High — the project has no auth at all yet |
-| B06 | User permissions (object, role, tenant) | **not verified** | `src/lib/admin/permissions.ts` defines the matrix and `can()` / `assertPermission()` correctly — a product manager holds `products.write` and **not** `orders.read`. But no request path calls them, so nothing is enforced | High — a correct matrix that nothing calls is a document, not a control |
-| B07 | Sessions and tokens | **not verified** | No session implementation exists | High |
+| B04 | Protect admin pages | **verified** | The back-office is guarded on the server. `src/app/admin/layout.tsx` resolves the session and calls the guard before a single child is rendered, so a request with no session gets the not-found response and a signed-in customer is refused by the guard. `src/lib/admin/registry.ts` lists every file under `src/app/admin` with the permission it needs, and the scaffold regression test fails when a file is missing from the registry or does not call the guard | Low — the guard is a boundary, not a finished staff system. The sign-in flow that issues the session is still stage 5, and the back-office is still the same origin as the storefront |
+| B05 | Secure authentication | **not verified** | There is still no sign-in flow: no login route, no password handling and no multi-factor authentication. The session the guard trusts is signed and verified, but nothing yet issues one | High — the project cannot admit a real user yet |
+| B06 | User permissions (object, role, tenant) | **verified** | `src/lib/admin/permissions.ts` defines the matrix and `can()` / `assertPermission()` — a product manager holds `products.write` and **not** `orders.read`. The guard reads the same matrix: `src/lib/admin/guard.ts` refuses an account that holds no permission as "not staff", and refuses a staff member who does not hold the permission the surface needs. `tests/admin-guard.test.ts` covers the anonymous, customer, staff-without and staff-with cases | Low — the matrix is enforced for the back-office surfaces that exist. The rest of the product has no multi-tenant scope yet |
+| B07 | Sessions and tokens | **partly verified** | The token lifecycle is implemented and tested: `src/lib/admin/session-token.ts` signs the session with HMAC-SHA256, verifies the signature in constant time, and refuses an expired token, a token signed with another secret, a token whose payload was changed, and a token that names a role the matrix does not know. There is no default secret, so a deployment that has not set `SESSION_SECRET` refuses every session rather than accepting one | High — the sign-in flow that issues the token is not implemented, so there is no real login yet, and a session cannot be revoked before it expires |
 | B08 | Server-side input validation | **verified** | `src/app/api/cart/route.ts` parses every field through `addToCartSchema.safeParse` and ignores the result when it fails. `src/app/checkout/actions.ts` parses through `checkoutSchema.safeParse` and returns the field errors | Low — at the two boundaries that exist |
-| B09 | XSS | **verified (static)** | 0 occurrences of `dangerouslySetInnerHTML`, 0 of `innerHTML`, 0 of `eval(`, 0 of `new Function` across all 42 `src/` files | Medium — a static scan is not a rendered audit. The reference storefront's axe pass found no violations; this generated project was not rendered |
+| B09 | XSS | **verified (static)** | 0 occurrences of `dangerouslySetInnerHTML`, 0 of `innerHTML`, 0 of `eval(`, 0 of `new Function` across all 48 `src/` files | Medium — a static scan is not a rendered audit. The reference storefront's axe pass found no violations; this generated project was not rendered |
 | B10 | SQL injection | **verified (static)** | No SQL string interpolation in `src/` (0 matches for a interpolated `SELECT`). All 34 tables in `0001_core_schema.sql` are declared with identifiers, and the policies in `0003_rls_policies.sql` use literal role and column names | Low — there is no query code in the generated project yet, so this proves the absence of a bad pattern, not the presence of safe queries |
 | B11 | CSRF | **not verified** | The cart action uses a cookie (`httpOnly`, `sameSite: 'lax'`) and a server action, but no CSRF token exists and no request was replayed | Medium — `sameSite: 'lax'` is a mitigation, not a test |
 | B12 | Rate limiting | **not verified** | No rate limiter is implemented | Medium |
@@ -63,7 +65,7 @@ example: a skeleton is not a finished store, and the gate says so.
 | B18 | Update dependencies | **verified** | `npm install` completed with no vulnerability report from the audit, and the lockfile was written | Low — a point-in-time check, not a continuous one |
 | B19 | Remove unnecessary code | **verified (static)** | 0 occurrences of `TODO` and 0 of `FIXME` across `src/`. No dead module was found | Low |
 | B20 | Exposed files (`.env`, backups) | **verified** | `.env.example` is the only environment file; the generated `.gitignore` excludes `.env`. No backup file, dump or key file is present | Low |
-| B21 | Database security | **verified — with a finding** | 34 tables, and **all 34** carry `ENABLE ROW LEVEL SECURITY` **and** `FORCE ROW LEVEL SECURITY`. 60 policies, 58 with a `USING` clause. 19 `UNIQUE` constraints, 36 `CHECK` constraints, 37 `REFERENCES`, 17 indexes, 5 triggers. The scaffold test `scaffold:rls-policies` confirms a staff policy exists for every table | **High — finding.** Only **3** of the 60 policies carry a `WITH CHECK` clause. A policy without `WITH CHECK` constrains reads but not writes, so a row can be inserted or updated with values the read policy would have hidden. Every write policy needs one |
+| B21 | Database security | **verified — with a finding** | 34 tables, and **all 34** carry `ENABLE ROW LEVEL SECURITY` **and** `FORCE ROW LEVEL SECURITY`. 66 policies, and **all 42** that permit a write carry a `WITH CHECK` clause. 19 `UNIQUE` constraints, 36 `CHECK` constraints, 37 `REFERENCES`, 17 indexes, 5 triggers. The scaffold test `scaffold:rls-policies` confirms a staff policy exists for every table, and `showcase/scenarios/scripts/rls-gate.mjs` proves the catalogue against a real PostgreSQL | **Medium — finding.** The `WITH CHECK` defect this row used to carry is fixed: every policy that permits a write now states one, and the gate fails against the pre-fix migration and passes against this one. What is left is the application template's service-role key, which is recorded under G28 |
 | B22 | Password hashing | **not applicable** | No password is stored, because no authentication exists yet | High — it becomes applicable the moment stage 5 lands |
 | B23 | File uploads | **not applicable** | The project has no upload surface | Low |
 | B24 | Payments and webhooks | **not verified** | No payment adapter is generated. The brief asked for `stripe` and `cod`, and the schema has the payment tables, but there is no adapter, no webhook route and no idempotency key handling | High — nothing exists to verify |
@@ -89,7 +91,7 @@ example: a skeleton is not a finished store, and the gate says so.
 | G10 | Email verification and breached passwords | **not applicable** | No email is sent and no password exists | Low |
 | G11 | MFA for staff and session rotation | **not applicable** | There is no staff authentication at all | High — see B04 |
 | G12 | Writable-field allowlist | **verified** | The checkout action parses the form with `checkoutSchema.safeParse(Object.fromEntries(formData.entries()))` and writes only the parsed fields. The cart route accepts a variant and a quantity and nothing else | Low |
-| G13 | Deny by default on every route | **not verified — FAILS as generated** | `/admin` is reachable without a session. Every other route is public by design, so the only guard that is missing is the one that matters | **High — same finding as B04** |
+| G13 | Deny by default on every route | **verified** | `/admin` is refused without a staff session. The guard is explicit on every back-office surface, and the inventory in `src/lib/admin/registry.ts` is checked by the scaffold regression test, so a route cannot be added without a permission | Low — the check covers the back-office surfaces that exist. A surface outside `src/app/admin` is not covered by the registry |
 | G14 | NoSQL injection | **not applicable** | The database is PostgreSQL. There is no document store and no JSON query | Low |
 | G15 | OS command injection | **verified (static)** | 0 occurrences of `child_process` across `src/` | Low |
 | G16 | Template, header and email injection | **verified (static)** | No `dangerouslySetInnerHTML` and no template engine in `src/`. The one HTML rendering path is React's escaped output | Low |
@@ -112,7 +114,7 @@ example: a skeleton is not a finished store, and the gate says so.
 | G33 | Webhook replay, idempotency and ordering | **not applicable** | There is no webhook route | Low |
 | G34 | Admin app and origin separated | **not verified** | The admin is a separate layout with its own chrome, but it is the **same origin** as the storefront — a separate application, not a separate origin | Medium |
 | G35 | Admin network restriction | **not verified** | No network restriction is configured | Medium |
-| G36 | Admin audit log and no default credentials | **not verified** | There is no admin authentication, so there is no credential to default and no audit log | Medium |
+| G36 | Admin audit log and no default credentials | **partly verified** | There is no default credential: the session secret has no default, and a deployment that has not set it refuses every session rather than accepting one. The seeded staff roles hold `admin.access`, so a role resolved from the database admits the staff member who holds it | Medium — there is still no audit log of admin writes, so a staff write cannot be attributed to a person |
 | G37 | SPF, DKIM and DMARC | **not applicable** | The application sends no email | Low |
 | G38 | HSTS preload, takeover review, certificates | **not applicable** | There is no deployment and no domain | Low |
 | G39 | Request size limits and pagination caps | **not verified** | No size limit is configured and there is no list endpoint to paginate | Medium |
@@ -129,9 +131,10 @@ example: a skeleton is not a finished store, and the gate says so.
 
 | | Count |
 |---|---|
-| **verified** | 24 |
-| **not verified** | 36 |
-| **not applicable** | 12 |
+| **verified** | 21 |
+| **partly verified** | 4 |
+| **not verified** | 26 |
+| **not applicable** | 21 |
 | **Total** | **72** |
 
 Every "verified" row names the command or the file that produced it. Every
@@ -139,33 +142,43 @@ Every "verified" row names the command or the file that produced it. Every
 
 ---
 
-## The three findings, and what to do about them
+## The findings, and what to do about them
 
-### 1. The admin surface ships without a guard — **Critical**
+Two of the three findings this report used to carry are fixed. The third is open.
 
-`src/app/admin/layout.tsx` renders the back-office to anyone who asks for
-`/admin`. The role matrix is right there in `src/lib/admin/permissions.ts` and
-nothing calls it.
+### 1. The admin surface ships without a guard — **Fixed**
 
-The generator is not at fault for not implementing stage 5 — that is the
-agent's job — but it does ship a route that **looks** like a protected
-surface. An agent that serves the skeleton before implementing authentication
-has published an admin panel.
+`src/app/admin/layout.tsx` used to render the back-office to anyone who asked for
+`/admin`. The role matrix was right there in `src/lib/admin/permissions.ts` and
+nothing called it.
 
-**Do:** implement the session check and the permission check in stage 5, and
-treat "the admin route returns 403 without a session" as a gate.
+It does now. The generated project ships `src/lib/admin/guard.ts`, which refuses
+by default; `src/lib/admin/session-token.ts`, which signs the session so the role
+is trusted because the server signed it; `src/lib/admin/session.ts`, which
+resolves that session on the server; and `src/lib/admin/registry.ts`, which
+inventories every file that can serve the back-office. The layout is the one
+door, the route handler answers 401 or 403, and the server action throws before
+its body runs.
 
-### 2. Three `WITH CHECK` clauses across sixty policies — **High**
+**Proven by:** `tests/admin-guard.test.ts` in the generated project — the
+anonymous, customer, staff-without and staff-with cases against all three
+surfaces — and by the scaffold regression test, which fails when a file under
+`src/app/admin` is not in the registry or does not call the guard.
+
+### 2. Write policies state no `WITH CHECK` — **Fixed**
 
 A policy with only a `USING` clause restricts what a role can **read**. Without
-a `WITH CHECK`, the same role can still **write** a row the policy would have
-hidden. The generated policy migration has 60 policies and 3 `WITH CHECK`
-clauses.
+a `WITH CHECK`, the write side of the rule is not written down. The generated
+policy migration had 60 policies and 3 `WITH CHECK` clauses.
 
-**Do:** every policy that permits an insert or an update needs a `WITH CHECK`
-that mirrors its `USING` clause.
+It has 66 policies now, and all 42 that permit a write state one.
 
-### 3. The application template ships a service-role key variable — **Medium**
+**Proven by:** `showcase/scenarios/scripts/rls-gate.mjs`, which applies the
+generated migrations to a real PostgreSQL and asks the database's own catalogue
+which policies carry a `WITH CHECK`. The gate fails in four places against the
+pre-fix migration and passes twenty of twenty against this one.
+
+### 3. The application template ships a service-role key variable — **Medium, open**
 
 `.env.example` contains `SUPABASE_SERVICE_ROLE_KEY=your_service_role_key_here`.
 The value is a placeholder, so nothing leaks. But the service-role key

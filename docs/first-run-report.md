@@ -47,6 +47,9 @@ npm run build       exit 0
 
 ### The skill's own gates, on the clean copy
 
+These are the numbers that run produced. The current numbers are in
+[docs/validation.md](validation.md).
+
 ```
 node scripts/validate-skill.mjs
   119 passed  0 warning(s)  0 failure(s)
@@ -133,7 +136,7 @@ two that matter:
 ## The blockers
 
 Each one is a thing that stopped the run from reaching "done" without help.
-The first is already fixed in this branch; the rest are open.
+Four are fixed in this branch; the rest are open.
 
 1. **The generator rejected a brief written with a UTF-8 byte order mark.**
    PowerShell 5.1's `Set-Content -Encoding UTF8` writes a BOM, and Notepad
@@ -147,13 +150,25 @@ The first is already fixed in this branch; the rest are open.
    `src/app/admin/layout.tsx` renders the back-office to anyone who requests
    `/admin`, and no route calls `assertPermission`. An agent that serves the
    skeleton before writing authentication has published an admin panel.
-   *Severity: Critical. This is the first thing to fix in stage 5.*
+   *Severity: Critical.* **Fixed in this branch:** the generated project now ships
+   a guard that denies by default, a signed session it trusts, and a registry of
+   every back-office file with the permission it needs. The scaffold regression
+   test fails when a file under `src/app/admin` is missing from the registry or
+   does not call the guard, and the generated project's own tests cover the
+   anonymous, customer, staff-without and staff-with cases. The sign-in flow that
+   issues the session is still stage 5, and still to be built.
 
-3. **Three `WITH CHECK` clauses across sixty row-level-security policies.**
+3. **Thirty-three write policies across sixty row-level-security policies state no `WITH CHECK` clause, and six customer write policies were never emitted at all.**
    A policy with only a `USING` clause restricts reads but not writes, so a
    row can be written with values the read policy would have hidden. Every
-   write policy needs one.
-   *Severity: High.*
+   write policy needs one. The six dropped policies meant a shopper could not
+   write their own address book, cart or wishlist, and the cart rule matched
+   every anonymous cart, so one browser session could read another's basket.
+   *Severity: High.* **Fixed in this branch:** the generator emits 66 policies,
+   all 42 of which permit a write state a `WITH CHECK`, and the customer write
+   policies are emitted again with the anonymous cart bound to its own session
+   key. A new gate applies the generated migrations to a real PostgreSQL and
+   fails against the pre-fix migration and passes against this one.
 
 4. **Stage 4 needs a payment-provider decision.** The adapter is not
    generated — the agent writes it — and the shape of the provider decides the
@@ -166,8 +181,8 @@ The first is already fixed in this branch; the rest are open.
    account or a deployment. A generated skeleton can honestly answer about a
    third of them. The worked example
    ([`docs/security-report-example.md`](security-report-example.md)) shows what
-   an honest report of that looks like: 24 verified, 36 not verified, 12 not
-   applicable.
+   an honest report of that looks like: 21 verified, 4 partly verified, 26
+   not verified, 21 not applicable.
 
 6. **Stage 7 cannot complete without credentials.** No Vercel account, no
    managed PostgreSQL, no domain, no payment provider, no email provider. The
@@ -199,5 +214,6 @@ already in place, and it hands the rest to the agent — who then has to build
 the authentication, the payment adapter, the catalogue and the copy, and prove
 each one.
 
-The first run found one defect in the generator itself. That is what running
-it for real is for.
+The first run found one defect in the generator itself and two in the surface it
+generates. All three are fixed now, and each fix is proved by a test that fails
+before it and passes after. That is what running it for real is for.

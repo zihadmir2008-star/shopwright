@@ -57,6 +57,7 @@ insert into public.roles (id, key, name, description) values
 on conflict (key) do nothing;
 
 insert into public.permissions (id, key, description) values
+  ('66666666-6666-4666-8666-666666666660', 'admin.access', 'Enter the back-office at all. Every staff role holds it; a customer does not.'),
   ('66666666-6666-4666-8666-666666666661', 'products.read', 'Read the catalogue in the back-office.'),
   ('66666666-6666-4666-8666-666666666662', 'products.write', 'Create, edit and publish products.'),
   ('66666666-6666-4666-8666-666666666663', 'orders.read', 'Read orders.'),
@@ -79,21 +80,21 @@ on conflict do nothing;
 insert into public.role_permissions (role_id, permission_id)
 select r.id, p.id
 from public.roles r
-join public.permissions p on p.key in ('products.read', 'products.write', 'reviews.moderate')
+join public.permissions p on p.key in ('admin.access', 'products.read', 'products.write', 'reviews.moderate')
 where r.key = 'product_manager'
 on conflict do nothing;
 
 insert into public.role_permissions (role_id, permission_id)
 select r.id, p.id
 from public.roles r
-join public.permissions p on p.key in ('orders.read', 'orders.write')
+join public.permissions p on p.key in ('admin.access', 'orders.read', 'orders.write')
 where r.key = 'order_manager'
 on conflict do nothing;
 
 insert into public.role_permissions (role_id, permission_id)
 select r.id, p.id
 from public.roles r
-join public.permissions p on p.key in ('orders.read', 'customers.read')
+join public.permissions p on p.key in ('admin.access', 'orders.read', 'customers.read')
 where r.key = 'support'
 on conflict do nothing;
 

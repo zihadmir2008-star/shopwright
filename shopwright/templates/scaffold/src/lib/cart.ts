@@ -31,22 +31,48 @@ export const CART_COOKIE = 'sw_cart';
  */
 export const ORDER_SUMMARY_COOKIE = 'sw_last_order';
 
+/**
+ * The most a single line may hold.
+ *
+ * The cart form says the same thing, but the form is not the boundary: the
+ * cart lives in a cookie, and a cookie can be written by anyone who can send
+ * a request. A line that carries more than this is refused rather than
+ * priced, because a quantity that large is not something a shopper chose.
+ */
+export const MAX_LINE_QUANTITY = 10;
+
 function assertQuantity(quantity: number): void {
   if (!Number.isInteger(quantity) || quantity <= 0) {
     throw new RangeError(`Quantity must be a positive whole number, received ${String(quantity)}.`);
   }
 }
 
+/** A quantity the server is willing to price. */
+function assertLineQuantity(quantity: number): void {
+  assertQuantity(quantity);
+  if (quantity > MAX_LINE_QUANTITY) {
+    throw new RangeError(
+      `A single line may hold at most ${MAX_LINE_QUANTITY} items, received ${String(quantity)}.`,
+    );
+  }
+}
+
 /** Add a line, or raise the quantity of the line that is already there. */
 export function addLine(lines: readonly CartLine[], line: CartLine): CartLine[] {
-  assertQuantity(line.quantity);
+  assertLineQuantity(line.quantity);
   const existing = lines.find((candidate) => candidate.variantId === line.variantId);
   if (!existing) {
     return [...lines, { variantId: line.variantId, quantity: line.quantity }];
   }
+  const total = existing.quantity + line.quantity;
+  if (total > MAX_LINE_QUANTITY) {
+    throw new RangeError(
+      `A single line may hold at most ${MAX_LINE_QUANTITY} items, received ${String(total)}.`,
+    );
+  }
   return lines.map((candidate) =>
     candidate.variantId === line.variantId
-      ? { variantId: candidate.variantId, quantity: candidate.quantity + line.quantity }
+      ? { variantId: candidate.variantId, quantity: total }
       : candidate,
   );
 }
@@ -62,7 +88,7 @@ export function removeLine(lines: readonly CartLine[], variantId: string): CartL
  * caller, not a value to silently correct.
  */
 export function setQuantity(lines: readonly CartLine[], variantId: string, quantity: number): CartLine[] {
-  assertQuantity(quantity);
+  assertLineQuantity(quantity);
   const exists = lines.some((line) => line.variantId === variantId);
   if (!exists) {
     return [...lines, { variantId, quantity }];
@@ -73,9 +99,20 @@ export function setQuantity(lines: readonly CartLine[], variantId: string, quant
 /** Fold duplicate lines into one, summing their quantities. */
 export function mergeLines(lines: readonly CartLine[]): CartLine[] {
   const merged = new Map<string, number>();
+  const refused = new Set<string>();
   for (const line of lines) {
+    if (refused.has(line.variantId)) continue;
     if (!Number.isInteger(line.quantity) || line.quantity <= 0) continue;
-    merged.set(line.variantId, (merged.get(line.variantId) ?? 0) + line.quantity);
+    const total = (merged.get(line.variantId) ?? 0) + line.quantity;
+    if (total > MAX_LINE_QUANTITY) {
+      // The only way to get here is a cart the server did not write, because
+      // every other path refuses the quantity first. Such a line is dropped
+      // rather than priced.
+      refused.add(line.variantId);
+      merged.delete(line.variantId);
+      continue;
+    }
+    merged.set(line.variantId, total);
   }
   return [...merged.entries()].map(([variantId, quantity]) => ({ variantId, quantity }));
 }
@@ -107,7 +144,8 @@ function isCartLine(entry: unknown): entry is CartLine {
     candidate.variantId.length > 0 &&
     typeof candidate.quantity === 'number' &&
     Number.isInteger(candidate.quantity) &&
-    candidate.quantity > 0
+    candidate.quantity > 0 &&
+    candidate.quantity <= MAX_LINE_QUANTITY
   );
 }
 

@@ -59,6 +59,14 @@ not lost.
 | B5 | The security gate cannot be worked to "verified" against a skeleton | Medium | The gate distinguishes "needs a running application" from "needs a credential", so the two are reported separately | Not started |
 | B6 | The repository-wide validator checks need a checkout | Low | The validator says which repository-wide checks it skipped and why, which it already does | **Done** — reported by `repo:skip` |
 | B7 | An anonymous cart was readable and writable by any caller | High | A browser session reads and writes only the cart that carries its own session key | **Fixed** — the cart policies bind the anonymous case to `app.cart_session_key`; the gate fails against the pre-fix migration |
+| B8 | The cart endpoint derived its redirect origin from the request's Host header | Low | The redirect location is a path, so a forged Host cannot move the shopper off-site | **Fixed** — the cart endpoint answers with a relative `location` |
+| B9 | A cart line could hold more than the per-line maximum | Medium | A cookie written by hand cannot carry a quantity the server will price | **Fixed** — `MAX_LINE_QUANTITY` is enforced when a line is added, set, merged and read back from the cookie; five tests cover it |
+| B10 | The checkout action derives a fresh idempotency key on every call | Medium | Two submissions of the same attempt carry the same key, and the second is refused | Not started — the key has to come from a value that is stored, and the generated project stores nothing yet |
+| B11 | The cart cookie is not signed | Medium | The cookie cannot be edited by the browser without the server noticing | Not started — the reference implementation signs the session cookie, and the cart cookie should use the same shape |
+| B12 | The shipped checkout path performs no stock check | Medium | A shopper cannot order a quantity that is not on hand | Not started — the reserve-and-rollback logic exists in `src/lib/checkout.ts` but is not on the request path |
+| B13 | The checkout and cart endpoints have no rate limit | Medium | A single client cannot create an unbounded number of orders or cart lines | Not started — a limiter exists in the scenario workspace but not in the skill |
+| B14 | An expired or inactive coupon still consumes its redemption slot | Medium | A coupon that was refused for being expired does not spend its single use | Not started — the reference storefront's in-memory coupon store re-checks only the redemption cap |
+| B15 | The reference storefront's checkout accepts an unbounded quantity and line count | Low | The quantity and the line count are capped the way the cart schema caps them | Not started |
 
 ---
 
