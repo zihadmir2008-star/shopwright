@@ -23,10 +23,10 @@ carrying pictures of websites.
 ### Breaking changes
 
 - **The skill is renamed.** The package folder, the `name` field in the frontmatter
-  and the package README title all change from `universal-premium-web-architect` to
-  **`shopwright`**. The GitHub repository is renamed to `shopwright` as the last
-  step of this change; that rename needs repository-administration permission, so
-  the owner performs it in **Settings → General → Repository → Name**.
+  and the package README title all changed from `universal-premium-web-architect` to
+  **`shopwright`**. The GitHub repository was renamed to `shopwright` as the last
+  step of this change; that rename needed repository-administration permission, so
+  the owner performed it in **Settings → General → Repository → Name**.
 - **`SKILL.md` is restructured around an E-commerce Fast Path.** The 13-step
   workflow becomes 8 ordered stages plus a stage 0 that scaffolds the project. The
   other industries remain as secondary archetypes, loaded only when the request is
@@ -193,7 +193,7 @@ The first release. Twenty references, seven templates, four worked examples and 
 dependency-free validator. Full detail in
 [`shopwright/CHANGELOG.md`](shopwright/CHANGELOG.md).
 
-[Unreleased]: https://github.com/zihadmir2008-star/universal-premium-web-architect/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/zihadmir2008-star/universal-premium-web-architect/compare/v1.1.0...v2.0.0
-[1.1.0]: https://github.com/zihadmir2008-star/universal-premium-web-architect/releases/tag/v1.1.0
-[1.0.0]: https://github.com/zihadmir2008-star/universal-premium-web-architect/releases/tag/v1.0.0
+[Unreleased]: https://github.com/zihadmir2008-star/shopwright/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/zihadmir2008-star/shopwright/compare/v1.1.0...v2.0.0
+[1.1.0]: https://github.com/zihadmir2008-star/shopwright/releases/tag/v1.1.0
+[1.0.0]: https://github.com/zihadmir2008-star/shopwright/releases/tag/v1.0.0

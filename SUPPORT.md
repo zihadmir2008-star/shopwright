@@ -4,9 +4,9 @@
 
 | I want to… | Go to |
 |---|---|
-| Report a bug | [Open an issue](https://github.com/zihadmir2008-star/universal-premium-web-architect/issues/new/choose) using the bug template |
-| Ask a question | [Open a discussion](https://github.com/zihadmir2008-star/universal-premium-web-architect/discussions) |
-| Propose a change | [Open a pull request](https://github.com/zihadmir2008-star/universal-premium-web-architect/pulls) — read [`CONTRIBUTING.md`](CONTRIBUTING.md) first |
+| Report a bug | [Open an issue](https://github.com/zihadmir2008-star/shopwright/issues/new/choose) using the bug template |
+| Ask a question | [Open a discussion](https://github.com/zihadmir2008-star/shopwright/discussions) |
+| Propose a change | [Open a pull request](https://github.com/zihadmir2008-star/shopwright/pulls) — read [`CONTRIBUTING.md`](CONTRIBUTING.md) first |
 | Report a vulnerability | **Do not open a public issue.** Read [`SECURITY.md`](SECURITY.md) |
 | Ask whether something is supported | [`docs/faq.md`](docs/faq.md) first — the answer is probably there |
 
