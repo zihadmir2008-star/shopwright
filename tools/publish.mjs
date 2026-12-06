@@ -31,7 +31,7 @@ const flag = (name, fallback) => {
 };
 
 const OWNER = flag('owner', 'zihadmir2008-star');
-const REPO = flag('repo', 'universal-premium-web-architect');
+const REPO = flag('repo', 'shopwright');
 const WAIT_SECONDS = Number(flag('wait', 600));
 const REMOTE = 'origin';
 const URL = `git@github.com:${OWNER}/${REPO}.git`;
@@ -58,7 +58,7 @@ if (!fs.existsSync(KEY)) {
   fail(
     `no publish key at ${KEY}\n` +
       'Generate one with:\n' +
-      '  ssh-keygen -t ed25519 -f "<path>/.publish-keys/publish_ed25519" -N "" -C "publish@universal-premium-web-architect"',
+      '  ssh-keygen -t ed25519 -f "<path>/.publish-keys/publish_ed25519" -N "" -C "publish@shopwright"',
   );
 }
 
