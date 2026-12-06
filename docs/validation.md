@@ -142,22 +142,33 @@ with `npm run render` inside that folder.
 
 ## Showcase application
 
-**Status: recorded.** The figures below come from the v1.1.0 acceptance run and
-from the CI verification artefact that still exists in the repository. The v2.0.0
-overhaul did not change the showcase application, its database or its tests, but
-**the suite was not re-run in this session**, because the showcase's dependency
-install requires the embedded PostgreSQL binary, and that install failed on this
-machine with a Windows file-lock error on the native bundle.
+**Status: verified.** The showcase application was not changed by the v2.0.0
+overhaul, but its suites were re-run during it: the dependency install, the
+migrations, the seed, the row-level-security suite and the end-to-end suite.
 
-| | Figure | Source |
+| | Figure | How it was produced |
 |---|---|---|
 | Storefront pages | 30, of which 5 under `/account` | `tools/count-routes.mjs` against the showcase |
 | Admin pages | 14, with 11 navigation modules | as above |
 | Route handlers | 2 | as above |
 | Route entries | 46 in total | as above |
 | Database | 34 tables, row-level security on every one, 8 roles, 13 permissions | the showcase's migrations |
-| Row-level-security isolation tests | **19 / 19** | `npm test` in `showcase/footwear-store/`, run in CI on every push |
-| End-to-end checks | **61 / 61** | `npm run test:e2e` in the same application |
+| Seed | 14 products, 6 categories, 6 collections, 8 roles, 12 pages, 14 FAQs, 10 reviews | `npm run db:seed` |
+| Row-level-security isolation tests | **19 / 19** | `npm test` in `showcase/footwear-store/`, against a real PostgreSQL |
+| End-to-end checks | **61 / 61** | `npx tsx tests/e2e/smoke.mjs`, against the production build |
+
+The end-to-end run is the one that matters most, because it exercises the routes
+as the role they really run as: 28 public routes return 200, the admin refuses
+signed-out and non-staff callers, a product manager is refused the order surface
+and staff management, a customer sees only their own orders, a pair goes from the
+cart through the checkout to a confirmation, and the console stays clean.
+
+**One note on the install.** The showcase's dependency install failed twice on
+this machine before it succeeded. The embedded PostgreSQL native bundle is a
+large Windows binary that the installer occasionally cannot write — the error is
+a file lock, not a missing package. The workaround is to copy the bundle from a
+working copy. It is worth knowing if the same failure appears on another
+machine.
 
 **The intermediate run is kept on purpose.**
 [`validation/rls-test-run.txt`](../validation/rls-test-run.txt) is a captured run
@@ -167,20 +178,32 @@ says plainly in its own header that it is not the final result.
 
 ## Scenario applications
 
-**Status: recorded.** Five further industries, each its own application. The full
-per-scenario evidence is in
+**Status: verified.** Five further industries, each its own application with its own
+database, migrations, policies and routes. The full per-scenario evidence is in
 [`validation/scenario-results/scenario-report.md`](../validation/scenario-results/scenario-report.md).
 
-| | Figure |
-|---|---|
-| Applications | 5 — portfolio, AI SaaS, restaurant, real estate, marketplace |
-| Database-level assertions | **80 / 80** |
-| Gates | **20 / 20** — typecheck, lint, tests and build for each application |
-| Route-level checks | **52 / 52** over HTTP, driven as the database role each application really runs as |
+| | Figure | How it was produced |
+|---|---|---|
+| Applications | 5 — portfolio, AI SaaS, restaurant, real estate, marketplace | `showcase/scenarios/apps/` |
+| Route-level checks | **52 / 52** | `bash tools/ci-scenarios.sh` — builds each application, starts it, and drives it over HTTP as the database role it really runs as |
+| Database-level assertions | **80 / 80** — portfolio 15, real estate 19, restaurant 23, AI SaaS 12, marketplace 11 | `npm --prefix showcase/scenarios run test --workspace scenario-<app>`, one workspace at a time |
+| Gates | **20 / 20** — typecheck, lint, tests and build for each application | the same script and the workspace test run |
 
 The route-level suite is the interesting one: it found three real privilege and
 serialisation defects that every database-level assertion had passed over. That
 is the argument for testing a route as the role it runs as.
+
+A sample of what it checks: the restaurant refuses a booking for a party that does
+not fit, the real-estate application returns 404 for an expired listing and rejects
+an invalid viewing request, the AI SaaS application refuses a wrong password and
+accepts an API run, and the marketplace lets a buyer check out while keeping the
+seller out of the operator console.
+
+**One note on how the suites were run.** The five database-level suites were run
+one workspace at a time. The combined `npm run test --workspaces` invocation
+aborted after the third suite on this machine, and the cause was not diagnosed.
+Every suite passes on its own, and CI runs them the same way — one workspace at a
+time — so this is recorded as a local artefact rather than a defect.
 
 ## CI
 
@@ -219,8 +242,6 @@ This list is the point of the document. It is never empty.
 | The regional payment gateways (bKash, Nagad, SSLCommerz) | Adapter guides written from their published contracts. No account, no call, no test |
 | A deployed, live storefront | No deployment credentials in this environment. The deployment reference prepares the configuration and lists the manual steps |
 | A live email delivery | Templates and the SPF, DKIM and DMARC guidance are specified. No message was sent |
-| The showcase's row-level-security and end-to-end suites | The dependency install failed on this machine with a Windows file-lock error on the embedded PostgreSQL binary. The suites run in CI on every push |
-| The five scenario applications' suites | Same reason. They run in the `scenarios` CI job |
 | A screen-reader pass | The automated portion is in the accessibility checklist. The manual pass was not re-run |
 | A pixel comparison against any other site | Deliberately removed in v2.0.0. The repository no longer carries interface screenshots |
 

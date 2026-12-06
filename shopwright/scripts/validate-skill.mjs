@@ -1232,8 +1232,10 @@ if (trackedFiles) {
     pass('repo:screenshots', 'No interface screenshots are committed; only generated brand and motion assets remain.');
   }
 
-  // Bengali is allowed only under docs/bn/.
-  const bengali = /[\u0980-\u09FF]/;
+  // Bengali is allowed only under docs/bn/. The taka sign (U+09F3) is excluded:
+  // it is a currency symbol, not Bengali prose, and a store that prices in BDT
+  // needs it. Bengali letters, marks and digits are all flagged.
+  const bengali = /[\u0980-\u09F2\u09F4-\u09FF]/;
   const bengaliOffenders = [];
   for (const rel of trackedFiles) {
     if (rel.startsWith('docs/bn/')) continue;
