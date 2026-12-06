@@ -12,53 +12,6 @@ for every release. This file is the project-level view.
 
 ## [Unreleased]
 
-### Fixed
-
-- **The generated admin surface ships an authentication guard.** It shipped
-  without one, so `/admin` was readable by anyone who knew the address. The
-  generated project now carries a guard that denies by default — no session, an
-  account that is not staff, and a staff member without the permission are all
-  refused — a session it trusts because the server signed it, and a registry of
-  every file under `src/app/admin` with the permission it needs. The scaffold
-  regression test fails when a back-office file is missing from the registry or
-  does not call the guard, so a new route cannot ship unguarded. A page answers
-  with a not-found response, a route handler with 401 or 403, and a server
-  action throws before its body runs. The sign-in flow that issues the session
-  is still to be built.
-- **Every row-level-security policy that permits a write states a `WITH CHECK`
-  clause.** Thirty-three of them did not, and six customer write policies were
-  never emitted at all, so a shopper could not write their own address book,
-  cart or wishlist. The generated schema now has 66 policies, all 42 of which
-  permit a write state one.
-- **An anonymous cart is bound to the session that owns it.** The rule matched
-  on a null user id, which matched every anonymous cart in the table, so one
-  browser session could read and write another shopper's basket.
-- **A cart line may not hold more than the per-line maximum.** The cart lives in
-  a cookie, and a cookie can be written by anyone who can send a request.
-- **The cart endpoint no longer derives its redirect origin from the request.**
-  It answers with a path, so a forged `Host` header cannot move the shopper to
-  another site.
-- **The seeded staff roles hold `admin.access`.** The guard reads it, so a role
-  resolved from the database would otherwise refuse every staff member.
-
-### Added
-
-- **A row-level-security gate that runs against a real PostgreSQL.** It applies
-  the generated migrations to a database of its own and asserts that every write
-  policy carries a `WITH CHECK` clause, that a forbidden write is refused, that
-  an allowed write lands, and that one browser session cannot touch another's
-  cart. It fails in four places against the pre-fix migration.
-- **A shared policy parser.** The skill validator and the scaffold regression
-  test now read a policy migration through the same code, so they cannot
-  disagree about what a policy is. The validator fails the build if any
-  committed SQL file has a write policy with no `WITH CHECK`.
-
-### Not verified
-
-A live payment, a live email, a regional gateway, a deployed storefront, a
-manual screen-reader pass, a manual penetration test, and the security gate
-against a running application.
-
 ---
 
 ## [2.0.0] — 2026-12-06
@@ -138,6 +91,15 @@ carrying pictures of websites.
   `CITATION.cff`, `docs/architecture.md`, `docs/how-it-works.md`, `docs/stacks.md`,
   `docs/security.md`, `docs/faq.md`, `docs/validation.md`, `docs/bn/README.md`,
   issue templates, a pull-request template and Dependabot configuration.
+- **A row-level-security gate that runs against a real PostgreSQL.** It applies
+  the generated migrations to a database of its own and asserts that every write
+  policy carries a `WITH CHECK` clause, that a forbidden write is refused, that
+  an allowed write lands, and that one browser session cannot touch another's
+  cart. It fails in four places against the pre-fix migration.
+- **A shared policy parser.** The skill validator and the scaffold regression
+  test now read a policy migration through the same code, so they cannot
+  disagree about what a policy is. The validator fails the build if any
+  committed SQL file has a write policy with no `WITH CHECK`.
 
 ### Changed
 
@@ -165,6 +127,41 @@ carrying pictures of websites.
 - `shopwright/references/nutrobite-reference-audit.md`.
 - The capture, compare, contact-sheet, GIF and one-off patch tooling.
 - The remaining Bengali text in the repository outside `docs/bn/`.
+
+### Fixed
+
+- **The generated admin surface ships an authentication guard.** It shipped
+  without one, so `/admin` was readable by anyone who knew the address. The
+  generated project now carries a guard that denies by default — no session, an
+  account that is not staff, and a staff member without the permission are all
+  refused — a session it trusts because the server signed it, and a registry of
+  every file under `src/app/admin` with the permission it needs. The scaffold
+  regression test fails when a back-office file is missing from the registry or
+  does not call the guard, so a new route cannot ship unguarded. A page answers
+  with a not-found response, a route handler with 401 or 403, and a server
+  action throws before its body runs. The sign-in flow that issues the session
+  is still to be built.
+- **Every row-level-security policy that permits a write states a `WITH CHECK`
+  clause.** Thirty-three of them did not, and six customer write policies were
+  never emitted at all, so a shopper could not write their own address book,
+  cart or wishlist. The generated schema now has 66 policies, all 42 of which
+  permit a write state one.
+- **An anonymous cart is bound to the session that owns it.** The rule matched
+  on a null user id, which matched every anonymous cart in the table, so one
+  browser session could read and write another shopper's basket.
+- **A cart line may not hold more than the per-line maximum.** The cart lives in
+  a cookie, and a cookie can be written by anyone who can send a request.
+- **The cart endpoint no longer derives its redirect origin from the request.**
+  It answers with a path, so a forged `Host` header cannot move the shopper to
+  another site.
+- **The seeded staff roles hold `admin.access`.** The guard reads it, so a role
+  resolved from the database would otherwise refuse every staff member.
+
+### Not verified
+
+A live payment, a live email, a regional gateway, a deployed storefront, a
+manual screen-reader pass, a manual penetration test, and the security gate
+against a running application.
 
 ---
 

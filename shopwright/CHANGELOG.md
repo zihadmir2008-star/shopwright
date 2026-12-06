@@ -1,5 +1,123 @@
 # Changelog
 
+## [2.0.0] — 2026-12-06
+
+The overhaul. The package is renamed to **`shopwright`**, the thirteen-step
+workflow becomes eight ordered stages behind a scaffold generator, and the
+"premium" claim becomes a set of checks a script or a reviewer can actually run.
+The changes below are the package's own; the repository-level record is in
+[`../CHANGELOG.md`](../CHANGELOG.md).
+
+### Breaking changes
+
+- **The package is renamed.** The directory, the `name` field in the frontmatter
+  and the package README title are all `shopwright`. The frontmatter `name` must
+  match the directory name, so the validator fails the build if they diverge.
+- **`SKILL.md` is restructured around an E-commerce Fast Path.** The 13-step
+  workflow becomes 8 ordered stages plus a stage 0 that scaffolds the project.
+  The other industries survive as secondary archetypes, loaded only when the
+  request is not e-commerce. `SKILL.md` is 248 lines against a 250-line budget,
+  down from the 500-line budget of 1.1.0.
+- **A scaffold generator and its templates replace hand-written boilerplate.**
+  `templates/scaffold/` now holds the project skeleton — 61 files including the
+  SQL migrations, the row-level-security policies, the design tokens, the admin
+  guard and the test stubs. `scripts/scaffold.mjs` writes them from a small JSON
+  brief, and `templates/brief.schema.json` validates that brief before anything
+  is written.
+
+### Added
+
+- **A scaffold generator** — `scripts/scaffold.mjs` turns a brief into a
+  project skeleton: the folder layout, the environment template, the SQL
+  migrations, the row-level-security policies, the design tokens and the test
+  stubs. Dependency-free. `templates/brief.example.json` is a worked example.
+- **Twenty module specifications** under `references/modules/`, one per module
+  of the build, each stating its scope, data model, routes, UI states, security
+  requirements, acceptance tests and a "do not" list. The validator checks that
+  each one carries all seven sections, in order.
+- **A mergeable security gate** — `references/security-quick-gate.md`. The 27
+  baseline checks plus 45 e-commerce gap checks — 72 in all — each mapped to an
+  OWASP ASVS 5.0.0 chapter, each with a severity, an implementation note, a
+  test method and the evidence to record. The validator fails if a check is
+  missing one of those, or if the ASVS mapping table omits a check.
+- **A checkable premium quality bar** — `references/premium-quality-bar.md`
+  turns "premium" into criteria a script or a reviewer can check, and marks
+  which criteria are mandatory.
+- **A stack-tier definition** — `references/stack-tiers.md`, including what the
+  label "untested stack" means in a report.
+- **A shared policy parser** — `scripts/lib/rls-policy-check.mjs`. The skill
+  validator and the scaffold regression test now read a policy migration through
+  the same code, so they cannot disagree about what a policy is. The validator
+  fails the build if any committed SQL file has a write policy with no
+  `WITH CHECK`.
+- **A scaffold regression test** — `scripts/test-scaffold.mjs` runs the generator
+  against the example brief and asserts the expected files, the feature-gated
+  inclusions and exclusions, the absence of unresolved placeholders and the shape
+  of the generated migrations and tokens.
+- **A row-level-security gate that runs against a real PostgreSQL.** It applies
+  the generated migrations to a database of its own and asserts that every write
+  policy carries a `WITH CHECK` clause, that a forbidden write is refused, that
+  an allowed write lands, and that one browser session cannot touch another's
+  cart. It fails in four places against the pre-fix migration.
+
+### Fixed
+
+- **The generated admin surface ships an authentication guard.** It shipped
+  without one, so `/admin` was readable by anyone who knew the address. The
+  generated project now carries a guard that denies by default — no session, an
+  account that is not staff, and a staff member without the permission are all
+  refused — a session it trusts because the server signed it, and a registry of
+  every file under `src/app/admin` with the permission it needs. The scaffold
+  regression test fails when a back-office file is missing from the registry or
+  does not call the guard, so a new route cannot ship unguarded. A page answers
+  with a not-found response, a route handler with 401 or 403, and a server
+  action throws before its body runs. The sign-in flow that issues the session
+  is still to be built.
+- **Every row-level-security policy that permits a write states a `WITH CHECK`
+  clause.** Thirty-three of them did not, and six customer write policies were
+  never emitted at all, so a shopper could not write their own address book,
+  cart or wishlist. The generated schema now has 66 policies, all 42 of which
+  permit a write state one.
+- **An anonymous cart is bound to the session that owns it.** The rule matched
+  on a null user id, which matched every anonymous cart in the table, so one
+  browser session could read and write another shopper's basket.
+- **A cart line may not hold more than the per-line maximum.** The cart lives in
+  a cookie, and a cookie can be written by anyone who can send a request.
+- **The cart endpoint no longer derives its redirect origin from the request.**
+  It answers with a path, so a forged `Host` header cannot move the shopper to
+  another site.
+- **The seeded staff roles hold `admin.access`.** The guard reads it, so a role
+  resolved from the database would otherwise refuse every staff member.
+
+### Changed
+
+- **The validator** now checks the new frontmatter name, the twenty module
+  sections, the security gate's completeness, the absence of committed interface
+  screenshots, the absence of Bengali outside `docs/bn/`, the absence of a
+  document that prescribes a framework version, and the `WITH CHECK` clause on
+  every committed write policy. Its `SKILL.md` line budget drops from 500 to 250.
+- **The prose no longer pins framework versions.** The documents said "Next.js 15"
+  and similar in five places. They now say "current stable" and tell the reader
+  to resolve the version with `npm view <package> version`.
+
+### Removed
+
+- **The competitor reference audit** (`nutrobite-reference-audit.md`) — a public
+  document carrying another company's assets and brand names. The measurable
+  layout rules derived from that work survive as `references/measured-layout-rules.md`,
+  with no attribution and no brand, because they are geometry rather than somebody's
+  identity.
+- The capture, compare, contact-sheet and GIF tooling, which existed only to
+  produce the interface screenshots the package no longer carries.
+
+### Not verified
+
+A live payment, a live email, a regional gateway, a deployed storefront, a
+manual screen-reader pass, a manual penetration test, and the security gate
+against a running application.
+
+---
+
 ## [1.1.0] — 2026-12-05
 
 Validated against two production builds: the premium footwear storefront (46 route entries,
