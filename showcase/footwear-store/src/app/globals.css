@@ -2,7 +2,7 @@
 
 /* ==========================================================================
    CAIRN & CO. — design tokens
-   Derived from validation/reference-audit/design-specification.md
+   Derived from the measured layout rules in shopwright/references/
    ========================================================================== */
 
 @theme inline {
@@ -113,10 +113,10 @@
    ========================================================================== */
 
 @layer components {
-  /* Container — 1190px, matching the reference's measured content width -----
+  /* Container — 1190px, the measured content width.
      The gutter stays at 1.5rem on every breakpoint: widening it at 768px
-     pushed the listing columns 8px narrower than the reference's 201px card
-     box. Measured, not guessed — see validation/visual-comparisons/. */
+     pushed the listing columns 8px narrower than the 201px card box.
+     Measured, not guessed — see shopwright/references/measured-layout-rules.md. */
   .container-page {
     width: 100%;
     max-width: 1190px;

@@ -1,12 +1,12 @@
 # Contributing
 
-Thanks for improving **universal-premium-web-architect**.
+Thanks for improving **shopwright**.
 
 ## What this project is
 
 Two things live here:
 
-1. **`universal-premium-web-architect/`** — the skill package itself. It is
+1. **`shopwright/`** — the skill package itself. It is
    self-contained, dependency-free, and must stay that way.
 2. **`showcase/footwear-store/`** — the reference implementation that proved the
    skill works. It is an *example*, not a framework.

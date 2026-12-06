@@ -393,10 +393,9 @@ to each other.
 | Shared packages | `showcase/scenarios/packages/{db-core,app-core}` |
 | Test suites | `apps/*/tests/*.test.ts` — 80 assertions |
 | Route-level suite | `tools/smoke-scenarios.mjs` — 52 HTTP checks over the five applications |
-| Screenshots (desktop 1440×900 and mobile 390×844) | `validation/scenario-results/screenshots/` — 40 images |
-| Capture report | `validation/scenario-results/capture-report.json` |
+| Screenshots (desktop 1440×900 and mobile 390×844) | Removed in v2.0.0 — the repository no longer carries interface screenshots. The route-level suite and the database assertions are the evidence that remains |
 | Per-scenario briefs | `apps/*/docs/project-brief.md` — the skill's Step 3 output for each scenario: classification, brand, design direction, journeys, page inventory, entities, backend decisions and the honest integration status |
-| Tooling | `showcase/scenarios/scripts/`, `tools/capture-scenarios.mjs`, `tools/smoke-scenarios.mjs` and `tools/ci-scenarios.sh` |
+| Tooling | `showcase/scenarios/scripts/`, `tools/smoke-scenarios.mjs` and `tools/ci-scenarios.sh` |
 
 ### Running it
 

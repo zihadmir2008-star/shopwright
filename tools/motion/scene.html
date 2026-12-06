@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopwright — motion scene</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #121010;
+    overflow: hidden;
+  }
+  #stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: 0 0;
+  }
+  #scene { display: block; }
+  .serif { font-family: Georgia, 'Times New Roman', serif; }
+  .sans  { font-family: 'Segoe UI', Verdana, Geneva, sans-serif; }
+  .mono  { font-family: Consolas, 'Courier New', monospace; }
+  text { fill: #fafaf9; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="scene" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%"   stop-color="#1c1917"/>
+        <stop offset="52%"  stop-color="#2b2622"/>
+        <stop offset="100%" stop-color="#43362a"/>
+      </linearGradient>
+
+      <linearGradient id="accentGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#b45309"/>
+      </linearGradient>
+
+      <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"   stop-color="#2f2a24"/>
+        <stop offset="100%" stop-color="#1f1b18"/>
+      </linearGradient>
+
+      <radialGradient id="glowAmber" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%"   stop-color="#f59e0b" stop-opacity="0.55"/>
+        <stop offset="55%"  stop-color="#f59e0b" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+      </radialGradient>
+
+      <radialGradient id="glowDeep" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0%"   stop-color="#b45309" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Wordmark gradient spans the whole word so the letters read as one shape. -->
+      <linearGradient id="wordAccent" gradientUnits="userSpaceOnUse" x1="700" y1="0" x2="1240" y2="0">
+        <stop offset="0%"   stop-color="#fbbf24"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+
+      <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+        <path d="M48 0 H0 V48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+      </pattern>
+
+      <clipPath id="frameClip"><rect id="frameClipRect" x="640" y="210" width="1100" height="590" rx="16"/></clipPath>
+    </defs>
+
+    <!-- Background: brand gradient + grid, both static except a slow glow drift. -->
+    <rect x="0" y="0" width="1920" height="1080" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1920" height="1080" fill="url(#grid)"/>
+    <ellipse id="glowA" cx="1430" cy="250" rx="520" ry="420" fill="url(#glowAmber)" opacity="0.30"/>
+    <ellipse id="glowB" cx="330" cy="880" rx="470" ry="380" fill="url(#glowDeep)" opacity="0.32"/>
+
+    <!-- ====================================================== SCENE 1 -->
+    <g id="s1" opacity="0">
+      <text id="s1-eyebrow" class="mono" x="960" y="286" text-anchor="middle" font-size="21"
+            letter-spacing="7" fill="#a8a29e">STORE REQUEST</text>
+
+      <g id="s1-field">
+        <rect id="s1-field-card" x="322" y="356" width="1276" height="132" rx="26"
+              fill="#1f1c19" stroke="#4a4441" stroke-width="1.5"/>
+        <rect id="s1-field-bar" x="322" y="356" width="7" height="132" rx="3.5" fill="url(#accentGrad)"/>
+        <text id="s1-chevron" class="mono" x="376" y="440" font-size="42" fill="#f59e0b">›</text>
+        <text id="s1-text" class="mono" x="424" y="440" font-size="40" fill="#fafaf9"></text>
+        <rect id="s1-caret" x="428" y="398" width="21" height="50" rx="2" fill="#fbbf24"/>
+      </g>
+
+      <g id="s1-chips"></g>
+    </g>
+
+    <!-- ====================================================== SCENE 2 -->
+    <g id="s2" opacity="0">
+      <g id="s2-nodes"></g>
+      <g id="s2-links"></g>
+    </g>
+
+    <!-- ====================================================== SCENE 3 -->
+    <g id="s3" opacity="0">
+      <g id="s3-chips"></g>
+
+      <g id="s3-frame">
+        <rect x="640" y="210" width="1100" height="590" rx="16" fill="#1d1a18" stroke="#4a4441" stroke-width="2"/>
+        <g clip-path="url(#frameClip)">
+          <rect id="s3-chrome" x="640" y="210" width="1100" height="56" fill="#221f1c"/>
+          <rect id="s3-chrome-rule" x="640" y="266" width="1100" height="1.5" fill="#3f3a35"/>
+          <circle id="s3-dot0" cx="676" cy="238" r="7" fill="#57534e"/>
+          <circle id="s3-dot1" cx="700" cy="238" r="7" fill="#57534e"/>
+          <circle id="s3-dot2" cx="724" cy="238" r="7" fill="#57534e"/>
+          <rect id="s3-tab" x="748" y="231" width="88" height="14" rx="7" fill="#443f3a"/>
+
+          <!-- hero: headline + body lines (type token) -->
+          <rect id="s3-hl1" x="700" y="318" width="430" height="34" rx="4" fill="#e7e5e4" opacity="0"/>
+          <rect id="s3-hl2" x="700" y="366" width="300" height="34" rx="4" fill="#a8a29e" opacity="0"/>
+          <rect id="s3-body1" x="700" y="428" width="540" height="11" rx="4" fill="#57534e"/>
+          <rect id="s3-body2" x="700" y="450" width="505" height="11" rx="4" fill="#57534e"/>
+          <rect id="s3-body3" x="700" y="472" width="450" height="11" rx="4" fill="#57534e"/>
+
+          <!-- hero media block -->
+          <rect id="s3-media" x="1360" y="318" width="340" height="190" rx="0"
+                fill="#242120" stroke="#4a4441" stroke-width="2"/>
+          <rect id="s3-media-rule" x="1360" y="496" width="340" height="5" fill="#f59e0b" opacity="0"/>
+
+          <!-- call to action (colour token) -->
+          <rect id="s3-cta" x="700" y="512" width="182" height="52" rx="8"
+                fill="url(#accentGrad)" opacity="0"/>
+          <text id="s3-cta-label" class="sans" x="791" y="545" text-anchor="middle"
+                font-size="21" font-weight="600" fill="#1c1917" opacity="0">ADD TO CART</text>
+
+          <!-- product grid (spacing + radius tokens) -->
+          <g id="s3-grid"></g>
+
+          <rect id="s3-foot-rule" x="700" y="762" width="1000" height="1.5" fill="#3f3a35"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- ====================================================== SCENE 4 -->
+    <g id="s4" opacity="0">
+      <path id="s4-shield-fill" d="M380 262 L562 312 V482 C562 602 488 670 380 706 C272 670 198 602 198 482 V312 Z"
+            fill="url(#shieldGrad)" opacity="0"/>
+      <path id="s4-shield" d="M380 262 L562 312 V482 C562 602 488 670 380 706 C272 670 198 602 198 482 V312 Z"
+            fill="none" stroke="#f59e0b" stroke-width="5" stroke-linejoin="round"/>
+      <g id="s4-lock" opacity="0">
+        <path id="s4-shackle" d="M356 456 V430 A24 24 0 0 1 404 430 V456"
+              fill="none" stroke="#e7e5e4" stroke-width="9" stroke-linecap="round"/>
+        <rect id="s4-lockbody" x="342" y="456" width="76" height="62" rx="10" fill="#e7e5e4"/>
+        <circle id="s4-keyhole" cx="380" cy="482" r="7" fill="#2b2622"/>
+        <rect id="s4-keyslot" x="376.5" y="484" width="7" height="18" rx="3.5" fill="#2b2622"/>
+      </g>
+
+      <text id="s4-heading" class="mono" x="790" y="252" font-size="19" letter-spacing="5" fill="#78716c">SECURITY CHECKLIST</text>
+      <g id="s4-rows"></g>
+      <text id="s4-note" class="sans" x="846" y="800" font-size="22" fill="#a8a29e" opacity="0">No deployment credentials here. Reported, not hidden.</text>
+    </g>
+
+    <!-- ====================================================== SCENE 5 -->
+    <g id="s5" opacity="0">
+      <text id="s5-label-t" class="mono" x="140" y="188" font-size="19" letter-spacing="5" fill="#78716c">TABLES</text>
+      <text id="s5-label-r" class="mono" x="1420" y="188" font-size="19" letter-spacing="5" fill="#78716c">ROLES</text>
+      <g id="s5-tables"></g>
+      <g id="s5-roles"></g>
+      <g id="s5-links"></g>
+      <g id="s5-legend" opacity="0">
+        <line x1="768" y1="852" x2="824" y2="852" stroke="#78716c" stroke-width="2.5"/>
+        <text class="sans" x="840" y="859" font-size="21" fill="#a8a29e">read</text>
+        <line x1="960" y1="852" x2="1016" y2="852" stroke="#f59e0b" stroke-width="4.5"/>
+        <text class="sans" x="1032" y="859" font-size="21" fill="#a8a29e">read + write</text>
+      </g>
+    </g>
+
+    <!-- ====================================================== SCENE 6 -->
+    <g id="s6" opacity="0">
+      <ellipse id="s6-glow" cx="960" cy="470" rx="520" ry="330" fill="url(#glowAmber)" opacity="0"/>
+      <g id="s6-mark" opacity="0">
+        <rect x="890" y="288" width="140" height="120" rx="22" fill="none" stroke="#fafaf9" stroke-width="7"/>
+        <rect x="890" y="288" width="140" height="24" rx="12" fill="#fafaf9"/>
+        <rect x="890" y="300" width="140" height="12" fill="#fafaf9"/>
+        <rect x="906" y="332" width="36" height="34" rx="6" fill="url(#accentGrad)"/>
+        <rect x="952" y="332" width="36" height="34" rx="6" fill="#78716c"/>
+        <rect x="906" y="374" width="36" height="22" rx="6" fill="#57534e"/>
+        <rect x="890" y="430" width="140" height="7" rx="3.5" fill="#f59e0b"/>
+        <circle cx="1046" cy="433.5" r="11" fill="#f59e0b"/>
+      </g>
+      <g id="s6-word"></g>
+      <rect id="s6-rule" x="700" y="612" width="520" height="3" rx="1.5" fill="url(#accentGrad)" opacity="0"/>
+      <text id="s6-tagline" class="sans" x="960" y="690" text-anchor="middle" font-size="36" fill="#d6d3d1" opacity="0">
+        <tspan>One sentence. </tspan><tspan>A complete store. </tspan><tspan fill="#fbbf24">An honest report.</tspan>
+      </text>
+    </g>
+
+    <!-- Scene labels + captions are generated from the timeline so they cannot drift. -->
+    <g id="labels"></g>
+    <g id="captions"></g>
+
+    <!-- Global fade to / from ink. -->
+    <rect id="blackout" x="0" y="0" width="1920" height="1080" fill="#121010"/>
+
+    <!-- Off-screen text used only for measuring advances. -->
+    <text id="measure" class="mono" x="-9999" y="-9999" font-size="40" opacity="0">measure</text>
+  </svg>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const E = window.__EASE;
+  const SCENES = window.__SCENES;
+
+  const stage = document.getElementById('stage');
+  const svg = document.getElementById('scene');
+
+  if (!E || !SCENES) {
+    document.getElementById('scene').innerHTML =
+      '<text x="960" y="540" text-anchor="middle" font-size="28" fill="#a8a29e">' +
+      'Shopwright motion — open through tools/motion (npm run render)</text>';
+    window.__ready = true;
+    return;
+  }
+
+  const NS = 'http://www.w3.org/2000/svg';
+  const $ = (id) => document.getElementById(id);
+
+  const clamp = E.clamp;
+  const lerp = E.lerp;
+
+  // -------------------------------------------------------------- helpers
+  const mk = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    if (attrs) for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  const attr = (node, attrs) => {
+    for (const k in attrs) node.setAttribute(k, attrs[k]);
+  };
+  /** Scale + translate around a pivot point. */
+  const about = (node, cx, cy, s, dx, dy) => {
+    node.setAttribute(
+      'transform',
+      `translate(0 ${dy || 0}) translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`
+    );
+  };
+  const S = {};
+  for (const sc of SCENES) S[sc.id] = sc;
+
+  // --------------------------------------------------------- brand tokens
+  const INK = '#121010';
+  const PAPER = '#fafaf9';
+  const MUTED = '#a8a29e';
+  const DIM = '#78716c';
+  const LINE = '#4a4441';
+  const ACCENT = '#f59e0b';
+  const ACCENT_LIGHT = '#fbbf24';
+
+  // ---------------------------------------------------------- scene 1 data
+  const SENTENCE = 'Build a premium store for hand-made leather bags';
+  const INFERRED = [
+    { label: 'INDUSTRY', value: 'leather goods' },
+    { label: 'PRICE TIER', value: 'premium' },
+    { label: 'PRIMARY ACTION', value: 'add to cart' },
+  ];
+
+  // ---------------------------------------------------------- scene 2 data
+  const MODULES = [
+    'discovery', 'brand', 'IA', 'catalogue', 'cart', 'checkout',
+    'payments', 'inventory', 'accounts', 'admin', 'content', 'SEO',
+    'performance', 'accessibility', 'i18n', 'analytics', 'email', 'legal',
+    'deploy', 'QA',
+  ];
+  const NODE_W = 330;
+  const NODE_H = 68;
+  const GRID_X = 140;
+  const GRID_Y = 200;
+  const CELL_W = 410;
+  const CELL_H = 120;
+
+  // ---------------------------------------------------------- scene 3 data
+  const TOKENS = [
+    { key: 'colour', label: 'COLOUR', value: 'amber 600' },
+    { key: 'type', label: 'TYPE', value: 'display serif' },
+    { key: 'spacing', label: 'SPACING', value: '4px base' },
+    { key: 'radius', label: 'RADIUS', value: '8 · 16 · 24' },
+  ];
+  const CHIP_X = 140;
+  const CHIP_W = 300;
+  const CHIP_H = 84;
+  const CHIP_Y = [300, 400, 500, 600];
+  const GRID_BLOCKS = 4;
+  const GRID_ROW_Y = 600;
+  const GRID_ROW_H = 140;
+  const GRID_ROW_W = 180;
+  const GRID_PACKED = [700, 900, 1100, 1300];
+  const GRID_SPREAD = [700, 970, 1240, 1510];
+  // where each token flies to inside the wireframe
+  const BLOOM_TARGET = [
+    { x: 791, y: 538 },   // colour  -> the call to action
+    { x: 915, y: 335 },   // type    -> the headline
+    { x: 1020, y: 670 },  // spacing -> the product grid
+    { x: 790, y: 670 },   // radius  -> the first product block
+  ];
+
+  // ---------------------------------------------------------- scene 4 data
+  const CHECKS = [
+    { label: 'Row-level security on every table', state: 'verified' },
+    { label: 'Server-side permission checks', state: 'verified' },
+    { label: 'Input validated at the boundary', state: 'verified' },
+    { label: 'Payment webhooks signed and idempotent', state: 'verified' },
+    { label: 'Live payment provider keys', state: 'unverified' },
+    { label: 'Production deployment', state: 'unverified' },
+  ];
+  const ROW_X = 790;
+  const ROW_Y0 = 300;
+  const ROW_DY = 76;
+
+  // ---------------------------------------------------------- scene 5 data
+  const TABLES = [
+    { name: 'products', cols: 'id · title · price' },
+    { name: 'orders', cols: 'id · total · status' },
+    { name: 'customers', cols: 'id · email' },
+    { name: 'staff', cols: 'id · role' },
+    { name: 'audit_log', cols: 'id · actor · at' },
+  ];
+  const ROLES = [
+    { name: 'customer' },
+    { name: 'support' },
+    { name: 'product manager' },
+    { name: 'order manager' },
+    { name: 'owner' },
+  ];
+  // [table index, role index, 'read' | 'write']
+  const PERMISSIONS = [
+    [0, 0, 'read'],  [1, 0, 'read'],  [1, 1, 'read'], [2, 1, 'read'],
+    [0, 2, 'write'], [0, 3, 'read'],  [1, 3, 'write'], [0, 4, 'write'],
+    [1, 4, 'write'], [2, 4, 'read'],  [3, 4, 'write'], [4, 4, 'write'],
+    [0, 1, 'read'],
+  ];
+  const TBL_X = 140;
+  const TBL_W = 380;
+  const TBL_H = 110;
+  const TBL_Y0 = 210;
+  const TBL_DY = 118;
+  const ROLE_X = 1420;
+  const ROLE_W = 340;
+  const ROLE_H = 64;
+  const ROLE_Y0 = 210;
+  const ROLE_DY = 118;
+
+  // ------------------------------------------------------------- measuring
+  const measure = $('measure');
+  const measureMono = (str) => {
+    measure.setAttribute('class', 'mono');
+    measure.setAttribute('font-size', '40');
+    measure.textContent = str;
+    return measure.getComputedTextLength();
+  };
+  const measureSerif = (str) => {
+    measure.setAttribute('class', 'serif');
+    measure.setAttribute('font-size', '128');
+    measure.textContent = str;
+    return measure.getComputedTextLength();
+  };
+
+  // ================================================================ build
+  const nodeEls = [];
+  const linkEls = [];
+  const inferEls = [];
+  const tokenEls = [];
+  const gridEls = [];
+  const rowEls = [];
+  const tableEls = [];
+  const roleEls = [];
+  const permEls = [];
+  const letterEls = [];
+  let charW = 24;
+  let shieldLen = 0;
+  let shackleLen = 0;
+  let tickLens = [];
+  let linkLens = [];
+
+  function buildScene1() {
+    const host = $('s1-chips');
+    const totalW = INFERRED.length * 320 + (INFERRED.length - 1) * 20;
+    const x0 = 960 - totalW / 2;
+    INFERRED.forEach((c, i) => {
+      const g = mk('g', { id: `s1-chip-${i}`, opacity: '0' }, host);
+      mk('rect', { x: x0 + i * 340, y: 576, width: 320, height: 76, rx: 12,
+                   fill: '#221f1c', stroke: LINE, 'stroke-width': '1.5' }, g);
+      mk('text', { x: x0 + i * 340 + 22, y: 606, class: 'mono', 'font-size': '15',
+                   'letter-spacing': '3', fill: DIM }, g).textContent = c.label;
+      mk('text', { x: x0 + i * 340 + 22, y: 636, class: 'sans', 'font-size': '24',
+                   fill: PAPER }, g).textContent = c.value;
+      inferEls.push(g);
+    });
+  }
+
+  function buildScene2() {
+    const nodes = $('s2-nodes');
+    const links = $('s2-links');
+    const pos = [];
+    MODULES.forEach((_, i) => {
+      const row = Math.floor(i / 4);
+      const colInRow = i % 4;
+      const col = row % 2 === 0 ? colInRow : 3 - colInRow;
+      pos.push({
+        cx: GRID_X + col * CELL_W + NODE_W / 2,
+        cy: GRID_Y + row * CELL_H + NODE_H / 2,
+        x: GRID_X + col * CELL_W + (CELL_W - NODE_W) / 2,
+        y: GRID_Y + row * CELL_H + (CELL_H - NODE_H) / 2,
+        row,
+        col,
+      });
+    });
+
+    pos.forEach((p, i) => {
+      const g = mk('g', { id: `s2-n${i}`, opacity: '0' }, nodes);
+      mk('ellipse', { cx: p.cx, cy: p.cy, rx: 210, ry: 66, fill: 'url(#glowAmber)', opacity: '0' }, g);
+      mk('rect', { x: p.x, y: p.y, width: NODE_W, height: NODE_H, rx: 12,
+                   fill: '#211e1b', stroke: LINE, 'stroke-width': '1.5' }, g);
+      mk('text', { x: p.x + 24, y: p.cy + 9, class: 'mono', 'font-size': '19',
+                   fill: DIM }, g).textContent = String(i + 1).padStart(2, '0');
+      mk('text', { x: p.x + 66, y: p.cy + 9, class: 'sans', 'font-size': '25',
+                   fill: PAPER }, g).textContent = MODULES[i];
+      nodeEls.push({
+        g,
+        glow: g.childNodes[0],
+        card: g.childNodes[1],
+        idx: g.childNodes[2],
+        label: g.childNodes[3],
+        ...p,
+      });
+    });
+
+    for (let i = 0; i < MODULES.length - 1; i++) {
+      const a = pos[i];
+      const b = pos[i + 1];
+      let d;
+      if (a.row === b.row) {
+        const x1 = a.col < b.col ? a.x + NODE_W : a.x;
+        const x2 = a.col < b.col ? b.x : b.x + NODE_W;
+        const y = a.cy;
+        const mid = (x1 + x2) / 2;
+        d = `M${x1} ${y} C${mid} ${y - 26}, ${mid} ${y + 26}, ${x2} ${y}`;
+      } else {
+        const x = a.cx;
+        const y1 = a.row < b.row ? a.y + NODE_H : a.y;
+        const y2 = a.row < b.row ? b.y : b.y + NODE_H;
+        const mid = (y1 + y2) / 2;
+        d = `M${x} ${y1} C${x + 34} ${mid}, ${x - 34} ${mid}, ${x} ${y2}`;
+      }
+      const path = mk('path', { d, fill: 'none', stroke: ACCENT, 'stroke-width': '2.5',
+                                'stroke-linecap': 'round', opacity: '0' }, links);
+      const dot = mk('circle', { r: '5.5', fill: ACCENT_LIGHT, opacity: '0' }, links);
+      linkEls.push({ path, dot, len: 0 });
+    }
+
+    mk('text', { id: 's2-meta', x: 1824, y: 134, 'text-anchor': 'end', class: 'mono',
+                 'font-size': '20', 'letter-spacing': '4', fill: DIM, opacity: '0' },
+       nodes).textContent = '13 STEPS · 20 MODULES';
+  }
+
+  function buildScene3() {
+    const host = $('s3-chips');
+    TOKENS.forEach((tok, i) => {
+      const g = mk('g', { id: `s3-chip-${i}`, opacity: '0' }, host);
+      mk('rect', { x: CHIP_X, y: CHIP_Y[i], width: CHIP_W, height: CHIP_H, rx: 12,
+                   fill: '#221f1c', stroke: LINE, 'stroke-width': '1.5' }, g);
+      const sx = CHIP_X + 20;
+      const sy = CHIP_Y[i] + 20;
+      if (tok.key === 'colour') {
+        mk('rect', { x: sx, y: sy, width: 44, height: 44, rx: 8, fill: 'url(#accentGrad)' }, g);
+      } else if (tok.key === 'type') {
+        mk('text', { x: sx + 4, y: sy + 34, class: 'serif', 'font-size': '30', fill: PAPER }, g)
+          .textContent = 'Aa';
+      } else if (tok.key === 'spacing') {
+        for (let k = 0; k < 4; k++) {
+          mk('rect', { x: sx + k * 12, y: sy + 4 + k * 2, width: 6, height: 36 - k * 4,
+                       rx: 2, fill: ACCENT }, g);
+        }
+      } else {
+        mk('rect', { x: sx, y: sy, width: 44, height: 44, rx: 16, fill: 'none',
+                     stroke: ACCENT, 'stroke-width': '2.5' }, g);
+      }
+      mk('text', { x: CHIP_X + 82, y: CHIP_Y[i] + 34, class: 'mono', 'font-size': '15',
+                   'letter-spacing': '3', fill: DIM }, g).textContent = tok.label;
+      mk('text', { x: CHIP_X + 82, y: CHIP_Y[i] + 62, class: 'sans', 'font-size': '23',
+                   fill: PAPER }, g).textContent = tok.value;
+      tokenEls.push(g);
+    });
+
+    const grid = $('s3-grid');
+    for (let i = 0; i < GRID_BLOCKS; i++) {
+      const g = mk('g', {}, grid);
+      const rect = mk('rect', { x: GRID_PACKED[i], y: GRID_ROW_Y, width: GRID_ROW_W, height: GRID_ROW_H,
+                                rx: 0, fill: '#242120', stroke: LINE, 'stroke-width': '2' }, g);
+      mk('rect', { x: GRID_PACKED[i] + 18, y: GRID_ROW_Y + 96, width: 104, height: 10, rx: 4,
+                   fill: '#57534e' }, g);
+      mk('rect', { x: GRID_PACKED[i] + 18, y: GRID_ROW_Y + 114, width: 46, height: 10, rx: 4,
+                   fill: ACCENT, opacity: '0.85' }, g);
+      gridEls.push({ g, rect, i });
+    }
+  }
+
+  function buildScene4() {
+    const host = $('s4-rows');
+    CHECKS.forEach((c, i) => {
+      const y = ROW_Y0 + i * ROW_DY;
+      const g = mk('g', { id: `s4-row-${i}`, opacity: '0' }, host);
+      mk('rect', { x: ROW_X, y: y - 17, width: 34, height: 34, rx: 8,
+                   fill: '#221f1c', stroke: LINE, 'stroke-width': '1.5' }, g);
+      const tick = mk('path', { d: `M${ROW_X + 9} ${y} L${ROW_X + 15} ${y + 8} L${ROW_X + 26} ${y - 9}`,
+                                fill: 'none', stroke: ACCENT_LIGHT, 'stroke-width': '3.6',
+                                'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      mk('text', { x: ROW_X + 56, y: y + 8, class: 'sans', 'font-size': '25', fill: PAPER }, g)
+        .textContent = c.label;
+
+      const chipX = 1560;
+      const chip = mk('rect', { x: chipX, y: y - 22, width: 220, height: 44, rx: 22,
+                                fill: '#221f1c', stroke: LINE, 'stroke-width': '1.5', opacity: '0' }, g);
+      const marker = mk('circle', { cx: chipX + 30, cy: y, r: 7, fill: 'none',
+                                    stroke: MUTED, 'stroke-width': '2.4', opacity: '0' }, g);
+      const chipText = mk('text', { x: chipX + 125, y: y + 7, 'text-anchor': 'middle',
+                                    class: 'sans', 'font-size': '20', fill: MUTED, opacity: '0' }, g);
+      chipText.textContent = c.state === 'verified' ? 'verified' : 'not verified';
+      rowEls.push({ g, tick, chip, marker, chipText, y, verified: c.state === 'verified' });
+    });
+  }
+
+  function buildScene5() {
+    const tb = $('s5-tables');
+    const rl = $('s5-roles');
+    const lk = $('s5-links');
+
+    TABLES.forEach((t, i) => {
+      const y = TBL_Y0 + i * TBL_DY;
+      const g = mk('g', { id: `s5-t${i}`, opacity: '0' }, tb);
+      mk('rect', { x: TBL_X, y, width: TBL_W, height: TBL_H, rx: 12,
+                   fill: '#221f1c', stroke: LINE, 'stroke-width': '1.5' }, g);
+      for (let k = 0; k < 3; k++) {
+        mk('rect', { x: TBL_X + 22, y: y + 26 + k * 13, width: 26, height: 6, rx: 3,
+                     fill: k === 0 ? ACCENT : '#57534e' }, g);
+      }
+      mk('text', { x: TBL_X + 64, y: y + 40, class: 'mono', 'font-size': '24', fill: PAPER }, g)
+        .textContent = t.name;
+      mk('text', { x: TBL_X + 64, y: y + 72, class: 'mono', 'font-size': '18', fill: DIM }, g)
+        .textContent = t.cols;
+      tableEls.push({ g, y });
+    });
+
+    ROLES.forEach((r, i) => {
+      const y = ROLE_Y0 + i * ROLE_DY;
+      const g = mk('g', { id: `s5-r${i}`, opacity: '0' }, rl);
+      mk('rect', { x: ROLE_X, y, width: ROLE_W, height: ROLE_H, rx: 12,
+                   fill: '#262320', stroke: LINE, 'stroke-width': '1.5' }, g);
+      mk('circle', { cx: ROLE_X + 34, cy: y + ROLE_H / 2, r: 10,
+                     fill: i === ROLES.length - 1 ? ACCENT : '#57534e' }, g);
+      mk('text', { x: ROLE_X + 62, y: y + 40, class: 'sans', 'font-size': '24', fill: PAPER }, g)
+        .textContent = r.name;
+      roleEls.push({ g, y });
+    });
+
+    // Source slots: each link leaves the table at its own row so lines never stack.
+    const used = {};
+    PERMISSIONS.forEach(([ti, ri, kind], i) => {
+      const k = used[ti] = (used[ti] || 0) + 1;
+      const ty = TBL_Y0 + ti * TBL_DY + 24 + (k - 1) * 17;
+      const ry = ROLE_Y0 + ri * ROLE_DY + ROLE_H / 2;
+      const x1 = TBL_X + TBL_W;
+      const x2 = ROLE_X;
+      const c1 = x1 + 260;
+      const c2 = x2 - 260;
+      const d = `M${x1} ${ty} C${c1} ${ty}, ${c2} ${ry}, ${x2} ${ry}`;
+      const color = kind === 'write' ? ACCENT : DIM;
+      const w = kind === 'write' ? 4 : 2.2;
+      const path = mk('path', { d, fill: 'none', stroke: color, 'stroke-width': w,
+                                'stroke-linecap': 'round', opacity: '0' }, lk);
+      const arrow = mk('polygon', { points: '0,0 -14,-6 -14,6', fill: color,
+                                   transform: `translate(${x2} ${ry})`, opacity: '0' }, lk);
+      const dot = mk('circle', { r: '5', fill: kind === 'write' ? ACCENT_LIGHT : '#d6d3d1',
+                                 opacity: '0' }, lk);
+      permEls.push({ path, arrow, dot, len: 0, ti, ri, kind });
+    });
+  }
+
+  function buildScene6() {
+    const host = $('s6-word');
+    const word = 'Shopwright';
+    const widths = [];
+    let total = 0;
+    for (const ch of word) {
+      const w = measureSerif(ch);
+      widths.push(w);
+      total += w;
+    }
+    let x = 960 - total / 2;
+    for (let i = 0; i < word.length; i++) {
+      const t = mk('text', { x, y: 560, class: 'serif', 'font-size': '128',
+                             fill: i < 4 ? PAPER : 'url(#wordAccent)', opacity: '0' }, host);
+      t.textContent = word[i];
+      letterEls.push({ t, x });
+      x += widths[i];
+    }
+  }
+
+  function buildLabels() {
+    const host = $('labels');
+    SCENES.forEach((sc) => {
+      if (!sc.label) return;
+      const g = mk('g', { id: `label-${sc.id}`, opacity: '0' }, host);
+      mk('text', { x: 96, y: 134, class: 'mono', 'font-size': '20',
+                   'letter-spacing': '5', fill: DIM }, g).textContent = sc.label;
+    });
+
+    const caps = $('captions');
+    SCENES.forEach((sc) => {
+      if (!sc.caption) return;
+      const g = mk('g', { id: `caption-${sc.id}`, opacity: '0' }, caps);
+      mk('rect', { x: 936, y: 898, width: 48, height: 3, rx: 1.5, fill: ACCENT }, g);
+      mk('text', { x: 960, y: 950, 'text-anchor': 'middle', class: 'sans',
+                   'font-size': '29', fill: '#e7e5e4' }, g).textContent = sc.caption;
+    });
+  }
+
+  // =============================================================== render
+  const sceneAlpha = (sc, t) => {
+    const rise = clamp((t - (sc.start - 0.25)) / 0.5);
+    const fall = clamp((sc.end + 0.25 - t) / 0.5);
+    return Math.min(rise, fall);
+  };
+
+  const setSceneAlpha = (id, t) => {
+    const sc = S[id];
+    const g = $('s' + sc.index);
+    g.setAttribute('opacity', sceneAlpha(sc, t).toFixed(4));
+    const lab = $('label-' + id);
+    if (lab) lab.setAttribute('opacity', sceneAlpha(sc, t).toFixed(4));
+    const cap = $('caption-' + id);
+    if (cap) cap.setAttribute('opacity', sceneAlpha(sc, t).toFixed(4));
+  };
+
+  function updateBrief(t) {
+    const sc = S.brief;
+    const lt = t - sc.start;
+    setSceneAlpha('brief', t);
+    const B = sc.beats;
+
+    const eb = E.at(lt, 0.35, 0.45);
+    attr($('s1-eyebrow'), { opacity: eb.toFixed(4), transform: `translate(0 ${((1 - E.easeOutCubic(eb)) * 10).toFixed(2)})` });
+
+    const fp = E.at(lt, B.field, 0.5);
+    const fs = 0.965 + 0.035 * E.easeOutBack(fp);
+    attr($('s1-field'), {
+      opacity: fp.toFixed(4),
+      transform: `translate(960 422) scale(${fs.toFixed(4)}) translate(-960 -422) translate(0 ${((1 - E.easeOutCubic(fp)) * 18).toFixed(2)})`,
+    });
+
+    const chars = Math.max(0, Math.min(SENTENCE.length, Math.floor((lt - B.typing) / B.typeRate)));
+    $('s1-text').textContent = SENTENCE.slice(0, chars);
+    const caret = $('s1-caret');
+    attr(caret, {
+      x: (424 + charW * chars - 1).toFixed(2),
+      opacity: (0.4 + 0.6 * (0.5 + 0.5 * Math.cos((2 * Math.PI * (lt - B.typing)) / 0.9))).toFixed(3),
+    });
+
+    inferEls.forEach((g, i) => {
+      const p = E.stagger(lt, B.chips, 0.18, 0.5, i);
+      const e = E.easeOutBack(p);
+      attr(g, {
+        opacity: p.toFixed(4),
+        transform: `translate(0 ${((1 - e) * 16).toFixed(2)})`,
+      });
+    });
+  }
+
+  function updatePipeline(t) {
+    const sc = S.pipeline;
+    const lt = t - sc.start;
+    setSceneAlpha('pipeline', t);
+    const B = sc.beats;
+
+    nodeEls.forEach((n, i) => {
+      const p = E.stagger(lt, B.first, B.stagger, B.nodeDur, i);
+      const e = E.easeOutBack(p);
+      const lit = clamp((p - 0.55) / 0.45);
+      const s = 0.9 + 0.1 * e;
+      about(n.g, n.cx, n.cy, s, 0, (1 - E.easeOutCubic(p)) * 12);
+      n.g.setAttribute('opacity', p.toFixed(4));
+      n.glow.setAttribute('opacity', (lit * 0.55).toFixed(4));
+      n.card.setAttribute('stroke', lit > 0.5 ? ACCENT : LINE);
+      n.card.setAttribute('fill', lit > 0.5 ? '#2b2620' : '#211e1b');
+      n.idx.setAttribute('fill', lit > 0.5 ? ACCENT : DIM);
+      n.label.setAttribute('fill', lit > 0.5 ? PAPER : '#d6d3d1');
+    });
+
+    linkEls.forEach((l, i) => {
+      const start = B.first + i * B.stagger + B.linkDelay;
+      const p = E.at(lt, start, B.linkDur);
+      const e = E.easeInOutCubic(p);
+      l.path.setAttribute('opacity', (p * 0.9).toFixed(4));
+      l.path.setAttribute('stroke-dasharray', l.len.toFixed(2));
+      l.path.setAttribute('stroke-dashoffset', (l.len * (1 - e)).toFixed(2));
+      if (p > 0 && p < 1) {
+        const pt = l.path.getPointAtLength(l.len * e);
+        attr(l.dot, { cx: pt.x.toFixed(2), cy: pt.y.toFixed(2), opacity: '1' });
+      } else {
+        l.dot.setAttribute('opacity', '0');
+      }
+    });
+
+    const meta = $('s2-meta');
+    if (meta) {
+      const p = E.at(lt, B.meta, 0.5);
+      meta.setAttribute('opacity', p.toFixed(4));
+    }
+  }
+
+  function updateTokens(t) {
+    const sc = S.tokens;
+    const lt = t - sc.start;
+    setSceneAlpha('tokens', t);
+    const B = sc.beats;
+
+    const fp = E.at(lt, B.frame, 0.5);
+    attr($('s3-frame'), {
+      opacity: fp.toFixed(4),
+      transform: `translate(1190 505) scale(${(0.97 + 0.03 * E.easeOutCubic(fp)).toFixed(4)}) translate(-1190 -505)`,
+    });
+
+    tokenEls.forEach((g, i) => {
+      const intro = E.stagger(lt, B.chips, B.chipStagger, B.chipDur, i);
+      const bloom = E.at(lt, B.blooms[i], B.bloomDur);
+      const fly = E.easeInOutCubic(bloom);
+      const from = { x: CHIP_X + CHIP_W / 2, y: CHIP_Y[i] + CHIP_H / 2 };
+      const to = BLOOM_TARGET[i];
+      const dx = (to.x - from.x) * fly;
+      const dy = (to.y - from.y) * fly;
+      attr(g, {
+        opacity: (intro * (1 - bloom)).toFixed(4),
+        transform: `translate(${dx.toFixed(2)} ${dy.toFixed(2)}) scale(${(1 - 0.08 * fly).toFixed(4)})`,
+      });
+    });
+
+    const colour = E.easeOutCubic(E.at(lt, B.blooms[0], B.bloomDur));
+    attr($('s3-cta'), { opacity: colour.toFixed(4) });
+    attr($('s3-cta-label'), { opacity: colour.toFixed(4) });
+    attr($('s3-media-rule'), { opacity: colour.toFixed(4) });
+
+    const type = E.easeOutCubic(E.at(lt, B.blooms[1], B.bloomDur));
+    attr($('s3-hl1'), { opacity: type.toFixed(4), width: (430 * type).toFixed(2) });
+    attr($('s3-hl2'), { opacity: (type * 0.9).toFixed(4), width: (300 * type).toFixed(2) });
+    attr($('s3-body1'), { opacity: (0.25 + 0.75 * type).toFixed(4) });
+    attr($('s3-body2'), { opacity: (0.25 + 0.75 * type).toFixed(4) });
+    attr($('s3-body3'), { opacity: (0.25 + 0.75 * type).toFixed(4) });
+
+    const spacing = E.easeOutCubic(E.at(lt, B.blooms[2], B.bloomDur));
+    gridEls.forEach((b) => {
+      const x = lerp(GRID_PACKED[b.i], GRID_SPREAD[b.i], spacing);
+      b.rect.setAttribute('x', x.toFixed(2));
+      const line = b.g.childNodes[1];
+      const price = b.g.childNodes[2];
+      line.setAttribute('x', (x + 18).toFixed(2));
+      price.setAttribute('x', (x + 18).toFixed(2));
+    });
+
+    const radius = E.easeOutCubic(E.at(lt, B.blooms[3], B.bloomDur));
+    gridEls.forEach((b) => b.rect.setAttribute('rx', (16 * radius).toFixed(2)));
+    attr($('s3-media'), { rx: (12 * radius).toFixed(2) });
+    attr($('s3-cta'), { rx: (8 + 16 * radius).toFixed(2) });
+  }
+
+  function updateSecurity(t) {
+    const sc = S.security;
+    const lt = t - sc.start;
+    setSceneAlpha('security', t);
+    const B = sc.beats;
+
+    const sp = E.at(lt, B.shield, B.shieldDur);
+    attr($('s4-shield'), {
+      'stroke-dasharray': shieldLen.toFixed(2),
+      'stroke-dashoffset': (shieldLen * (1 - E.easeInOutCubic(sp))).toFixed(2),
+    });
+    attr($('s4-shield-fill'), { opacity: (clamp((sp - 0.5) / 0.5) * 0.9).toFixed(4) });
+
+    const lp = E.at(lt, B.lock, 0.55);
+    attr($('s4-lock'), { opacity: lp.toFixed(4) });
+    attr($('s4-shackle'), {
+      'stroke-dasharray': shackleLen.toFixed(2),
+      'stroke-dashoffset': (shackleLen * (1 - E.easeOutCubic(lp))).toFixed(2),
+    });
+    attr($('s4-lockbody'), { opacity: clamp((lp - 0.5) / 0.5).toFixed(4) });
+    attr($('s4-keyhole'), { opacity: clamp((lp - 0.5) / 0.5).toFixed(4) });
+    attr($('s4-keyslot'), { opacity: clamp((lp - 0.5) / 0.5).toFixed(4) });
+
+    const focus = E.at(lt, B.focus, B.focusDur);
+
+    rowEls.forEach((r, i) => {
+      const start = B.rows + i * B.rowStagger;
+      const p = E.at(lt, start, B.rowDur);
+      const resolve = E.at(lt, start + B.rowDur * 0.55, 0.3);
+      const last = i === rowEls.length - 1;
+      const dim = last ? 1 : 1 - 0.62 * focus;
+
+      r.g.setAttribute('opacity', (p * dim).toFixed(4));
+      const s = last ? 1 + 0.04 * focus : 1;
+      about(r.g, ROW_X + 300, r.y, s, 0, 0);
+
+      r.tick.setAttribute('stroke-dasharray', tickLens[i].toFixed(2));
+      r.tick.setAttribute('stroke-dashoffset',
+        (tickLens[i] * (1 - E.easeOutCubic(clamp(p * 1.7)))).toFixed(2));
+
+      r.chip.setAttribute('opacity', resolve.toFixed(4));
+      r.chip.setAttribute('fill', r.verified ? 'url(#accentGrad)' : '#221f1c');
+      r.chip.setAttribute('stroke', r.verified ? 'none' : MUTED);
+      r.chip.setAttribute('stroke-dasharray', r.verified ? 'none' : '6 5');
+      r.chipText.setAttribute('opacity', resolve.toFixed(4));
+      r.chipText.setAttribute('fill', r.verified ? '#1c1917' : '#d6d3d1');
+      r.marker.setAttribute('opacity', r.verified ? '0' : resolve.toFixed(4));
+    });
+
+    const np = E.at(lt, B.focus + 0.3, 0.5);
+    attr($('s4-note'), { opacity: np.toFixed(4) });
+  }
+
+  function updateData(t) {
+    const sc = S.data;
+    const lt = t - sc.start;
+    setSceneAlpha('data', t);
+    const B = sc.beats;
+
+    tableEls.forEach((tb, i) => {
+      const p = E.stagger(lt, B.tables, B.tableStagger, B.tableDur, i);
+      const e = E.easeOutBack(p);
+      tb.g.setAttribute('opacity', p.toFixed(4));
+      about(tb.g, TBL_X + TBL_W / 2, tb.y + TBL_H / 2, 0.92 + 0.08 * e, 0,
+           (1 - E.easeOutCubic(p)) * 12);
+    });
+
+    roleEls.forEach((rl, i) => {
+      const p = E.stagger(lt, B.roles, B.roleStagger, B.roleDur, i);
+      const e = E.easeOutBack(p);
+      rl.g.setAttribute('opacity', p.toFixed(4));
+      about(rl.g, ROLE_X + ROLE_W / 2, rl.y + ROLE_H / 2, 0.92 + 0.08 * e, 0,
+           (1 - E.easeOutCubic(p)) * 12);
+    });
+
+    permEls.forEach((pm, i) => {
+      const start = B.links + i * B.linkStagger;
+      const p = E.at(lt, start, B.linkDur);
+      const e = E.easeInOutCubic(p);
+      pm.path.setAttribute('opacity', (p * 0.85).toFixed(4));
+      pm.path.setAttribute('stroke-dasharray', pm.len.toFixed(2));
+      pm.path.setAttribute('stroke-dashoffset', (pm.len * (1 - e)).toFixed(2));
+      pm.arrow.setAttribute('opacity', (clamp((p - 0.8) / 0.2) * 0.95).toFixed(4));
+      if (p > 0 && p < 1) {
+        const pt = pm.path.getPointAtLength(pm.len * e);
+        attr(pm.dot, { cx: pt.x.toFixed(2), cy: pt.y.toFixed(2), opacity: '0.95' });
+      } else {
+        pm.dot.setAttribute('opacity', '0');
+      }
+    });
+
+    const lp = E.at(lt, B.legend, 0.5);
+    $('s5-legend').setAttribute('opacity', lp.toFixed(4));
+  }
+
+  function updateTitle(t) {
+    const sc = S.title;
+    const lt = t - sc.start;
+    setSceneAlpha('title', t);
+    const B = sc.beats;
+
+    const mp = E.at(lt, B.mark, 0.6);
+    const me = E.easeOutBack(mp);
+    attr($('s6-mark'), {
+      opacity: mp.toFixed(4),
+      transform: `translate(960 360) scale(${(0.75 + 0.25 * me).toFixed(4)}) translate(-960 -360) translate(0 ${((1 - E.easeOutCubic(mp)) * 14).toFixed(2)})`,
+    });
+    $('s6-glow').setAttribute('opacity', (E.easeOutCubic(mp) * 0.55).toFixed(4));
+
+    letterEls.forEach((l, i) => {
+      const p = E.stagger(lt, B.word, B.letterStagger, 0.5, i);
+      const e = E.easeOutCubic(p);
+      l.t.setAttribute('opacity', p.toFixed(4));
+      l.t.setAttribute('transform',
+        `translate(0 ${((1 - e) * 26).toFixed(2)})`);
+    });
+
+    const rp = E.at(lt, B.rule, 0.6);
+    const re = E.easeOutCubic(rp);
+    attr($('s6-rule'), {
+      opacity: rp.toFixed(4),
+      width: (520 * re).toFixed(2),
+      x: (960 - 260 * re).toFixed(2),
+    });
+
+    const tp = E.at(lt, B.tagline, 0.6);
+    attr($('s6-tagline'), { opacity: tp.toFixed(4) });
+  }
+
+  function updateBackdrop(t) {
+    // A very slow, low-amplitude drift. Deterministic: a pure function of t.
+    const a = Math.sin((t / 36) * Math.PI * 2);
+    const b = Math.cos((t / 36) * Math.PI * 2);
+    attr($('glowA'), { cx: (1430 + a * 26).toFixed(2), cy: (250 + b * 18).toFixed(2) });
+    attr($('glowB'), { cx: (330 - b * 22).toFixed(2), cy: (880 + a * 14).toFixed(2) });
+
+    const inFade = 1 - E.at(t, 0, 0.7);
+    const outFade = E.at(t, 34.7, 1.3);
+    $('blackout').setAttribute('opacity', Math.max(inFade, outFade).toFixed(4));
+  }
+
+  /**
+   * The single entry point. Sets every animated element's state from `t`.
+   * Pure: same t -> same DOM -> same pixels.
+   */
+  window.renderAt = function renderAt(t) {
+    updateBackdrop(t);
+    updateBrief(t);
+    updatePipeline(t);
+    updateTokens(t);
+    updateSecurity(t);
+    updateData(t);
+    updateTitle(t);
+  };
+
+  /** Fit the 1920x1080 stage into an arbitrary viewport without distortion. */
+  window.__setViewport = function (w, h) {
+    const s = Math.min(w / 1920, h / 1080);
+    const ox = (w - 1920 * s) / 2;
+    const oy = (h - 1080 * s) / 2;
+    stage.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+  };
+
+  // =============================================================== measure
+  function measureAll() {
+    // Monospace: one measurement of a run of glyphs gives the exact advance.
+    charW = measureMono('MMMMMMMMMM') / 10;
+    shieldLen = $('s4-shield').getTotalLength();
+    shackleLen = $('s4-shackle').getTotalLength();
+    tickLens = rowEls.map((r) => r.tick.getTotalLength());
+    linkLens = linkEls.map((l) => {
+      l.len = l.path.getTotalLength();
+      return l.len;
+    });
+    permEls.forEach((p) => { p.len = p.path.getTotalLength(); });
+  }
+
+  function boot() {
+    buildScene1();
+    buildScene2();
+    buildScene3();
+    buildScene4();
+    buildScene5();
+    buildScene6();
+    buildLabels();
+    measureAll();
+    window.__setViewport(window.innerWidth, window.innerHeight);
+    window.renderAt(0);
+    window.__ready = true;
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(boot).catch(boot);
+  } else {
+    window.addEventListener('load', boot);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+version: 2
+
+updates:
+  # The release pipeline and the weekly improvement workflow.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - ci
+    commit-message:
+      prefix: 'ci'
+
+  # The skill package itself is dependency-free, but the repository root still
+  # carries tooling used by the motion renderer and the release scripts.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'build'
+
+  # The motion renderer.
+  - package-ecosystem: npm
+    directory: /tools/motion
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'build(motion)'
+
+  # The Tier 1 reference storefront, generated from the scaffold.
+  - package-ecosystem: npm
+    directory: /showcase/reference-store
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'build(reference)'
+
+  # The showcase application.
+  - package-ecosystem: npm
+    directory: /showcase/footwear-store
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'build(showcase)'
+
+  # The five scenario applications.
+  - package-ecosystem: npm
+    directory: /showcase/scenarios
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+    commit-message:
+      prefix: 'build(scenarios)'
+
+  # The action pins themselves.
+  - package-ecosystem: github-actions
+    directory: /.github/workflows
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels:
+      - dependencies
+      - ci
+    commit-message:
+      prefix: 'ci'

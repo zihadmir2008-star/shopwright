@@ -7,24 +7,24 @@ agent's skills directory.
 
 | Client | Location |
 |---|---|
-| Claude Code | `~/.claude/skills/universal-premium-web-architect/` |
-| Cursor | `~/.cursor/skills/universal-premium-web-architect/` |
-| Codex | `~/.codex/skills/universal-premium-web-architect/` |
-| Windsurf | `~/.codeium/windsurf/skills/universal-premium-web-architect/` |
-| opencode | `~/.config/opencode/skill/universal-premium-web-architect/` |
-| Gemini CLI | `~/.gemini/skills/universal-premium-web-architect/` |
+| Claude Code | `~/.claude/skills/shopwright/` (personal) · `.claude/skills/shopwright/` (project) |
+| Cursor | `~/.cursor/skills/shopwright/` · `.cursor/skills/shopwright/` |
+| Codex | `~/.codex/skills/shopwright/` |
+| Windsurf | `~/.codeium/windsurf/skills/shopwright/` |
+| opencode | `~/.config/opencode/skill/shopwright/` |
+| Gemini CLI | `~/.gemini/skills/shopwright/` |
 
 Copy the folder, not its contents — the folder name must match the `name` field
 in `SKILL.md` frontmatter, and the validator checks it:
 
 ```bash
-cp -r universal-premium-web-architect ~/.claude/skills/
+cp -r shopwright ~/.claude/skills/
 ```
 
 ### Verify
 
 ```bash
-cd universal-premium-web-architect
+cd shopwright
 node scripts/validate-skill.mjs
 ```
 
@@ -45,7 +45,7 @@ The skill activates on a plain request; you do not have to name it:
 > "Build a modern multi-vendor marketplace."
 > "Recreate this website with my own brand: https://example.com"
 
-If your agent supports explicit invocation, `/universal-premium-web-architect`
+If your agent supports explicit invocation, `/shopwright`
 also works.
 
 ---
@@ -152,5 +152,5 @@ point `DATABASE_URL` at the project with the `app_runtime` password. The
 policies are the same policies.
 
 Payments are behind a labelled **test adapter** in this release. See
-`universal-premium-web-architect/references/runtime-fallbacks.md` for how to
+`shopwright/references/runtime-fallbacks.md` for how to
 swap in a real provider without touching the order flow.
