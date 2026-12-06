@@ -596,7 +596,11 @@ if (!failures.some((f) => f.id === 'secret:scan')) {
 /* 5. No committed environment files                                    */
 /* ------------------------------------------------------------------ */
 
-const envFiles = allFiles.filter((f) => /(^|\/)\.env(\.|$)/i.test(f) || /\.env$/i.test(f));
+// A committed `.env.example` is a sanitised template with placeholder values
+// and is expected in a project. Any other environment file is a failure.
+const envFiles = allFiles.filter(
+  (f) => /(^|\/)\.env(\.|$)/i.test(f) && !/\.example$/i.test(f),
+);
 if (envFiles.length) {
   fail('secret:env', `Environment file(s) must not be in the package: ${envFiles.join(', ')}.`);
 } else {

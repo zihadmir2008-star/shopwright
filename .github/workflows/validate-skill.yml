@@ -39,7 +39,12 @@ jobs:
       - name: Check for committed secrets
         run: |
           set -euo pipefail
-          if git ls-files | grep -E '(^|/)\.env(\.|$)'; then
+          # A committed `.env.example` is a sanitised template with placeholder
+          # values and is expected in a project. Any other environment file is
+          # a failure.
+          if git ls-files \
+            | grep -E '(^|/)\.env(\.|$)' \
+            | grep -v -E '\.example$'; then
             echo "an environment file is committed"; exit 1
           fi
           echo "no environment files committed"
