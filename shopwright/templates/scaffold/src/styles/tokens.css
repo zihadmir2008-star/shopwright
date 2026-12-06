@@ -1,0 +1,55 @@
+/**
+ * Design tokens — the single source of truth for the palette, the type
+ * families and the motion curves.
+ *
+ * The raw values live in `:root` as `--sw-*` custom properties. The
+ * `@theme inline` block below maps them onto Tailwind's theme namespaces so
+ * the utility classes exist: `--color-ink` gives `bg-surface` and `text-ink`,
+ * `--font-heading` gives `font-heading`, and so on.
+ *
+ * Brand direction for this store: {{brandStyle}}.
+ * The fonts are loaded by `src/lib/fonts.ts`, which falls back to a system
+ * stack when a family is not available on Google Fonts.
+ */
+
+:root {
+  /* Brand palette */
+  --sw-brand-primary: {{brandPrimary}};
+  --sw-brand-accent: {{brandAccent}};
+  --sw-brand-ink: {{brandInk}};
+  --sw-brand-surface: {{brandSurface}};
+
+  /* Type families */
+  --sw-font-heading: '{{headingFont}}', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sw-font-body: '{{bodyFont}}', ui-sans-serif, system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* Radii */
+  --sw-radius-sm: 0.25rem;
+  --sw-radius-md: 0.5rem;
+  --sw-radius-lg: 1rem;
+  --sw-radius-pill: 9999px;
+
+  /* Motion */
+  --sw-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --sw-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --sw-duration-fast: 120ms;
+  --sw-duration-base: 200ms;
+}
+
+@theme inline {
+  --color-brand: var(--sw-brand-primary);
+  --color-accent: var(--sw-brand-accent);
+  --color-ink: var(--sw-brand-ink);
+  --color-surface: var(--sw-brand-surface);
+
+  --font-heading: var(--sw-font-heading);
+  --font-body: var(--sw-font-body);
+
+  --radius-sm: var(--sw-radius-sm);
+  --radius-md: var(--sw-radius-md);
+  --radius-lg: var(--sw-radius-lg);
+  --radius-pill: var(--sw-radius-pill);
+
+  --ease-standard: var(--sw-ease-standard);
+  --ease-out: var(--sw-ease-out);
+}

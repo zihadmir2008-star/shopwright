@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
  * Fails if the repository is not safe to publish.
  *
  * The skill package's own validator scans for credential shapes, but only inside
- * `universal-premium-web-architect/`. This repository is public and the package is
- * a fraction of it: the showcase, the five scenario applications, the docs and the
- * validation artefacts are all published too. This checks the whole tracked tree
- * for the three things that would make a public repository a liability.
+ * `shopwright/`. This repository is public and the package is a fraction of it:
+ * the showcase, the five scenario applications, the docs and the validation
+ * artefacts are all published too. This checks the whole tracked tree for the
+ * three things that would make a public repository a liability.
  *
  *   1. machine paths   - the build machine's own directories
  *   2. credentials     - real tokens, keys and private key blocks
@@ -27,7 +27,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Files that legitimately contain the patterns they are looking for.
 const EXEMPT = [
   'tools/check-publish-safety.mjs',
-  'universal-premium-web-architect/scripts/validate-skill.mjs',
+  'shopwright/scripts/validate-skill.mjs',
 ];
 
 const PATTERNS = [
@@ -93,10 +93,14 @@ for (const { name, regex } of PATTERNS) {
 }
 
 // An environment file, or anything that looks like one, must not be tracked.
+// A `.env.example` is a sanitised template with placeholder values and is
+// expected in a project, so it is allowed. The validator checks the same rule.
 const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' })
   .split('\n')
   .filter(Boolean);
-const envFiles = tracked.filter((file) => /(^|\/)\.env(\.|$)/.test(file));
+const envFiles = tracked.filter(
+  (file) => /(^|\/)\.env(\.|$)/.test(file) && !/\.example$/.test(file),
+);
 report('committed environment file', envFiles.map((file) => `${file}:1: committed environment file`));
 
 // Email addresses, minus the reserved example domains.

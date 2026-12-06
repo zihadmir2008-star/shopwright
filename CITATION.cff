@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Shopwright — an agent skill for building complete e-commerce storefronts"
+abstract: >-
+  Shopwright is a portable Agent Skills package that turns a single sentence into a
+  complete, premium, secure and tested e-commerce storefront with an admin
+  back-office. It ships a scaffold generator, twenty module specifications, a
+  mergeable security gate mapped to OWASP ASVS 5.0.0, and a dependency-free
+  validator.
+type: software
+version: 2.0.0
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/zihadmir2008-star/universal-premium-web-architect"
+url: "https://github.com/zihadmir2008-star/universal-premium-web-architect"
+keywords:
+  - agent-skill
+  - ecommerce
+  - storefront
+  - nextjs
+  - typescript
+  - postgresql
+  - security
+  - owasp
+  - asvs
+  - accessibility
+  - claude-code
+  - cursor
+  - codex
+  - website-builder
+  - rbac
+  - payments
+authors:
+  - family-names: "Mir"
+    given-names: "Jihad"
+    alias: "zihadmir2008-star"

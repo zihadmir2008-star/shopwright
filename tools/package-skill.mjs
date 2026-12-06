@@ -21,9 +21,9 @@ import { writeZip } from './lib/zip.mjs';
  */
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SOURCE = path.join(ROOT, 'universal-premium-web-architect');
-const OUTPUT = path.join(ROOT, 'universal-premium-web-architect-v1.1.0.zip');
-const ROOT_NAME = 'universal-premium-web-architect';
+const SOURCE = path.join(ROOT, 'shopwright');
+const OUTPUT = path.join(ROOT, 'shopwright-v2.0.0.zip');
+const ROOT_NAME = 'shopwright';
 
 if (!fs.existsSync(SOURCE)) {
   process.stderr.write(`missing source folder: ${SOURCE}\n`);

@@ -1,0 +1,35 @@
+{
+  "storeName": "Aurelia Leatherworks",
+  "storeSlug": "aurelia-leatherworks",
+  "niche": "hand-made leather bags",
+  "tagline": "Every bag is cut, stitched and finished by one pair of hands in our workshop.",
+  "currency": "USD",
+  "locale": "en",
+  "locales": ["en"],
+  "taxMode": "exclusive",
+  "taxRateBps": 2000,
+  "paymentProviders": ["stripe", "cod"],
+  "shippingZones": [
+    { "name": "Domestic", "countries": ["US", "CA"], "flatRateMinor": 900 },
+    { "name": "International", "countries": ["GB", "AU"], "flatRateMinor": 2400 }
+  ],
+  "freeShippingThresholdMinor": 15000,
+  "stackTier": 1,
+  "features": {
+    "admin": true,
+    "wishlist": true,
+    "search": true,
+    "reviews": true,
+    "newsletter": true,
+    "quickView": true
+  },
+  "brand": {
+    "style": "editorial",
+    "primary": "#1C1917",
+    "accent": "#B45309",
+    "ink": "#0C0A09",
+    "surface": "#FAFAF9",
+    "headingFont": "Fraunces",
+    "bodyFont": "Source Sans 3"
+  }
+}

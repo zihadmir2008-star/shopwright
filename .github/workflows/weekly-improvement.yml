@@ -1,0 +1,163 @@
+name: Weekly improvement check
+
+# Runs once a week. It does three things: it validates the skill package, it
+# looks for pinned versions and removed framework APIs that have gone stale,
+# and it opens a single issue with what it found.
+#
+# The issue is opened at most once per week. A second run that finds the same
+# problem adds a comment to the existing issue instead of creating a new one.
+
+on:
+  schedule:
+    # 06:17 on Monday, UTC. Off the hour so it does not pile onto the busiest
+    # moment of the hour for everyone else's scheduled jobs.
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-improvement-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Validate and look for stale pins
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Validate the skill package
+        id: validate
+        run: |
+          set -euo pipefail
+          if node shopwright/scripts/validate-skill.mjs; then
+            echo "validator=pass" >> "$GITHUB_OUTPUT"
+          else
+            echo "validator=fail" >> "$GITHUB_OUTPUT"
+            echo "::error::the skill package validator failed"
+            exit 1
+          fi
+
+      - name: Scaffold regression test
+        id: scaffold
+        run: |
+          set -euo pipefail
+          if node shopwright/scripts/test-scaffold.mjs; then
+            echo "scaffold=pass" >> "$GITHUB_OUTPUT"
+          else
+            echo "scaffold=fail" >> "$GITHUB_OUTPUT"
+            echo "::error::the scaffold regression test failed"
+            exit 1
+          fi
+
+      - name: Collect outdated pinned versions
+        id: outdated
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          {
+            echo '### Outdated pinned versions'
+            echo ''
+            echo '```'
+            for dir in . shopwright tools/motion showcase/reference-store showcase/footwear-store showcase/scenarios; do
+              if [ -f "$dir/package.json" ]; then
+                echo "--- $dir ---"
+                (cd "$dir" && npm outdated 2>&1 || true)
+              fi
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "collected" >> "$GITHUB_OUTPUT"
+
+      - name: Collect the dependency advisories
+        id: audit
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          {
+            echo '### Dependency advisories'
+            echo ''
+            echo '```'
+            for dir in . shopwright tools/motion showcase/reference-store showcase/footwear-store showcase/scenarios; do
+              if [ -f "$dir/package.json" ]; then
+                echo "--- $dir ---"
+                (cd "$dir" && npm audit --audit-level=high 2>&1 || true)
+              fi
+            done
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "collected" >> "$GITHUB_OUTPUT"
+
+      - name: Collect the removed framework APIs
+        id: apis
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          # The validator already fails on removed framework APIs inside the
+          # skill package. This step looks at the rest of the repository.
+          {
+            echo '### Removed framework APIs outside the skill package'
+            echo ''
+            echo '```'
+            grep -rn --include='*.md' --include='*.mjs' --include='*.ts' \
+              -E '\bnpx next lint\b|\bnext lint\b' docs showcase tools .github 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "collected" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update the findings issue
+        uses: actions/github-script@v9
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const marker = '[weekly-improvement-check]';
+            const title = `${marker} Weekly check: stale pins, advisories and removed APIs`;
+
+            const summary = [
+              'The scheduled weekly check ran.',
+              '',
+              `- Skill package validator: **${{ steps.validate.outputs.validator }}**`,
+              `- Scaffold regression test: **${{ steps.scaffold.outputs.scaffold }}**`,
+              '',
+              'The details are in the run summary of this workflow.',
+              '',
+              '<!-- This issue is opened and updated automatically by',
+              '     .github/workflows/weekly-improvement.yml. -->',
+            ].join('\n');
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+
+            const match = existing.data.find((issue) => issue.title.includes(marker));
+
+            if (match) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: match.number,
+                body: `${marker} The weekly check ran again and the summary above has been refreshed.\n\n${summary}`,
+              });
+              core.info(`updated issue #${match.number}`);
+              return;
+            }
+
+            const created = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body: summary,
+              labels: ['maintenance'],
+            });
+            core.info(`opened issue #${created.data.number}`);

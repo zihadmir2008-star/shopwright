@@ -1,0 +1,15 @@
+{
+  "name": "shopwright-motion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic motion-graphics renderer for the Shopwright explainer video.",
+  "license": "MIT",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "playwright-core": "^1.65.2"
+  }
+}

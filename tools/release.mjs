@@ -17,8 +17,8 @@ import { extractZip } from './lib/zip.mjs';
  */
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ARCHIVE = path.join(ROOT, 'universal-premium-web-architect-v1.1.0.zip');
-const PACKAGE = path.join(ROOT, 'universal-premium-web-architect');
+const ARCHIVE = path.join(ROOT, 'shopwright-v2.0.0.zip');
+const PACKAGE = path.join(ROOT, 'shopwright');
 const WITH_CI = process.argv.includes('--ci');
 
 const steps = [];
@@ -88,7 +88,7 @@ const validator = path.join(PACKAGE, 'scripts', 'validate-skill.mjs');
     unpackOk = false;
     process.stdout.write(`      ${error.message}\n`);
   }
-  const packageDir = path.join(scratch, 'universal-premium-web-architect');
+  const packageDir = path.join(scratch, 'shopwright');
   const validatorPath = path.join(packageDir, 'scripts', 'validate-skill.mjs');
   const result = fs.existsSync(validatorPath)
     ? await run(process.execPath, [validatorPath])
@@ -129,31 +129,31 @@ if (WITH_CI) {
 // un-pushed — once a remote exists, moving a published tag is somebody else's
 // decision, so the script reports it instead.
 {
-  const existing = await run('git', ['tag', '--list', 'v1.1.0']);
+  const existing = await run('git', ['tag', '--list', 'v2.0.0']);
   const remotes = await run('git', ['remote']);
 
   if (!existing.out.trim()) {
-    const result = await run('git', ['tag', '-a', 'v1.1.0', '-m', 'v1.1.0']);
-    record('Tag the release', result.code === 0, 'v1.1.0 created locally');
+    const result = await run('git', ['tag', '-a', 'v2.0.0', '-m', 'v2.0.0']);
+    record('Tag the release', result.code === 0, 'v2.0.0 created locally');
   } else {
-    const tagged = await run('git', ['rev-list', '-n', '1', 'v1.1.0']);
+    const tagged = await run('git', ['rev-list', '-n', '1', 'v2.0.0']);
     const head = await run('git', ['rev-parse', 'HEAD']);
     const isCurrent = tagged.out.trim() === head.out.trim();
 
     if (isCurrent) {
-      record('Tag the release', true, 'v1.1.0 already exists and points at HEAD');
+      record('Tag the release', true, 'v2.0.0 already exists and points at HEAD');
     } else if (remotes.out.trim()) {
       record(
         'Tag the release',
         false,
-        `v1.1.0 points at ${tagged.out.trim().slice(0, 8)}, not HEAD (${head.out.trim().slice(0, 8)}), and a remote exists — move it deliberately`,
+        `v2.0.0 points at ${tagged.out.trim().slice(0, 8)}, not HEAD (${head.out.trim().slice(0, 8)}), and a remote exists — move it deliberately`,
       );
     } else {
-      const moved = await run('git', ['tag', '-f', '-a', 'v1.1.0', '-m', 'v1.1.0']);
+      const moved = await run('git', ['tag', '-f', '-a', 'v2.0.0', '-m', 'v2.0.0']);
       record(
         'Tag the release',
         moved.code === 0,
-        `v1.1.0 was stale (${tagged.out.trim().slice(0, 8)}) and has been moved to HEAD — it was never pushed`,
+        `v2.0.0 was stale (${tagged.out.trim().slice(0, 8)}) and has been moved to HEAD — it was never pushed`,
       );
     }
   }
@@ -166,8 +166,8 @@ if (!steps.every((step) => step.ok)) {
 }
 
 process.stdout.write('Everything local is verified. Publishing still needs an authenticated GitHub:\n\n');
-process.stdout.write('  git remote add origin https://github.com/<you>/universal-premium-web-architect.git\n');
+process.stdout.write('  git remote add origin https://github.com/<you>/shopwright.git\n');
 process.stdout.write('  git push -u origin main\n');
-process.stdout.write('  git push origin v1.1.0\n');
-process.stdout.write('  gh release create v1.1.0 universal-premium-web-architect-v1.1.0.zip \\\n');
-process.stdout.write('    --title "v1.1.0" --notes "See CHANGELOG.md."\n');
+process.stdout.write('  git push origin v2.0.0\n');
+process.stdout.write('  gh release create v2.0.0 shopwright-v2.0.0.zip \\\n');
+process.stdout.write('    --title "v2.0.0" --notes "See CHANGELOG.md."\n');

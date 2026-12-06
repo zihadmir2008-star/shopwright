@@ -114,7 +114,7 @@ process.stdout.write(`      ${trackedInClone} tracked files in the clone\n`);
 run(
   'validate the skill package from the clone',
   process.execPath,
-  [path.join(CLONE, 'universal-premium-web-architect', 'scripts', 'validate-skill.mjs')],
+  [path.join(CLONE, 'shopwright', 'scripts', 'validate-skill.mjs')],
   CLONE,
 );
 

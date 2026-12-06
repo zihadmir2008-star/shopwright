@@ -1,0 +1,15 @@
+{
+  "name": "shopwright-a11y-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone axe-core accessibility audit for the Shopwright reference storefront.",
+  "license": "MIT",
+  "scripts": {
+    "audit": "node audit.mjs"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "playwright-core": "^1.65.1"
+  }
+}

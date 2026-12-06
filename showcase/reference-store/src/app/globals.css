@@ -1,0 +1,90 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+/**
+ * Global base styles.
+ *
+ * The token file above owns the raw values; this file owns the element
+ * defaults. Everything here is a base-layer rule so a utility class always
+ * wins over it.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+
+    /* Spacing scale */
+    --sw-space-1: 0.25rem;
+    --sw-space-2: 0.5rem;
+    --sw-space-3: 0.75rem;
+    --sw-space-4: 1rem;
+    --sw-space-5: 1.5rem;
+    --sw-space-6: 2rem;
+    --sw-space-7: 3rem;
+    --sw-space-8: 4rem;
+
+    /* Type scale */
+    --sw-text-xs: 0.75rem;
+    --sw-text-sm: 0.875rem;
+    --sw-text-base: 1rem;
+    --sw-text-lg: 1.125rem;
+    --sw-text-xl: 1.375rem;
+    --sw-text-2xl: 1.75rem;
+    --sw-text-3xl: 2.25rem;
+    --sw-text-4xl: 3rem;
+
+    --sw-leading-tight: 1.15;
+    --sw-leading-normal: 1.6;
+
+    /*
+     * Z-index scale.
+     * 10  default — page content that sits above the page background
+     * 20  dropdown — menus, popovers and the cart drawer
+     * 30  modal — dialogs and overlays
+     * 50  toast — transient notifications above everything else
+     */
+    --sw-z-default: 10;
+    --sw-z-dropdown: 20;
+    --sw-z-modal: 30;
+    --sw-z-toast: 50;
+
+    /* The sticky header height. The page reserves this space so nothing
+       is ever hidden behind the header. */
+    --sw-header-height: 4rem;
+  }
+
+  body {
+    background-color: var(--sw-brand-surface);
+    color: var(--sw-brand-ink);
+    font-family: var(--sw-font-body);
+    line-height: var(--sw-leading-normal);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--sw-font-heading);
+    line-height: var(--sw-leading-tight);
+  }
+
+  /* A visible focus ring on every interactive element. */
+  :focus-visible {
+    outline: 2px solid var(--sw-brand-accent);
+    outline-offset: 2px;
+  }
+
+  /* Motion is opt-in for anyone who has asked the system to reduce it. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

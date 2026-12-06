@@ -41,11 +41,24 @@ node scripts/db-server.mjs > "$SCENARIOS/.pgdata-ci.log" 2>&1 &
 # system is starting up" inside the migration.
 node "$ROOT/tools/wait-for-postgres.mjs" 55440 "$SCENARIOS"
 
+# The row-level-security gate for the commerce schema the scaffold generator
+# emits. It applies the generated migrations to a database of its own and
+# proves, against PostgreSQL itself, that every write policy states a WITH
+# CHECK clause, that a forbidden write is refused and that an allowed write
+# lands.
+node scripts/rls-gate.mjs
+
 for app in "${APPS[@]}"; do
   npm run db:migrate --workspace "scenario-${app}"
   npm run db:seed --workspace "scenario-${app}"
   npm run build --workspace "scenario-${app}"
 done
+
+# The database-level suites: every application's own assertions, and the two
+# shared packages'. They run against the cluster started above, one workspace
+# after another. The route-level smoke test below exercises the HTTP surface;
+# this exercises the data layer underneath it.
+npm run test --workspaces
 
 for app in "${APPS[@]}"; do
   (cd "$SCENARIOS/apps/$app" && npm run start > ".ci-server.log" 2>&1 &)

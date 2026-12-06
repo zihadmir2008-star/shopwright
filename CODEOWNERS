@@ -1,0 +1,14 @@
+# Everyone, by default.
+* @zihadmir2008-star
+
+# The security material changes only with explicit review.
+/shopwright/references/security-quick-gate.md @zihadmir2008-star
+/shopwright/references/application-security.md @zihadmir2008-star
+/shopwright/references/premium-quality-bar.md @zihadmir2008-star
+/shopwright/references/modules/05-cart-and-pricing.md @zihadmir2008-star
+/shopwright/references/modules/07-payments.md @zihadmir2008-star
+/shopwright/references/modules/09-customer-accounts.md @zihadmir2008-star
+/shopwright/references/modules/10-admin-back-office.md @zihadmir2008-star
+
+# The release pipeline.
+/.github/workflows/ @zihadmir2008-star

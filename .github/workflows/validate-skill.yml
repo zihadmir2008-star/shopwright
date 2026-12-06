@@ -6,6 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Validator (dependency-free)
@@ -19,27 +22,51 @@ jobs:
           node-version: '24'
 
       - name: Validate the skill package
-        run: node universal-premium-web-architect/scripts/validate-skill.mjs
+        run: node shopwright/scripts/validate-skill.mjs
 
       - name: Check the package layout
         run: |
           set -euo pipefail
           for d in references templates scripts examples; do
-            test -d "universal-premium-web-architect/$d" || {
+            test -d "shopwright/$d" || {
               echo "missing directory: $d"; exit 1;
             }
           done
-          test -f universal-premium-web-architect/SKILL.md
-          test -f universal-premium-web-architect/LICENSE
+          test -f shopwright/SKILL.md
+          test -f shopwright/LICENSE
           echo "package layout ok"
 
       - name: Check for committed secrets
         run: |
           set -euo pipefail
-          if git ls-files | grep -E '(^|/)\.env(\.|$)'; then
+          # A committed `.env.example` is a sanitised template with placeholder
+          # values and is expected in a project. Any other environment file is
+          # a failure.
+          if git ls-files \
+            | grep -E '(^|/)\.env(\.|$)' \
+            | grep -v -E '\.example$'; then
             echo "an environment file is committed"; exit 1
           fi
           echo "no environment files committed"
+
+      - name: Check no interface screenshot is committed
+        run: |
+          set -euo pipefail
+          # Only the generated motion assets and the social preview image are
+          # allowed. Every other raster image is an interface screenshot, and
+          # the repository does not commit interface screenshots.
+          offenders=$(git ls-files \
+            | grep -Ei '\.(png|jpe?g|webp)$' \
+            | grep -v -E '^docs/media/(motion/|social-preview\.png$)' || true)
+          if [ -n "$offenders" ]; then
+            echo "interface screenshots are committed:"; echo "$offenders"; exit 1
+          fi
+          echo "no interface screenshots committed"
+
+      - name: Check every relative link and anchor resolves
+        run: |
+          set -euo pipefail
+          node tools/link-check.mjs
 
       - name: Check the repository is safe to publish
         run: |
@@ -49,6 +76,71 @@ jobs:
           # address on a domain that is not reserved for examples, and no
           # committed environment file.
           node tools/check-publish-safety.mjs
+
+  scaffold:
+    name: Scaffold generator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+
+      - name: Generate a project from the example brief
+        run: |
+          set -euo pipefail
+          node shopwright/scripts/scaffold.mjs \
+            --brief shopwright/templates/brief.example.json \
+            --out .tmp/scaffold-check
+          test -f .tmp/scaffold-check/package.json
+          test -f .tmp/scaffold-check/db/migrations/0003_rls_policies.sql
+          test -f .tmp/scaffold-check/src/lib/pricing.ts
+          echo "the generator produced the expected skeleton"
+
+      - name: Scaffold regression test
+        run: node shopwright/scripts/test-scaffold.mjs
+
+  reference:
+    name: Reference storefront (typecheck, lint, test, build)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: showcase/reference-store/package-lock.json
+
+      - name: Check the reference storefront is present
+        run: |
+          set -euo pipefail
+          test -d showcase/reference-store || {
+            echo "showcase/reference-store is missing — the Tier 1 reference implementation must be committed"; exit 1;
+          }
+
+      - name: Install dependencies
+        working-directory: showcase/reference-store
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        working-directory: showcase/reference-store
+        run: npm run typecheck
+
+      - name: Lint
+        working-directory: showcase/reference-store
+        run: npm run lint
+
+      - name: Unit tests
+        working-directory: showcase/reference-store
+        run: npm test
+
+      - name: Build
+        working-directory: showcase/reference-store
+        run: npm run build
 
   showcase:
     name: Showcase (typecheck and tests)
@@ -111,24 +203,17 @@ jobs:
         run: bash tools/ci-scenarios.sh
 
   release:
-    name: Release package integrity
+    name: Release archive hygiene
     runs-on: ubuntu-latest
     needs: validate
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-
-      - name: Validate the extracted release archive
+      - name: No release archive is committed
         run: |
           set -euo pipefail
-          ls universal-premium-web-architect-v*.zip
-          for z in universal-premium-web-architect-v*.zip; do
-            rm -rf /tmp/pkg && mkdir -p /tmp/pkg
-            unzip -q "$z" -d /tmp/pkg
-            found=$(find /tmp/pkg -name validate-skill.mjs | head -1)
-            test -n "$found"
-            node "$found"
-          done
+          # Release archives are published to GitHub Releases, never committed.
+          if git ls-files | grep -Ei '\.zip$'; then
+            echo "a release archive is committed; release archives belong in GitHub Releases"; exit 1
+          fi
+          echo "no release archive is committed"

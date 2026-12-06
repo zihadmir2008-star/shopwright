@@ -12,6 +12,9 @@
     "./money": "./src/money.ts",
     "./art": "./src/art.tsx"
   },
+  "scripts": {
+    "test": "vitest run"
+  },
   "dependencies": {
     "pg": "^8.23.1"
   },
@@ -20,6 +23,7 @@
   },
   "devDependencies": {
     "@types/node": "^24",
-    "@types/react": "^19"
+    "@types/react": "^19",
+    "vitest": "^5.1.2"
   }
 }

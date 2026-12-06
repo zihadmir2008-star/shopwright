@@ -27,9 +27,12 @@ playwright-report/
 test-results/
 blob-report/
 .playwright/
-validation/visual-comparisons/reference/
-validation/visual-comparisons/side-by-side/
-validation/visual-comparisons/difference/
+
+# Motion renderer scratch. The frame sequence is written outside the
+# repository, but a local run may leave intermediate output here.
+tools/motion/.frames/
+tools/motion/dist/
+tools/motion/preview/
 
 # Logs
 *.log
@@ -43,11 +46,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 
-# Archives
+# Archives. Release archives are published to GitHub Releases and are never
+# committed to the repository.
 *.zip
-!universal-premium-web-architect-v1.1.0.zip
 
 # Local capture scratch
 .gif-debug/
-.gif-frames/
 .gif-frames/

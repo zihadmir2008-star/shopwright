@@ -1,0 +1,167 @@
+{
+  "tool": "shopwright-a11y-audit",
+  "generatedAt": "2026-12-06T10:46:31.951Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "browser": {
+    "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "axeTags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa",
+    "wcag22a",
+    "wcag22aa"
+  ],
+  "versions": {
+    "node": "v26.14.0",
+    "@axe-core/playwright": "4.14.1",
+    "axe-core": "4.14.1",
+    "playwright-core": "1.65.2"
+  },
+  "routes": [
+    {
+      "route": "/",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/",
+      "title": "Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 24
+    },
+    {
+      "route": "/shop",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/shop",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/shop",
+      "title": "Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 27
+    },
+    {
+      "route": "/product/classic-weekender",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/product/classic-weekender",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/product/classic-weekender",
+      "title": "Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 29
+    },
+    {
+      "route": "/cart",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/cart",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/cart",
+      "title": "Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 21
+    },
+    {
+      "route": "/checkout",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/checkout",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/checkout",
+      "title": "Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 21
+    },
+    {
+      "route": "/account",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/account",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/account",
+      "title": "Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 21
+    },
+    {
+      "route": "/wishlist",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/wishlist",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/wishlist",
+      "title": "Wishlist | Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 21
+    },
+    {
+      "route": "/admin",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/admin",
+      "status": "not-audited",
+      "reason": "HTTP 404",
+      "httpStatus": 404,
+      "finalUrl": "http://127.0.0.1:3000/admin",
+      "title": "Back-office overview | Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 0
+    },
+    {
+      "route": "/search",
+      "state": "default",
+      "url": "http://127.0.0.1:3000/search",
+      "status": "audited",
+      "reason": null,
+      "httpStatus": 200,
+      "finalUrl": "http://127.0.0.1:3000/search",
+      "title": "Search | Aurelia Leatherworks",
+      "violationCount": 0,
+      "violations": [],
+      "incompleteCount": 0,
+      "passesCount": 26
+    }
+  ],
+  "totals": {
+    "routesRequested": 9,
+    "routesAudited": 8,
+    "routesNotAudited": 1,
+    "violations": 0,
+    "blocking": 0,
+    "byImpact": {},
+    "byRule": []
+  },
+  "manualScreenReaderPass": {
+    "performed": false,
+    "note": "No manual screen-reader pass (NVDA, JAWS or VoiceOver) was performed. This run is an automated axe-core pass only."
+  }
+}
