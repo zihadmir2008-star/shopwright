@@ -2,7 +2,7 @@
   "name": "scenario-workspaces",
   "version": "0.1.0",
   "private": true,
-  "description": "Multi-industry acceptance workspaces for the universal-premium-web-architect skill. One isolated Next.js app per industry scenario.",
+  "description": "Multi-industry acceptance workspaces for the shopwright skill. One isolated Next.js app per industry scenario.",
   "workspaces": [
     "packages/*",
     "apps/*"

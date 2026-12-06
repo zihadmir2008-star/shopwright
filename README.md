@@ -12,8 +12,8 @@ storefront with a real database and server-enforced permissions, a checkout with
 provider-agnostic payments, an admin back-office, an automated test suite, and an
 honest report on what was and was not verified.
 
-**[github.com/zihadmir2008-star/universal-premium-web-architect](https://github.com/zihadmir2008-star/universal-premium-web-architect)** ·
-[CI runs](https://github.com/zihadmir2008-star/universal-premium-web-architect/actions) ·
+**[github.com/zihadmir2008-star/shopwright](https://github.com/zihadmir2008-star/shopwright)** ·
+[CI runs](https://github.com/zihadmir2008-star/shopwright/actions) ·
 [Docs](docs/) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 </div>
@@ -55,8 +55,8 @@ those runs.
 ## Quick start
 
 ```bash
-git clone https://github.com/zihadmir2008-star/universal-premium-web-architect.git
-cp -R universal-premium-web-architect/shopwright ~/.claude/skills/          # or your agent's skills folder
+git clone https://github.com/zihadmir2008-star/shopwright.git
+cp -R shopwright/shopwright ~/.claude/skills/          # or your agent's skills folder
 node shopwright/scripts/validate-skill.mjs                                    # verify the package
 ```
 
@@ -174,7 +174,7 @@ node shopwright/scripts/validate-skill.mjs
 ## Repository layout
 
 ```
-universal-premium-web-architect/
+shopwright/
 ├── shopwright/                 The skill package
 │   ├── SKILL.md                Activation, the Fast Path, the cost budget
 │   ├── references/modules/     The twenty module specifications

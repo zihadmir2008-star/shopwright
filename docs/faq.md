@@ -118,13 +118,14 @@ respects the stack, the folder layout, the authentication and the styling that a
 already there. The scaffold generator is for a new project; an existing project is
 read, not overwritten.
 
-### Why is the repository called `universal-premium-web-architect` when the skill is
-called Shopwright?
+### Why was the repository renamed from `universal-premium-web-architect` to
+`shopwright`?
 
-The GitHub repository is being renamed to `shopwright` as the last step of the
-overhaul. That rename needs repository-administration permission, so the owner
-performs it in **Settings → General → Repository → Name**. The skill package
-itself, the frontmatter name and the package README already say Shopwright.
+Because the package, the frontmatter name and the package README were renamed
+first, and the GitHub repository was renamed to match afterwards, so that the
+repository, the skill and the package all carry one name. The rename happened in
+**Settings → General → Repository → Name**. GitHub keeps the old URL as a
+redirect, so old clones and old links keep working.
 
 ### Are the numbers in this repository's README real?
 
