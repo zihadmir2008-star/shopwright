@@ -128,11 +128,13 @@ right column was not, and no document in this repository claims otherwise.
 |---|---|---|
 | Skill package validation | **Run on every push** | `node shopwright/scripts/validate-skill.mjs` — see [docs/validation.md](docs/validation.md) |
 | Scaffold generator | **Run** | `node shopwright/scripts/scaffold.mjs` against `templates/brief.example.json`, plus `scripts/test-scaffold.mjs` |
-| Reference storefront typecheck, lint, unit tests, build | **Run in CI** | `showcase/reference-store/` — **108 tests**, typecheck and lint clean, 14 routes built |
+| Reference storefront typecheck, lint, unit tests, build | **Run in CI** | `showcase/reference-store/` — **144 tests**, typecheck and lint clean, 16 routes built |
 | Payment adapter in test mode | **Run** | The fake provider drives success, provider failure, duplicate webhook, out-of-order webhook, amount mismatch and a forged signature — `tests/payments.test.ts`, 15 tests |
 | Negative security cases | **Run** | Tampered price, negative quantity, coupon replay, two concurrent checkouts on the last item, cross-customer order read, product manager reading orders, reset-token reuse, forged webhook signature — `tests/security-negative.test.ts`, 25 tests |
 | Transactional email rendering | **Run** | The templates render and are asserted against a capture transport that opens no socket — `tests/email.test.ts`, 12 tests |
-| Automated accessibility audit (axe-core) | **Run** | 9 routes of the reference storefront, WCAG 2.0/2.1/2.2 A and AA — see [docs/accessibility.md](docs/accessibility.md) |
+| Automated accessibility audit (axe-core) | **Run** | 8 of the 9 routes of the reference storefront, WCAG 2.0/2.1/2.2 A and AA, 0 violations. `/admin` answers 404 to an anonymous caller, so the audit could not reach it — that is the guard working |
+| Back-office authentication guard | **Run** | The generated project refuses an anonymous caller, a signed-in customer, and a staff member without the permission, and admits a staff member who holds it — `tests/admin-guard.test.ts`, 25 tests. The scaffold regression test fails when a back-office file is missing from the registry or does not call the guard |
+| Row-level-security policies of the generated schema | **Run against a real PostgreSQL** | `showcase/scenarios/scripts/rls-gate.mjs` applies the generated migrations to a database of its own and asks PostgreSQL's own catalogue which policies carry a `WITH CHECK` clause — 42 of the 42 that permit a write, 20 assertions |
 | Security gate against a generated project | **Run** | A generated skeleton was scaffolded and reviewed against the 72 checks — see [docs/security-report-example.md](docs/security-report-example.md) |
 | Row-level-security isolation in the showcase | **Run against a real PostgreSQL** | `showcase/footwear-store` — the isolation tests are in that application's suite |
 | Secondary-industry scenario applications | **Run in CI** | `showcase/scenarios/` — **91 assertions** across five applications and two shared packages |
