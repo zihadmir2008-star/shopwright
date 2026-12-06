@@ -47,6 +47,12 @@ for app in "${APPS[@]}"; do
   npm run build --workspace "scenario-${app}"
 done
 
+# The database-level suites: every application's own assertions, and the two
+# shared packages'. They run against the cluster started above, one workspace
+# after another. The route-level smoke test below exercises the HTTP surface;
+# this exercises the data layer underneath it.
+npm run test --workspaces
+
 for app in "${APPS[@]}"; do
   (cd "$SCENARIOS/apps/$app" && npm run start > ".ci-server.log" 2>&1 &)
 done

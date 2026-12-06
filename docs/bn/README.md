@@ -26,7 +26,7 @@
 | **টিয়ার ২** | Laravel, Django, Express, NestJS, Rails, MySQL, MongoDB | নিরাপত্তা ও আর্কিটেকচারের প্রয়োজনীয়তা একই, কেবল বাস্তবায়ন-নোট আলাদা — CI পরীক্ষা করে না |
 | **টিয়ার ৩** | অন্য যেকোনো কিছু | অনুমোদিত, কিন্তু প্রতিবেদনে অবশ্যই **"untested stack"** লেখা থাকতে হবে |
 
-বিস্তারিত: [`docs/stacks.md`](../docs/stacks.md)
+বিস্তারিত: [`docs/stacks.md`](../stacks.md)
 
 ---
 
@@ -63,12 +63,12 @@ node shopwright/scripts/validate-skill.mjs
 
 ## আরও পড়ুন
 
-- [English README](../README.md)
-- [ডকুমেন্টেশন](../docs/)
-- [নিরাপত্তা](../docs/security.md)
-- [সাধারণ প্রশ্ন](../docs/faq.md)
-- [যাচাইকরণ](../docs/validation.md)
+- [English README](../../README.md)
+- [ডকুমেন্টেশন](../)
+- [নিরাপত্তা](../security.md)
+- [সাধারণ প্রশ্ন](../faq.md)
+- [যাচাইকরণ](../validation.md)
 
 ## লাইসেন্স
 
-MIT — [LICENSE](../LICENSE)
+MIT — [LICENSE](../../LICENSE)

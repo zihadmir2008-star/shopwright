@@ -9,30 +9,57 @@ this file as part of the same pull request. When the list empties, write more.
 
 Nothing here is promised, dated or scheduled. The list is a queue, not a plan.
 
-## The queue
+## The first seven
 
-| # | Item | Why it matters | Effort | Status |
+These are the seven that come first, in order. Each one is small enough to land
+in a day, and each one says what "done" means — so a pull request can be
+reviewed without asking the author what they meant.
+
+| Day | Item | Why it matters | Acceptance check | Effort |
 |---|---|---|---|---|
-| 1 | Add a second Tier 1 payment adapter | One provider proves the adapter interface. A second proves it is an interface and not a hard-coded integration | Medium | Not started |
-| 2 | Add a bundle-size budget test | The performance module states a JavaScript budget, and nothing currently fails when it is exceeded | Small | Not started |
-| 3 | Add a migration for the optional Bengali locale | The internationalisation module specifies the fallback and the `hreflang` set, but no locale column exists in the generated schema | Medium | Not started |
-| 4 | Write a WebAuthn passkey guide | Passwordless sign-in is the obvious next step after the session model is solid | Medium | Not started |
-| 5 | Speed up the validator | It walks the whole package and re-reads files. It is fast enough, but it could be half as slow | Small | Not started |
-| 6 | Add fixture-based pricing tests | The pricing module has rules; fixtures would let a shop add its own cases without touching the service | Medium | Not started |
-| 7 | Draw the role matrix as a diagram | The matrix is a table in prose. A diagram would make the "a product manager cannot read an order" rule obvious at a glance | Small | Not started |
-| 8 | Add a lint rule against `dangerouslySetInnerHTML` | The catalogue module says sanitise on write and encode on render. A lint rule makes it mechanical | Small | Not started |
-| 9 | Add a checkout smoke test to the reference storefront | The reference storefront proves the generator works; a browser-level checkout proves the whole path | Medium | Not started |
-| 10 | Add a font subsetting step to the image pipeline | The performance module says two families, two weights each, subset to what is used | Small | Not started |
-| 11 | Add a `prepublishOnly` check to the package | A release should refuse to publish if the validator fails | Small | Not started |
-| 12 | Document the row-level-security role matrix as a runnable script | The showcase proves the policies; a script that prints the effective matrix would make a review faster | Medium | Not started |
-| 13 | Add a second reference brief | One brief proves the generator handles one shape. A second, very different brief proves it is not hard-coded to one | Small | Not started |
-| 14 | Add a rate-limit reference implementation | The security gate requires rate limits, and the modules specify them, but nothing ships a reference limiter | Medium | Not started |
-| 15 | Teach the generator to emit a `sitemap.xml` route | The SEO module requires a generated sitemap, and the reference storefront does not have one | Small | Not started |
-| 16 | Add a refund flow to the reference storefront | The order state machine has `refunded`, and the showcase covers shipping. The refund path is unproven | Medium | Not started |
-| 17 | Add a consent banner to the reference storefront | The analytics module specifies the default of no measurement and the banner, and the showcase does not implement it | Medium | Not started |
-| 18 | Add a CSV export for the order table | An order manager needs it, and the back-office module should demonstrate it | Medium | Not started |
-| 19 | Publish the reference storefront to a live demo | The package says a one-command local run instead, because a demo is a permanent maintenance obligation | Small | Not started |
-| 20 | Add a second weekly check for outdated framework APIs | The weekly workflow checks the validator; a second job could check the framework's own changelogs | Small | Not started |
+| 1 | Add a second Tier 1 payment adapter | One provider proves the adapter interface. A second proves it is an interface and not a hard-coded integration | A second `PaymentProvider` implementation passes the same `tests/payments.test.ts` suite with no change to the suite itself, and the suite still fails if the shared service is broken | Medium |
+| 2 | Add a bundle-size budget test | The performance module states a JavaScript budget, and nothing currently fails when it is exceeded | `npm run build` fails with a named budget when the route bundle exceeds the documented limit, and passes today | Small |
+| 3 | Add a migration for the optional Bengali locale | The internationalisation module specifies the fallback and the `hreflang` set, but no locale column exists in the generated schema | The generator emits the locale column when the brief asks for it and omits it when the brief does not, and the scaffold regression test covers both | Medium |
+| 4 | Draw the role matrix as a diagram | The matrix is a table in prose. A diagram would make the "a product manager cannot read an order" rule obvious at a glance | A generated SVG in `docs/media/` shows every role against every permission, and a validator check fails when a role changes without the diagram being regenerated | Small |
+| 5 | Add fixture-based pricing tests | The pricing module has rules; fixtures would let a shop add its own cases without touching the service | A fixtures directory drives the pricing suite, and adding one fixture file adds one test case with no code change | Medium |
+| 6 | Speed up the validator | It walks the whole package and re-reads files. It is fast enough, but it could be half as slow | The validator's own run time is measured before and after, and the new number is printed by the validator itself so the improvement cannot be claimed without a measurement | Small |
+| 7 | Add a second reference brief | One brief proves the generator handles one shape. A second, very different brief proves it is not hard-coded to one | The scaffold regression test runs the generator against both briefs and asserts the same invariants hold for both | Small |
+
+## The rest of the queue
+
+| # | Item | Why it matters | Acceptance check | Effort |
+|---|---|---|---|---|
+| 8 | Add a lint rule against `dangerouslySetInnerHTML` | The catalogue module says sanitise on write and encode on render. A lint rule makes it mechanical | The lint run fails on a file containing the pattern, and the reference storefront passes | Small |
+| 9 | Add a checkout smoke test to the reference storefront | The reference storefront proves the generator works; a browser-level checkout proves the whole path | A browser-driven test takes a pair from the cart to a confirmation, and fails if the order number is missing | Medium |
+| 10 | Add a font subsetting step to the image pipeline | The performance module says two families, two weights each, subset to what is used | The pipeline emits a subset file, and the test compares its byte size against the unsliced font | Small |
+| 11 | Add a `prepublishOnly` check to the package | A release should refuse to publish if the validator fails | Running the publish script with a broken package refuses to publish and says why | Small |
+| 12 | Document the row-level-security role matrix as a runnable script | The showcase proves the policies; a script that prints the effective matrix would make a review faster | The script prints the effective privileges of every role against a live database, and the output matches the documented matrix | Medium |
+| 13 | Add a rate-limit reference implementation | The security gate requires rate limits, and the modules specify them, but nothing ships a reference limiter | The reference limiter passes its own tests, including the "exactly the limit, then refuse" case | Medium |
+| 14 | Teach the generator to emit a `sitemap.xml` route | The SEO module requires a generated sitemap, and the reference storefront does not have one | The generated project contains a sitemap route that lists every public route, and a test asserts the count | Small |
+| 15 | Add a refund flow to the reference storefront | The order state machine has `refunded`, and the showcase covers shipping. The refund path is unproven | A test drives a captured payment to a refund and asserts the order state and the refunded amount | Medium |
+| 16 | Add a consent banner to the reference storefront | The analytics module specifies the default of no measurement and the banner, and the showcase does not implement it | With no consent, the test asserts that no analytics request is made | Medium |
+| 17 | Add a CSV export for the order table | An order manager needs it, and the back-office module should demonstrate it | The export produces a CSV whose header and row count match the order table | Medium |
+| 18 | Write a WebAuthn passkey guide | Passwordless sign-in is the obvious next step after the session model is solid | The guide names the library, the ceremony steps and the fallback, and the skill validator accepts the new reference | Medium |
+| 19 | Publish the reference storefront to a live demo | The package says a one-command local run instead, because a demo is a permanent maintenance obligation | A public URL serves the storefront and passes the same automated accessibility audit as the local run | Small |
+| 20 | Add a second weekly check for outdated framework APIs | The weekly workflow checks the validator; a second job could check the framework's own changelogs | The weekly workflow opens at most one issue, and never a duplicate, and says where the finding came from | Small |
+
+## Blockers found by the first run
+
+These came out of installing the skill on an empty machine and running it for
+real. The full record is in [`docs/first-run-report.md`](docs/first-run-report.md).
+One of them is already fixed; the rest are open and are listed here so that
+they are not lost.
+
+| # | Blocker | Severity | Acceptance check | Status |
+|---|---|---|---|---|
+| B1 | The generator rejected a brief written with a UTF-8 byte order mark | Medium | A brief written by `Set-Content -Encoding UTF8` scaffolds without error, and the scaffold regression test covers a BOM-prefixed brief | **Fixed** — `scripts/scaffold.mjs` strips a leading BOM |
+| B2 | The generated admin surface has no authentication guard | Critical | A request to `/admin` without a session is refused, and the refusal is covered by a test | Not started |
+| B3 | Three `WITH CHECK` clauses across sixty row-level-security policies | High | Every policy that permits a write carries a `WITH CHECK` that mirrors its `USING` clause, and the scaffold regression test asserts the count | Not started |
+| B4 | The application template ships a `SUPABASE_SERVICE_ROLE_KEY` variable | Medium | The generated `.env.example` contains no service-role key, and the migration job's template holds it instead | Not started |
+| B5 | The security gate cannot be worked to "verified" against a skeleton | Medium | The gate distinguishes "needs a running application" from "needs a credential", so the two are reported separately | Not started |
+| B6 | The repository-wide validator checks need a checkout | Low | The validator says which repository-wide checks it skipped and why, which it already does | **Done** — reported by `repo:skip` |
+
+---
 
 ## Rules for adding to this list
 

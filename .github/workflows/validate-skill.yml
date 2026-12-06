@@ -52,11 +52,21 @@ jobs:
       - name: Check no interface screenshot is committed
         run: |
           set -euo pipefail
-          offenders=$(git ls-files | grep -Ei '\.(png|jpe?g|webp)$' | grep -v '^docs/media/motion/' || true)
+          # Only the generated motion assets and the social preview image are
+          # allowed. Every other raster image is an interface screenshot, and
+          # the repository does not commit interface screenshots.
+          offenders=$(git ls-files \
+            | grep -Ei '\.(png|jpe?g|webp)$' \
+            | grep -v -E '^docs/media/(motion/|social-preview\.png$)' || true)
           if [ -n "$offenders" ]; then
             echo "interface screenshots are committed:"; echo "$offenders"; exit 1
           fi
           echo "no interface screenshots committed"
+
+      - name: Check every relative link and anchor resolves
+        run: |
+          set -euo pipefail
+          node tools/link-check.mjs
 
       - name: Check the repository is safe to publish
         run: |

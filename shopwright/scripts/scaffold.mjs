@@ -1064,7 +1064,11 @@ function main() {
 
   let raw;
   try {
-    raw = JSON.parse(fs.readFileSync(briefPath, 'utf8'));
+    // A brief written or saved by a Windows editor can carry a UTF-8 byte
+    // order mark. JSON.parse rejects it with a message that means nothing to
+    // the person who wrote the brief, so the mark is stripped here.
+    const text = fs.readFileSync(briefPath, 'utf8').replace(/^\uFEFF/, '');
+    raw = JSON.parse(text);
   } catch (error) {
     console.error(`error: cannot read the brief at ${briefPath}: ${error.message}`);
     process.exit(2);

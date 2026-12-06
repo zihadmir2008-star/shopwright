@@ -1220,10 +1220,12 @@ const trackedFiles = repoRoot ? gitTrackedFiles(repoRoot) : null;
 
 /**
  * Raster images that are permitted in the repository: the generated motion
- * assets. Everything else that looks like a screenshot of a user interface is
- * a failure — a public repository should not carry pictures of a site.
+ * assets, and the social preview image, which is drawn from code and contains
+ * no screenshot of anything. Everything else that looks like a screenshot of a
+ * user interface is a failure — a public repository should not carry pictures
+ * of a site.
  */
-const ALLOWED_RASTER = [/^docs\/media\/motion\//];
+const ALLOWED_RASTER = [/^docs\/media\/motion\//, /^docs\/media\/social-preview\.png$/];
 
 if (trackedFiles) {
   const offenders = trackedFiles.filter((rel) => {

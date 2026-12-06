@@ -8,10 +8,14 @@
     ".": "./src/index.ts",
     "./migrate": "./src/migrate.ts"
   },
+  "scripts": {
+    "test": "vitest run"
+  },
   "dependencies": {
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@types/pg": "^8.23.1"
+    "@types/pg": "^8.23.1",
+    "vitest": "^5.1.2"
   }
 }

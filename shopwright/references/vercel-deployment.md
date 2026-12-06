@@ -12,6 +12,15 @@ Sibling references (path is relative to the skill root):
 `references/acceptance-criteria.md` (the completion report's deployment section),
 `templates/env.example.template` (the environment variable template).
 
+> **This reference is a guide. A deployment is a separate, explicit step, and it
+> is never performed by this skill.** The commands below are written to be run
+> by someone who holds the credentials. Until a deployment has actually
+> happened, the report says "documented, not executed" — never "deployed".
+>
+> A worked runbook with environment separation, secrets handling, backups,
+> restore drills and rollback — including which rollbacks are possible and
+> which are not — is in `docs/deployment.md` at the repository root.
+
 ---
 
 ## 1. The hard rule

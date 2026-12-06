@@ -22,12 +22,16 @@ honest report on what was and was not verified.
 
 ## The motion
 
-<video src="docs/media/motion/shopwright-motion.mp4" autoplay muted loop playsinline width="100%">
-  <img src="docs/media/motion/shopwright-motion-poster.png" alt="Shopwright motion explainer poster frame" width="100%"/>
-</video>
+[![Shopwright motion explainer — poster frame. Opens the 1920x1080 MP4.](docs/media/motion/shopwright-motion-poster.png)](docs/media/motion/shopwright-motion.mp4)
 
-A silent, caption-carrying explainer built entirely from code and original shapes —
-no screenshots, no stock footage, no third-party logos. The source lives in
+![Shopwright motion explainer: the wordmark, then one sentence typing itself into a terminal field while the design tokens resolve underneath it.](docs/media/motion/shopwright-motion.gif)
+
+The poster frame links to the **MP4** (1920×1080, 36 s, silent). The **GIF** plays
+inline on GitHub (960×540, 20 fps, 6 s, looping) and opens on the title card so
+the first frame is legible rather than black.
+
+Both are generated entirely from code and original shapes — no screenshots, no
+stock footage, no third-party logos. The source lives in
 [`tools/motion/`](tools/motion/) and renders with one command. A
 [text alternative](docs/media/motion/alt-text.md) is provided.
 
@@ -124,14 +128,21 @@ right column was not, and no document in this repository claims otherwise.
 |---|---|---|
 | Skill package validation | **Run on every push** | `node shopwright/scripts/validate-skill.mjs` — see [docs/validation.md](docs/validation.md) |
 | Scaffold generator | **Run** | `node shopwright/scripts/scaffold.mjs` against `templates/brief.example.json`, plus `scripts/test-scaffold.mjs` |
-| Reference storefront typecheck, lint, unit tests, build | **Run in CI** | `showcase/reference-store/` — see [docs/validation.md](docs/validation.md) |
+| Reference storefront typecheck, lint, unit tests, build | **Run in CI** | `showcase/reference-store/` — **108 tests**, typecheck and lint clean, 14 routes built |
+| Payment adapter in test mode | **Run** | The fake provider drives success, provider failure, duplicate webhook, out-of-order webhook, amount mismatch and a forged signature — `tests/payments.test.ts`, 15 tests |
+| Negative security cases | **Run** | Tampered price, negative quantity, coupon replay, two concurrent checkouts on the last item, cross-customer order read, product manager reading orders, reset-token reuse, forged webhook signature — `tests/security-negative.test.ts`, 25 tests |
+| Transactional email rendering | **Run** | The templates render and are asserted against a capture transport that opens no socket — `tests/email.test.ts`, 12 tests |
+| Automated accessibility audit (axe-core) | **Run** | 9 routes of the reference storefront, WCAG 2.0/2.1/2.2 A and AA — see [docs/accessibility.md](docs/accessibility.md) |
+| Security gate against a generated project | **Run** | A generated skeleton was scaffolded and reviewed against the 72 checks — see [docs/security-report-example.md](docs/security-report-example.md) |
 | Row-level-security isolation in the showcase | **Run against a real PostgreSQL** | `showcase/footwear-store` — the isolation tests are in that application's suite |
-| Secondary-industry scenario applications | **Run in CI** | `showcase/scenarios/` |
-| Card payments with a live provider | **Not run** | No live credentials. The adapter, the webhook verification and the idempotency rules are specified; no real charge was made |
-| Regional payment gateways (bKash, Nagad, SSLCommerz) | **Not run** | Adapter guides only, written from their published contracts |
-| A deployed, live storefront | **Not run** | No deployment credentials in this environment. The deployment reference prepares the configuration and lists the manual steps |
-| A live email send | **Not run** | Templates and the SPF/DKIM/DMARC guidance are specified; no message was delivered |
-| Browser-driven accessibility audit with a screen reader | **Not run** | The WCAG 2.2 AA checklist is specified; the automated portion is in the QA checklist |
+| Secondary-industry scenario applications | **Run in CI** | `showcase/scenarios/` — **91 assertions** across five applications and two shared packages |
+| Card payments with a live provider | **Not run** | No live credentials. The adapter, the webhook verification and the idempotency rules are specified and unit-tested; **no real charge was made** |
+| Regional payment gateways (bKash, Nagad, SSLCommerz) | **Not run** | Adapter guides written from their published contracts. The server-side verification steps are written down; **nothing was called** |
+| Cash on delivery | **Not run** | The order state machine has a `cod` method, but no cash flow was exercised |
+| A deployed, live storefront | **Not run** | No deployment credentials in this environment. The runbook is [documented, not executed](docs/deployment.md) |
+| A live email send | **Not run** | Templates and the SPF/DKIM/DMARC guidance are specified; **no message was delivered to any inbox** |
+| Manual screen-reader pass | **Not run** | No NVDA, JAWS or VoiceOver pass was performed. The automated pass does not replace it |
+| A clean-room install of the skill on an empty machine | **Partly run** | The validator ran on a copy of the package; the Fast Path was walked once — see [docs/first-run-report.md](docs/first-run-report.md) |
 
 ---
 
@@ -186,8 +197,22 @@ universal-premium-web-architect/
 | [docs/stacks.md](docs/stacks.md) | The three tiers and what each one guarantees |
 | [docs/security.md](docs/security.md) | The security posture of the skill itself |
 | [docs/validation.md](docs/validation.md) | Every number in this README, and where it came from |
+| [docs/security-report-example.md](docs/security-report-example.md) | A worked security-gate report against a generated project |
+| [docs/accessibility.md](docs/accessibility.md) | The automated accessibility pass, its results and its limits |
+| [docs/payment-gateways.md](docs/payment-gateways.md) | Regional gateways and cash on delivery: what to verify, server-side |
+| [docs/deployment.md](docs/deployment.md) | Deployment runbook — documented, not executed |
+| [docs/first-run-report.md](docs/first-run-report.md) | What happens when the skill is installed clean and run once |
 | [docs/faq.md](docs/faq.md) | The questions people actually ask |
 | [docs/bn/README.md](docs/bn/README.md) | A Bengali summary |
+
+---
+
+## Roadmap
+
+**One small improvement per day.** The first seven tasks are written out in
+[`ROADMAP.md`](ROADMAP.md) — each one small, each one testable, each one with
+an acceptance check that says what "done" means. If you pick one up, open a
+pull request against it and say which task you are closing.
 
 ---
 

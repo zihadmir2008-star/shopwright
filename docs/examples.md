@@ -80,4 +80,4 @@ One full run, for the footwear archetype, in
 - 25 matched-viewport comparisons against the reference.
 
 The acceptance report records exactly what was verified and what was not:
-[`validation/final-acceptance-report.md`](../validation/final-acceptance-report.md).
+[`docs/validation.md`](validation.md).

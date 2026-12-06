@@ -634,6 +634,72 @@ If you implemented a Stripe adapter but never ran a real transaction, say:
 
 Do **not** say "payments are integrated and working".
 
+## 12. Regional gateways and cash on delivery
+
+The gateways in section 1.2 that are regional — **bKash**, **Nagad**,
+**SSLCommerz** — and **cash on delivery** do not all settle the same way, and
+the difference matters for how a merchant proves that money arrived.
+
+The rule that applies to all of them: **the browser never tells you that a
+payment succeeded.** The customer is redirected back to your site with a flag in
+the URL, and that flag is attacker-controlled. Every one of these methods is
+verified by a **server-to-server call your server makes**, and the result of
+that call — not the redirect — is what moves the order.
+
+### 12.1 The server-side verification steps
+
+| Method | How the customer pays | How the server verifies | What to check in the response |
+|---|---|---|---|
+| **bKash** | Redirect to a bKash page | The merchant calls bKash's payment-status endpoint from the server with the `paymentID`, the app key and the app secret | `status` is a success status, the amount equals the order total, the `paymentID` matches the one issued, and the merchant invoice number matches the order |
+| **Nagad** | Redirect to a Nagad page | The merchant calls Nagad's status endpoint from the server with the payment reference and the credentials | the status is a success status, the amount equals the order total, and the reference matches the one issued |
+| **SSLCommerz** | Redirect to a hosted page | The merchant calls SSLCommerz's validation API from the server with the `val_id`, the store id and the store password | the transaction status is valid, the amount and currency equal the order total, and the transaction id is not one already applied |
+| **Cash on delivery** | Nothing — the customer pays the courier | No provider call. The order state machine and the collection record are the verification | the order is `confirmed` with "cash due"; it may only become `paid` when a collection record exists with `collected_at` and `collected_by` |
+
+Four rules that apply to every row:
+
+1. **The verification call goes out from the server**, with the merchant secret
+   in the request body. Never from the browser, and never with the secret in a
+   `NEXT_PUBLIC_` variable.
+2. **The amount is compared to the order total**, not to a number the
+   browser sent. A response whose amount differs from the order is refused and
+   recorded, exactly like a webhook with the wrong amount.
+3. **The provider's own id is stored against the payment**, and the order
+   records that id. Without it, a duplicate callback cannot be detected.
+4. **The transition is idempotent.** A second verification of the same
+   payment reference must not move the order twice and must not create a
+   second capture.
+
+### 12.2 The caveat that has to be written down
+
+For any of these three gateways, a guide written from the provider's published
+contract is **not verified against the live service**. It has to say so, in
+those words, in the completion report:
+
+> **Not verified against the live service.** The adapter for this gateway was
+> written from the provider's published contract and exercised in test mode
+> only. No sandbox account was opened and no live or sandbox API call was
+> made, so the request shape, the response shape, the signature scheme and the
+> settlement behaviour are all unconfirmed against the real service.
+
+The same sentence applies to **cash on delivery**: the state machine and the
+collection record can be implemented and tested, but no cash was collected and
+no courier was involved, so the collection workflow and the return rate are
+unverified.
+
+### 12.3 What "test mode" means for these gateways
+
+A test-mode adapter for a regional gateway is a **fake provider**: it takes the
+same input, produces the same output shape, and lets the checkout, the
+idempotency rules and the order state machine be tested without an account.
+The reference implementation of exactly that shape lives in
+`showcase/reference-store/src/lib/payment/` — a `fake` provider that can be
+driven into a success, a provider failure, a duplicate callback, an
+out-of-order callback and an amount mismatch, and a `live` provider that
+refuses to run without credentials.
+
+A fake provider proves **your** code. It proves nothing about the gateway. Say
+both things.
+
 Related: `references/ecommerce-blueprint.md` (checkout flow),
 `references/database-design.md` (orders, payments, refunds schema),
 `references/backend-architecture.md` (service layer, idempotency),

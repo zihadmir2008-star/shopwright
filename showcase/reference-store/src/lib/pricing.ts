@@ -36,6 +36,12 @@ export type PricingContext = {
   shippingFlatMinor: number;
   freeShippingThresholdMinor: number;
   shippingZoneId?: string;
+  /**
+   * The moment the coupon rules are judged against. It defaults to the wall
+   * clock, but a caller that already holds a clock passes it in, so that a
+   * coupon's expiry is decided by the same instant everywhere.
+   */
+  now?: Date;
 };
 
 export type PricingSummary = {
@@ -116,9 +122,9 @@ export function isCouponUsable(coupon: Coupon, subtotal: number, now: Date = new
  * A fixed discount never exceeds the subtotal. A coupon that does not apply
  * is worth nothing.
  */
-export function discountMinor(subtotal: number, coupon?: Coupon | null): number {
+export function discountMinor(subtotal: number, coupon?: Coupon | null, now: Date = new Date()): number {
   if (!coupon) return 0;
-  if (!isCouponUsable(coupon, subtotal)) return 0;
+  if (!isCouponUsable(coupon, subtotal, now)) return 0;
   if (coupon.kind === 'percent') {
     if (coupon.value <= 0) return 0;
     return Math.floor((subtotal * coupon.value) / 100);
@@ -137,11 +143,12 @@ export function discountMinor(subtotal: number, coupon?: Coupon | null): number 
  */
 export function shippingMinor(
   subtotal: number,
-  context: Pick<PricingContext, 'shippingFlatMinor' | 'freeShippingThresholdMinor' | 'coupon'>,
+  context: Pick<PricingContext, 'shippingFlatMinor' | 'freeShippingThresholdMinor' | 'coupon' | 'now'>,
 ): number {
   const threshold = context.freeShippingThresholdMinor;
   if (threshold > 0 && subtotal >= threshold) return 0;
-  if (context.coupon && context.coupon.kind === 'free_shipping' && isCouponUsable(context.coupon, subtotal)) {
+  const now = context.now ?? new Date();
+  if (context.coupon && context.coupon.kind === 'free_shipping' && isCouponUsable(context.coupon, subtotal, now)) {
     return 0;
   }
   return Math.max(0, context.shippingFlatMinor);
@@ -173,14 +180,15 @@ export function totalMinor(context: PricingContext): number {
  * the order service all call, so they cannot disagree about a total.
  */
 export function computePricing(context: PricingContext): PricingSummary {
+  const now = context.now ?? new Date();
   const subtotal = subtotalMinor(context.lines);
-  const discount = discountMinor(subtotal, context.coupon ?? null);
+  const discount = discountMinor(subtotal, context.coupon ?? null, now);
   const discounted = Math.max(0, subtotal - discount);
   const shipping = shippingMinor(discounted, context);
   const tax = taxMinor(discounted, context.taxMode, context.taxRateBps);
   const taxable = context.taxMode === 'inclusive' ? Math.max(0, discounted - tax) : discounted;
   const total = Math.max(0, taxable + tax + shipping);
-  const couponApplied = context.coupon ? isCouponUsable(context.coupon, subtotal) : false;
+  const couponApplied = context.coupon ? isCouponUsable(context.coupon, subtotal, now) : false;
 
   return {
     currency: context.currency,

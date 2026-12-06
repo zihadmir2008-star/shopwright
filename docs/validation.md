@@ -282,3 +282,221 @@ cd tools/motion
 npm install
 npm run render
 ```
+
+---
+
+# The v2.0.0 verification run — 2026-12-06
+
+Everything above records the v1.1.0 state. This section records the run that
+produced the v2.0.0 branch, and it is the source for every number in the
+README. Each line is the output of a command that was actually run on this
+machine on 2026-12-06.
+
+## The skill package, on a clean copy
+
+The package was copied into an empty temporary directory on its own — no
+`showcase/`, no `tools/`, no `docs/` — and validated there:
+
+```
+node scripts/validate-skill.mjs
+  119 passed  0 warning(s)  0 failure(s)
+  Skill package is valid.
+
+node scripts/test-scaffold.mjs
+  62 passed  0 failure(s)
+  The scaffold generator emits what it should.
+```
+
+One check is worth repeating: `repo:skip — Not a git checkout — the
+repository-wide checks were skipped.` The skill package validates on its own;
+the repository-wide checks (no committed secrets, no committed screenshots, no
+Bengali outside `docs/bn/`) only run inside a checkout.
+
+## The generator, and the defect it hid
+
+The generator was run against the example brief and against a brief written for
+*"Build a premium store for handmade candles, currency USD, English only"*:
+
+```
+node scripts/scaffold.mjs --brief candles-brief.json --out ember-and-wax
+  exit 0
+```
+
+The first attempt **failed**, and the reason was worth finding:
+
+```
+error: cannot read the brief at .../candles-brief.json: Unexpected token '﻿', "﻿{" is not valid JSON
+```
+
+A brief written with a UTF-8 byte order mark — which is what PowerShell 5.1's
+`Set-Content -Encoding UTF8` produces, and what Notepad can add — was rejected
+with a message that means nothing to the person who wrote the brief. The
+generator now strips a leading BOM before parsing. **This defect was found by
+running the skill for real, not by reading the code.**
+
+## The generated project
+
+The candles project was taken through its own gates:
+
+```
+npm install          exit 0
+npm run typecheck    exit 0
+npm run lint         exit 0
+npm test             56 passed (56)   exit 0
+npm run build        exit 0
+```
+
+## The reference storefront
+
+```
+npm run typecheck    exit 0
+npm run lint         exit 0
+npm test             108 passed (108)   exit 0
+npm run build        exit 0   — 14 routes, 6 static and 8 dynamic
+```
+
+108 tests across six files: `pricing` 24, `security-negative` 25, `money` 19,
+`cart` 13, `payments` 15, `email` 12.
+
+### The payment adapter, in test mode
+
+The fake provider drives every branch a real provider has. No provider was
+called.
+
+| Case | Result |
+|---|---|
+| Success | One capture, for exactly the amount and currency; the order is marked paid |
+| Provider failure | No payment record, no capture, and the error carries `retriable` |
+| Duplicate webhook | Applied once; the second delivery is recorded as a duplicate |
+| Out-of-order webhook | A late success after a refund is refused as `illegal_transition` |
+| Amount mismatch | Refused and recorded; no capture, the order is not paid |
+| Forged signature | Refused; nothing is applied |
+
+### The negative security cases
+
+25 tests in `tests/security-negative.test.ts`:
+
+| Case | Result |
+|---|---|
+| Tampered price at checkout | Refused as `tampered_total`; the server's price wins |
+| Negative quantity | Refused as `invalid_quantity`; the stock is not taken |
+| Coupon replay | The second redemption of a single-use coupon is refused |
+| Two concurrent checkouts on the last item | Exactly one succeeds; the stock reaches 0, never below |
+| Cross-customer order read | Customer B is refused customer A's order |
+| Product manager reading orders | Refused — the role holds no `orders.read` |
+| Reset-token reuse | The second use is refused as `already_used`; only the hash is stored |
+| Forged webhook signature | Refused; the body, the wrong secret and the missing header are all rejected |
+
+### Transactional email
+
+The templates render and are asserted against a capture transport that opens no
+socket. **No message was delivered to any inbox.**
+
+## The scenario applications
+
+```
+npm --prefix showcase/scenarios run test --workspaces
+```
+
+This command **failed** before this run, and the cause was not what the earlier
+report said. All five suites passed; the command exited 1 because the two
+shared packages (`@sc/app-core`, `@sc/db-core`) had no `test` script, and npm
+reports "Missing script" for a workspace that lacks one. The root script used
+`--if-present`, which suppresses it; the command above does not, and a caller
+who types it gets a failure that looks like a broken suite.
+
+Both packages now have a `test` script and real tests, and the command was run
+to completion three times in a row:
+
+| Run | Exit | Assertions |
+|---|---|---|
+| 1 | 0 | 8 + 3 + 12 + 11 + 15 + 19 + 23 = **91** |
+| 2 | 0 | 91 |
+| 3 | 0 | 91 |
+
+Per suite: `app-core` 8, `db-core` 3, `ai-saas` 12, `marketplace` 11,
+`portfolio` 15, `real-estate` 19, `restaurant` 23. The application suites are
+unchanged at 80 assertions; the 11 new ones are the shared packages' own.
+
+## The motion explainer
+
+The GIF was re-rendered natively at 960×540 and 20 fps, captured at that
+resolution from the vector scene rather than downscaled from 1920×1080.
+
+| | Before | After |
+|---|---|---|
+| Size | 320×180 | **960×540** |
+| Frame rate | 6.25 fps | **20 fps** |
+| File size | 1,780,626 bytes | **1,318,148 bytes** |
+| Duration | 36.00 s | 6.05 s |
+| First frame | frame 0 of the film | **the title card (the poster)** |
+
+The luminance of the sampled frames, measured with ffmpeg's `signalstats`:
+
+```
+frame    0  YAVG=56.72
+frame   10  YAVG=56.72
+frame   60  YAVG=51.98
+frame  120  YAVG=56.72
+worst sampled frame: 51.98 — above the floor 40
+```
+
+The floor is 40 on the 0–255 Y scale. The previous file's frames measured
+30.05 / 49.25 / 49.08. The renderer now measures the luminance of every GIF it
+writes and **fails** if a sampled frame falls below the floor, so a black GIF
+cannot be committed by accident.
+
+## The accessibility audit
+
+```
+node tools/a11y/audit.mjs http://localhost:3000 --self-check --cart
+```
+
+| | |
+|---|---|
+| Routes audited | **11** (9 by default, plus the cart and the checkout with a filled cart) |
+| Routes not audited | 0 |
+| Violations | **0** |
+| Serious or critical | **0** |
+| Self-check | axe reported the injected `image-alt` and `button-name` defects |
+
+axe-core 4.14.1, `@axe-core/playwright` 4.14.1, playwright-core 1.65.2, Node
+v26.14.0, the system Chrome at 1440×900.
+
+**No manual screen-reader pass was performed.** See
+[`docs/accessibility.md`](accessibility.md) for what the automated pass does not
+cover.
+
+## The security gate
+
+Run against the generated candles project: **24 verified, 36 not verified, 12
+not applicable** across the 72 checks. Three findings, one of them Critical:
+the generated admin surface has no authentication guard. See
+[`docs/security-report-example.md`](security-report-example.md).
+
+## The links
+
+```
+node tools/link-check.mjs
+  Link check: 12 files, 45 relative links, 0 problem(s)
+  every relative link and anchor resolves.
+```
+
+Eight broken links were found and fixed: seven in `docs/bn/README.md`, whose
+relative paths were written as if the file sat in `docs/` rather than
+`docs/bn/`, and one in `docs/examples.md` pointing at a validation report that
+the overhaul removed.
+
+## What is **not** verified
+
+- A live payment with a real provider. The adapter is unit-tested against a
+  fake; **no real charge was made**.
+- bKash, Nagad and SSLCommerz. Adapter guides written from their published
+  contracts; **nothing was called**.
+- Cash on delivery beyond the state machine. No cash was collected.
+- A deployed storefront. The runbook is **documented, not executed**.
+- A live email send. **No message was delivered to any inbox.**
+- A manual screen-reader, keyboard-only, zoom or reflow pass.
+- The provider dashboards, DNS records and certificates — nothing was read back
+  from a provider.
+- A manual penetration test.

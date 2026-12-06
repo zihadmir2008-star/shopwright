@@ -789,6 +789,34 @@ for (const route of routes) {
 `serious` and `critical` violations fail the build. `moderate` and `minor` violations are
 recorded in the QA checklist as known issues with a stated reason, not silently dropped.
 
+### 3.1.1 Reporting an automated pass honestly
+
+Two rules, and they are the difference between a useful report and a false one.
+
+**1. Prove the harness can fail.** A clean axe run means nothing if the harness
+would report a violation as "clean" no matter what. Inject a known defect into a
+real page — an `<img>` with no `alt`, a `<button>` with no accessible name —
+and assert that axe reports the matching rule ids before trusting a zero:
+
+```ts
+const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
+const found = results.violations.map((v) => v.id);
+expect(found).toContain('image-alt');
+expect(found).toContain('button-name');
+```
+
+**2. Say what the pass did not cover.** An automated pass is a real result and
+it is still not a manual pass. The report names the tool and the rule set
+(`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`, `wcag22aa`), the routes
+and the viewport it ran at, the violation count by impact — and then it states
+plainly that **no screen reader was used**, that the keyboard walkthrough was
+not done, and that reflow at 320 px and 200 % zoom was not tested. A page can
+have no axe violations and be unusable with a screen reader.
+
+Audit the states a user actually meets. An empty cart is not the page a shopper
+uses; the same is true of a closed `<dialog>`, whose contents are not in the
+accessibility tree at all.
+
 ### 3.2 Keyboard-only walkthrough
 
 Automate the parts that can be automated, then walk the rest by hand and record it.
