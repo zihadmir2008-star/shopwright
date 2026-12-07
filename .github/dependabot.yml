@@ -12,6 +12,13 @@ updates:
       - ci
     commit-message:
       prefix: 'ci'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
 
   # The skill package itself is dependency-free, but the repository root still
   # carries tooling used by the motion renderer and the release scripts.
@@ -24,6 +31,22 @@ updates:
       - dependencies
     commit-message:
       prefix: 'build'
+    groups:
+      playwright:
+        patterns:
+          - playwright
+          - playwright-core
+          - '@playwright/*'
+        update-types:
+          - minor
+          - patch
+      # Everything else that is not a major bump.
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
 
   # The motion renderer.
   - package-ecosystem: npm
@@ -35,6 +58,13 @@ updates:
       - dependencies
     commit-message:
       prefix: 'build(motion)'
+    groups:
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
 
   # The Tier 1 reference storefront, generated from the scaffold.
   - package-ecosystem: npm
@@ -46,6 +76,49 @@ updates:
       - dependencies
     commit-message:
       prefix: 'build(reference)'
+    groups:
+      # The framework packages move together. React, React DOM and Next.js
+      # carry peer dependencies on each other, so updating one of them alone
+      # produces an install that npm refuses to resolve.
+      framework:
+        patterns:
+          - next
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+        update-types:
+          - minor
+          - patch
+      typescript:
+        patterns:
+          - typescript
+          - '@types/node'
+        update-types:
+          - minor
+          - patch
+      eslint:
+        patterns:
+          - eslint
+          - 'eslint-config-*'
+          - '@eslint/*'
+        update-types:
+          - minor
+          - patch
+      tailwind:
+        patterns:
+          - tailwindcss
+          - '@tailwindcss/*'
+        update-types:
+          - minor
+          - patch
+      # Everything else that is not a major bump.
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
 
   # The showcase application.
   - package-ecosystem: npm
@@ -57,6 +130,54 @@ updates:
       - dependencies
     commit-message:
       prefix: 'build(showcase)'
+    groups:
+      framework:
+        patterns:
+          - next
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+        update-types:
+          - minor
+          - patch
+      typescript:
+        patterns:
+          - typescript
+          - '@types/node'
+        update-types:
+          - minor
+          - patch
+      eslint:
+        patterns:
+          - eslint
+          - 'eslint-config-*'
+          - '@eslint/*'
+        update-types:
+          - minor
+          - patch
+      tailwind:
+        patterns:
+          - tailwindcss
+          - '@tailwindcss/*'
+        update-types:
+          - minor
+          - patch
+      playwright:
+        patterns:
+          - playwright
+          - playwright-core
+          - '@playwright/*'
+        update-types:
+          - minor
+          - patch
+      # Everything else that is not a major bump.
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
 
   # The five scenario applications.
   - package-ecosystem: npm
@@ -68,6 +189,54 @@ updates:
       - dependencies
     commit-message:
       prefix: 'build(scenarios)'
+    groups:
+      framework:
+        patterns:
+          - next
+          - react
+          - react-dom
+          - '@types/react'
+          - '@types/react-dom'
+        update-types:
+          - minor
+          - patch
+      typescript:
+        patterns:
+          - typescript
+          - '@types/node'
+        update-types:
+          - minor
+          - patch
+      eslint:
+        patterns:
+          - eslint
+          - 'eslint-config-*'
+          - '@eslint/*'
+        update-types:
+          - minor
+          - patch
+      tailwind:
+        patterns:
+          - tailwindcss
+          - '@tailwindcss/*'
+        update-types:
+          - minor
+          - patch
+      playwright:
+        patterns:
+          - playwright
+          - playwright-core
+          - '@playwright/*'
+        update-types:
+          - minor
+          - patch
+      # Everything else that is not a major bump.
+      npm-minor-and-patch:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
 
   # The action pins themselves.
   - package-ecosystem: github-actions
@@ -80,3 +249,10 @@ updates:
       - ci
     commit-message:
       prefix: 'ci'
+    groups:
+      github-actions:
+        patterns:
+          - '*'
+        update-types:
+          - minor
+          - patch
