@@ -17,15 +17,15 @@
   "dependencies": {
     "lucide-react": "^1.84.0",
     "motion": "^14.14.0",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "pg": "^8.23.1",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^24",
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
@@ -36,7 +36,7 @@
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
     "server-only": "^0.0.1",
-    "tailwindcss": "4.3.3",
+    "tailwindcss": "4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
